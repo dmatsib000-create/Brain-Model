@@ -1,0 +1,45 @@
+{
+  "id": "circuits",
+  "num": 2,
+  "level": "Circuits",
+  "title": "Loops, brakes and reward",
+  "minutes": 7,
+  "scene": {"preset": "circuits"},
+  "predict": {
+    "q": "Children with ADHD more often choose a small reward now over a bigger one later. Which pathway is most implicated?",
+    "opts": ["Corticospinal tract", "Midbrain (VTA) to nucleus accumbens dopamine pathway", "Optic radiation", "Cerebellum to thalamus"],
+    "a": 1,
+    "fb": "The mesolimbic pathway, from the ventral tegmental area to the nucleus accumbens, is central to reward and motivation."
+  },
+  "sections": [
+    {
+      "h": "Loops that choose actions",
+      "parent": [
+        "Thinking-and-doing circuits run in loops: from the frontal lobe to the striatum (caudate and putamen), through the globus pallidus to the thalamus, and back to the frontal lobe. On the model the yellow loop shows this path. These loops help pick one action and hold back the others [@arnsten2012].",
+        "On average these circuits work a little differently in ADHD, but results vary between studies. They are tuned differently, not broken [@koirala2024]."
+      ],
+      "trainee": [
+        "Cortico-striato-thalamo-cortical loops: dorsolateral and inferior prefrontal cortex regulate attention and inhibitory control; orbital and ventromedial prefrontal cortex regulate motivation and emotion [@arnsten2012].",
+        "Meta-analyses report reduced right inferior frontal and striatal activation during inhibition tasks [@hart2013] [@norman2016], although individual studies find more, less or no difference [@koirala2024]."
+      ]
+    },
+    {
+      "h": "The reward pathway",
+      "parent": [
+        "A neighbouring circuit, shown in orange, carries dopamine from a small midbrain area (the ventral tegmental area) to the nucleus accumbens and the frontal lobe. It helps weigh rewards against effort and waiting [@koirala2024].",
+        "This helps explain why children with ADHD often work well for immediate, interesting rewards and struggle with long, delayed ones."
+      ],
+      "trainee": [
+        "The mesoaccumbens pathway (VTA to nucleus accumbens) is linked to delay aversion and altered reward anticipation; the mesocortical branch reaches medial prefrontal and anterior cingulate cortex [@koirala2024].",
+        "Dopamine and noradrenaline act on an inverted-U: too little or too much impairs prefrontal function [@arnsten2012]. The VTA marker on the model is placed by hand, medial to the substantia nigra, because the atlas does not outline it."
+      ]
+    }
+  ],
+  "myths": [
+    {"belief": "ADHD is a dopamine deficiency.", "evidence": "Catecholamines modulate these circuits and are what medicines target, but candidate dopamine genes largely failed to replicate; the largest genetic study found 27 risk loci, mostly in brain-development genes [@demontis2023]. Dopamine is one piece, not the cause [@koirala2024]."}
+  ],
+  "quiz": [
+    {"q": "Which loop runs frontal cortex → striatum → pallidum → thalamus → frontal cortex?", "opts": ["Papez circuit", "Cortico-striato-thalamo-cortical loop", "Mesocortical pathway"], "a": 1, "why": "This is the CSTC loop that supports action selection and inhibition [@arnsten2012]."},
+    {"q": "Which statement about ADHD genetics is best supported?", "opts": ["A single dopamine receptor variant explains most cases", "ADHD is highly polygenic, with 27 loci in the largest GWAS", "Genes play a minor role"], "a": 1, "why": "ADHD is highly heritable and polygenic [@demontis2023] [@faraone2024]."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "Order of modules in the app. 'file' entries are built; entries without 'file' show as planned.",
+  "modules": [
+    {"id": "reading", "num": 0, "short": "How to read brain findings", "file": "00-reading.json"},
+    {"id": "ef", "num": 1, "short": "Executive functions and networks", "file": "01-executive-function.json"},
+    {"id": "circuits", "num": 2, "short": "Circuits and reward", "file": "02-circuits.json"},
+    {"id": "lapses", "num": 3, "short": "Attention lapses and the default mode", "file": "03-default-mode.json"},
+    {"id": "structure", "num": 4, "short": "Brain structure", "file": "04-structure.json"},
+    {"id": "chemistry", "num": 5, "short": "Dopamine and noradrenaline"},
+    {"id": "genes", "num": 6, "short": "Genes and environment"},
+    {"id": "meds", "num": 7, "short": "Medications in the brain", "file": "07-medications.json"},
+    {"id": "cases", "num": 8, "short": "Putting it together"}
+  ]
+}

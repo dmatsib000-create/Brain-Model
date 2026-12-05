@@ -1,6 +1,6 @@
 # ADHD Brain Model: design plan (draft for review)
 
-Status: draft v0.1, 5 Dec 2026. Nothing beyond the small prototype in `prototype/` is built yet.
+Status: v0.2, 5 Dec 2026. Decisions made (section 8). First version built with the Allen brain and Modules 0, 1, 2, 3, 4 and 7.
 
 ## 1. Goal
 

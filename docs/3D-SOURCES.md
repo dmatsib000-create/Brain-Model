@@ -41,3 +41,12 @@ Each licence below was read on the source's own page. Items marked **unconfirmed
 1. Open the HRA brain GLB and list its node names (caudate, putamen, accumbens, thalamus, amygdala, hippocampus, cerebellum, midbrain).
 2. Yeo 2011 network licence file in the CBIG repository.
 3. Decide whether the app could ever be commercial; if so, avoid every NC source and weigh share-alike sources.
+
+## Notes from integrating the HRA brain (5 Dec 2026)
+
+- File used: `3d-vh-f-allen-brain.glb` from ccf-releases v2.0 (283 meshes, about 325,000 vertices, 12 MB). Compressed with glTF-Transform (meshopt + quantization) to 4.8 MB without simplifying geometry.
+- Coordinates are metres with y up and +z anterior, but left-side structures sit at negative x, so the file is a mirror image of a right-handed anatomical frame. The viewer mirrors x so the subject's left is at +x.
+- The two hemispheres are mirror copies.
+- Present and usable: caudate (head, body, tail), putamen, nucleus accumbens, both pallidal segments, thalamus and its nuclei, amygdala nuclei, hippocampus, substantia nigra, cerebellum, and about 50 cortical gyri per side.
+- Not present: ventral tegmental area. The viewer places a marker medial to the substantia nigra and labels it approximate.
+- Label problems: `frontal_pole`, `frontomarginal_gyrus` and `paracingulate_gyrus` sit in anatomically implausible places in this release (for example, "frontal pole" lies posterior and lateral). The app does not use those three labels. Worth reporting to the HRA team.

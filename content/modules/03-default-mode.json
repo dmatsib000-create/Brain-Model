@@ -1,0 +1,46 @@
+{
+  "id": "lapses",
+  "num": 3,
+  "level": "Brain-wide networks",
+  "title": "Why attention drifts",
+  "minutes": 7,
+  "scene": {"preset": "networks", "nets": {"fpn": false, "con": false, "dmn": true, "dan": true}},
+  "predict": {
+    "q": "The default mode network is most active when you are:",
+    "opts": ["Lifting something heavy", "Mind-wandering or thinking about yourself", "Reading carefully", "Startled by a loud noise"],
+    "a": 1,
+    "fb": "The default mode network is most active at rest and during mind-wandering, and normally quiets during focused tasks."
+  },
+  "sections": [
+    {
+      "h": "Networks that take turns",
+      "parent": [
+        "Large brain networks take turns. Task networks, such as the frontoparietal and dorsal attention networks, switch on when we focus. The <strong>default mode network</strong>, shown in green, switches on when the mind wanders [@castellanos2012].",
+        "One leading idea is that in ADHD the default mode network does not quiet down as fully during tasks, so lapses intrude. That would fit the moment-to-moment ups and downs in attention that families see [@sonugabarke2007]."
+      ],
+      "trainee": [
+        "Default mode interference hypothesis: low-frequency DMN activity persists into task states and intrudes on task-positive networks, producing periodic lapses and greater reaction-time variability [@sonugabarke2007].",
+        "Pooled data show reduced anticorrelation between default mode and attention networks in ADHD [@faraone2024]."
+      ],
+      "widget": {"type": "networks"}
+    },
+    {
+      "h": "Many networks, a little each",
+      "parent": [
+        "Larger and more careful studies have made the picture less tidy. A review of 30 brain-connection studies found no single location that consistently differed [@cortese2021].",
+        "A very large study of children found that small differences spread across all brain networks, added together, related to ADHD symptoms better than any single network [@mooney2024]. ADHD looks less like one faulty part and more like a brain-wide pattern."
+      ],
+      "trainee": [
+        "A whole-brain coordinate meta-analysis of 30 resting-state fMRI studies (1,978 participants) found no spatial convergence [@cortese2021].",
+        "In ABCD (N = 5,543), a \"polyneuro\" score aggregating small connectivity effects across all networks related to symptoms [@mooney2024]. Koirala and colleagues argue for this global, dimensional view over localizationist models [@koirala2024]."
+      ]
+    }
+  ],
+  "myths": [
+    {"belief": "ADHD lives in one brain region.", "evidence": "Findings are spread across many regions and networks, each with small effects, which is why reviewers now favour a global rather than localized model [@koirala2024] [@cortese2021]."}
+  ],
+  "quiz": [
+    {"q": "The default mode interference hypothesis proposes that:", "opts": ["The default mode network is absent in ADHD", "Mind-wandering network activity intrudes during tasks, causing lapses", "Attention networks are overactive at rest only"], "a": 1, "why": "DMN activity that fails to quiet during tasks may cause periodic lapses [@sonugabarke2007]."},
+    {"q": "A whole-brain meta-analysis of 30 resting-state fMRI studies in ADHD found:", "opts": ["A consistent hub in the right caudate", "No consistent location of differences", "Large effects in the thalamus"], "a": 1, "why": "No spatial convergence across studies [@cortese2021]."}
+  ]
+}

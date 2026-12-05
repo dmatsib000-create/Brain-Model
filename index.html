@@ -1,5 +1,58 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>ADHD Brain Model</title>
-<meta http-equiv="refresh" content="0; url=prototype/">
-<link rel="canonical" href="prototype/"></head>
-<body><p><a href="prototype/">Open the ADHD Brain Model</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHD Brain Model</title>
+<meta name="description" content="An interactive, cited 3D model of the brain in ADHD for parents, medical students and residents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>ADHD Brain Model <span>draft</span></h1>
+  <div class="hdr">
+    <div class="seg" role="group" aria-label="Reading depth">
+      <button id="mParent" aria-pressed="true">Parent</button>
+      <button id="mTrainee" aria-pressed="false">Trainee</button>
+    </div>
+    <button class="ghost" id="reviewBtn">Review</button>
+    <button class="ghost" id="aboutBtn">About</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="levels" aria-label="Modules">
+    <p>Modules</p>
+    <ol id="levels"></ol>
+  </nav>
+  <section class="viewer" aria-label="3D brain model">
+    <div id="stage"></div>
+    <div class="vtop"><span id="picked" hidden></span></div>
+    <div id="load">Loading the 3D brain…</div>
+    <p class="sr" id="sceneText" aria-live="polite"></p>
+    <div class="vnote"><span><b>Drag</b> to rotate · <b>scroll</b> to zoom · <b>click</b> any part to name it</span><span id="legend"></span></div>
+  </section>
+  <article class="card" id="card" aria-live="polite"><p>Loading…</p></article>
+</div>
+
+<dialog id="review" aria-label="Review questions">
+  <button class="ghost close">Close</button>
+  <h2>Review</h2>
+  <div class="rbody"></div>
+</dialog>
+
+<dialog id="about" aria-label="About this model">
+  <button class="ghost close">Close</button>
+  <h2>About this model</h2>
+  <p>A teaching model of what brain research does and does not show about ADHD, for parents who want the real science and for medical students and residents. Every claim links to its source, with a badge showing the kind of evidence.</p>
+  <p><strong>Findings are group averages.</strong> They are small and overlap heavily between groups, and nothing here can diagnose or describe one person. This is education, not medical advice.</p>
+  <p><strong>Concept and clinical direction:</strong> David. Content drafted with AI assistance (Claude) and reviewed by David.</p>
+  <p><strong>3D brain:</strong> Human Reference Atlas (HuBMAP) brain, derived from the Allen Human Reference Atlas 3D (Ding et al. 2016), CC BY 4.0. Converted, compressed and recoloured for teaching. VTA position and network colours are approximations.</p>
+  <p><strong>Licences:</strong> code MIT; teaching content CC BY-NC 4.0. Your answers are stored only in this browser.</p>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

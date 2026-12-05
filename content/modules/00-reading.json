@@ -1,0 +1,61 @@
+{
+  "id": "reading",
+  "num": 0,
+  "level": "Start here",
+  "title": "How to read a brain finding",
+  "minutes": 8,
+  "scene": {"preset": "overview"},
+  "predict": {
+    "q": "The largest MRI study of ADHD found the amygdala about 0.19 standard deviations smaller on average. Pick one child with ADHD and one without at random. How often does the child with ADHD have the smaller amygdala?",
+    "opts": ["About 95% of the time", "About 75% of the time", "About 55% of the time", "Exactly 50% of the time"],
+    "a": 2,
+    "fb": "About 55%, barely better than a coin toss. A real group difference can still be almost invisible in any one child."
+  },
+  "sections": [
+    {
+      "h": "Group averages, not individual brains",
+      "parent": [
+        "Almost every brain finding in ADHD is a difference between group averages. When researchers say a structure is \"smaller in ADHD\", they mean the average across hundreds or thousands of children is a little smaller [@hoogman2017].",
+        "The ranges of the two groups overlap almost completely. That is why no scan, blood test or EEG can diagnose ADHD in one child [@faraone2024]. The diagnosis still rests on a careful history and on how a child functions at home and at school."
+      ],
+      "trainee": [
+        "Imaging and genetic findings in ADHD are reported as standardized mean differences (Cohen's d). The largest subcortical effect in ENIGMA-ADHD was d = −0.19 for the amygdala [@hoogman2017].",
+        "Two summaries make d concrete. Overlap of two normal distributions is OVL = 2Φ(−|d|/2). The probability of superiority, the chance a random case scores lower than a random control, is Φ(|d|/√2). At d = 0.19 those are 92% and 55%. No biological marker has the sensitivity and specificity needed for individual diagnosis [@faraone2024]."
+      ],
+      "widget": {"type": "overlap", "d": 0.19}
+    },
+    {
+      "h": "Why small studies mislead",
+      "parent": [
+        "Early brain studies of ADHD often scanned 20 or 30 children per group. Small studies that happen to find big differences get published, and later, larger studies usually find much smaller ones [@koirala2024].",
+        "So when a headline reports a dramatic brain difference, the first question is how many people were studied, and whether a larger study confirmed it."
+      ],
+      "trainee": [
+        "Underpowered studies inflate effect sizes and replicate poorly. Koirala and colleagues argue that this, together with heterogeneity, explains much of the field's inconsistency [@koirala2024].",
+        "Coordinate-based meta-analyses make the point: 96 structural and functional studies in children and adolescents showed no consistent location [@samea2019], and 30 resting-state fMRI studies showed no spatial convergence [@cortese2021]. Large pooled samples such as ENIGMA give smaller but more trustworthy estimates [@hoogman2017]."
+      ]
+    },
+    {
+      "h": "Three more questions to ask",
+      "parent": [
+        "<strong>Same children over time, or different children at different ages?</strong> Following the same children shows change. Comparing different age groups can only suggest it [@shaw2007].",
+        "<strong>Could medication explain it?</strong> Good studies check. In the largest MRI study, medication did not explain the differences [@hoogman2017].",
+        "<strong>How strong is the evidence?</strong> Each citation in this app carries a badge, from a single study to a meta-analysis, so you can see at a glance how much weight it bears."
+      ],
+      "trainee": [
+        "<strong>Design:</strong> lifespan claims built from cross-sectional age bins are weaker than longitudinal trajectories such as Shaw's 824 scans of 446 children [@shaw2007].",
+        "<strong>Confounds:</strong> medication exposure, comorbidity, IQ, head motion and site. ENIGMA-ADHD tested medication, symptom scores and comorbidity and found they did not account for the subcortical effects [@hoogman2017].",
+        "<strong>Evidence level:</strong> badges distinguish mega- and meta-analyses, trials, registries and cohorts, single studies, mechanistic work and hypotheses."
+      ]
+    }
+  ],
+  "myths": [
+    {"belief": "A brain scan can show whether my child has ADHD.", "evidence": "No scan, gene test or EEG is accurate enough to diagnose ADHD in an individual. Group differences are real but small, with heavy overlap [@faraone2024] [@hoogman2017]."},
+    {"belief": "If a difference shows on a scan, it must be permanent.", "evidence": "Structural differences are clearest in childhood and are not significant in adult groups [@hoogman2017] [@hoogman2019], and cortical maturation in ADHD follows the usual pattern, only later [@shaw2007]."}
+  ],
+  "quiz": [
+    {"q": "A study reports d = 0.2 for a brain measure in ADHD. Which statement is correct?", "opts": ["Most children with ADHD have the difference", "The two groups' distributions overlap by more than 90%", "The measure could be used to screen for ADHD"], "a": 1, "why": "At d = 0.2 the distributions overlap by about 92%, so the measure cannot tell individuals apart."},
+    {"q": "Why did early, small imaging studies of ADHD often report large effects that later shrank?", "opts": ["Scanners have improved", "Small studies are noisy, and the ones with big effects were more likely to be published", "ADHD has become milder"], "a": 1, "why": "Low power plus selective publication inflates effect sizes; large consortia give more realistic estimates [@koirala2024]."},
+    {"q": "Which design best tests whether brain development in ADHD is delayed?", "opts": ["One scan each of children and adults with ADHD", "Repeated scans of the same children over years", "A single scan before and after medication"], "a": 1, "why": "Only repeated measures in the same people show a trajectory, as in Shaw 2007 [@shaw2007]."}
+  ]
+}
