@@ -2,7 +2,7 @@
 
 ## Concept and clinical direction
 
-David (developmental-behavioral pediatrics). Content drafted with AI assistance (Claude) and reviewed by David.
+David Matsibekker, M.D., F.A.A.P. (developmental-behavioral pediatrics). Content drafted with AI assistance (Claude) and reviewed by Dr. Matsibekker.
 
 ## 3D brain atlas
 

@@ -27,7 +27,7 @@ Then open the address it prints. Once the repo is public and GitHub Pages is set
 
 ## Licence and credits
 
-Code: MIT (`LICENSE`). Teaching content: CC BY-NC 4.0 (`LICENSE-CONTENT.md`). Concept and clinical direction by David; 3D atlas and other credits in `CREDITS.md`.
+Code: MIT (`LICENSE`). Teaching content: CC BY-NC 4.0 (`LICENSE-CONTENT.md`). Concept and clinical direction by David Matsibekker, M.D., F.A.A.P.; 3D atlas and other credits in `CREDITS.md`.
 
 ## Important caveat
 

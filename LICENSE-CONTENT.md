@@ -18,7 +18,7 @@ Third-party assets, such as the 3D brain atlas, keep their own licences; see `CR
 
 ## How to attribute
 
-> Brain-Model: an interactive model of the brain in ADHD. Concept and clinical direction by David. Licensed CC BY-NC 4.0.
+> Brain-Model: an interactive model of the brain in ADHD. Concept and clinical direction by David Matsibekker, M.D., F.A.A.P. Licensed CC BY-NC 4.0.
 > https://github.com/dmatsib000-create/Brain-Model
 
 You may share and adapt the content for non-commercial purposes, such as teaching, as long as you give this attribution, indicate if you made changes, and do not suggest that the authors endorse you or your use.
