@@ -11,10 +11,13 @@ const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* Mesh name -> group (deep structures and tissue classes). First match wins. */
 const GROUP_RULES = [
+  /* Misplaced in this atlas release (centre 5 mm from the midline, inside white matter): hidden. */
+  ["excluded", /posteroventral_putamen/],
   ["ventricle", /ventricle|aqueduct|central_canal/],
   ["brainstem", /peduncle|pons|pontine|medulla|inferior_olive|colliculus|pretectal/],
   ["sn", /substantia_nigra/],
   ["white", /white_matter|corpus_callosum|commissure|fornix|_tract_|tract_[LR]$|radiation|optic_chiasm/],
+  ["hypothalamus", /HTH|hypothalamus|mammill|zona_incerta/],
   ["caudate", /caudate/],
   ["putamen", /putamen/],
   ["pallidum", /globus_pallidus/],
@@ -23,17 +26,18 @@ const GROUP_RULES = [
   ["amygdala", /amygdal|central_nuclear_group|_lateral_nucleus_|basolateral_nucleus|basomedial_nucleus|anterior_cortical_nucleus|posterior_cortical_nucleus|_medial_nucleus_/],
   ["hippocampus", /_of_hippocampus/],
   ["cerebellum", /cerebell|vermis/],
-  ["hypothalamus", /HTH|mammill|zona_incerta/],
   ["cortex", /gyr|lobule|pole|operculum|cuneus|insul|cingul|piriform|planum|ambiens|parahippocampal|olfactory|rostral|perirhinal|agranular|limen/],
 ];
-/* Cortical mesh -> teaching region. Labels "frontal_pole", "frontomarginal_gyrus" and
-   "paracingulate_gyrus" sit in implausible places in this release, so they get no region. */
+/* These labels sit in implausible places in this release (e.g. "frontal pole" at the back of
+   the brain), so the meshes stay visible but get no region and no anatomical name. */
+const UNCERTAIN = /frontal_pole|frontomarginal|paracingulate|perirhinal|atrium_of_lateral_ventricle/;
+/* Cortical mesh -> teaching region. First match wins. */
 const REGION_RULES = [
   ["mfg", /middle_frontal_gyrus/],
   ["sfg", /superior_frontal_gyrus/],
   ["ifg", /inferior_frontal_gyrus/],
   ["ofc", /orbital_gyrus|gyrus_rectus/],
-  ["acc", /cingulate_gyrus_rostral_anterior|subcallosal/],
+  ["acc", /cingulate_gyrus_rostral_anterior/],
   ["pcc", /cingulate_gyrus_caudal_posterior|ingulo_parahippocampal_isthmus/],
   ["precuneus", /precuneus/],
   ["angular", /angular_gyrus/],
@@ -43,7 +47,9 @@ const REGION_RULES = [
   ["fop", /frontal_operculum/],
   ["precentral", /precentral_gyrus/],
   ["postcentral", /postcentral_gyrus|parietal_operculum|paracentral/],
-  ["temporal", /temporal_gyrus|temporal_pole|planum|heschl|transverse_temporal/],
+  ["tpole", /temporal_pole/],
+  ["mtg", /middle_temporal_gyrus/],
+  ["temporal", /(?<!occipito)temporal_gyrus|planum|heschl|transverse_temporal/],
   ["fusiform", /fusiform/],
   ["parahippocampal", /parahippocampal_gyrus|ambiens|perirhinal/],
   ["occipital", /occipital|cuneus|lingual/],
@@ -56,7 +62,7 @@ export const NAMES = {
   ofc: "Orbitofrontal cortex", acc: "Anterior cingulate", pcc: "Posterior cingulate", precuneus: "Precuneus",
   angular: "Angular gyrus", supramarginal: "Supramarginal gyrus", spl: "Superior parietal lobule", insula: "Insula",
   fop: "Frontal operculum", precentral: "Precentral gyrus", postcentral: "Postcentral and paracentral cortex",
-  temporal: "Temporal cortex", fusiform: "Fusiform gyrus", parahippocampal: "Parahippocampal cortex", occipital: "Occipital cortex",
+  temporal: "Temporal cortex", tpole: "Temporal pole", mtg: "Middle temporal gyrus", fusiform: "Fusiform gyrus", parahippocampal: "Parahippocampal cortex", occipital: "Occipital cortex",
 };
 const pretty = n => n.replace(/^Allen_|^VH_F_/, "").replace(/_[LR]$/, "").replace(/_/g, " ")
   .replace(/\bHTH\b/, "hypothalamus").replace(/^./, c => c.toUpperCase());
@@ -100,9 +106,12 @@ export async function createViewer(stage, { onPick, onProgress, glbUrl }) {
     if (!o.isMesh) return;
     const name = o.name || o.parent?.name || "";
     const g = (GROUP_RULES.find(([, r]) => r.test(name)) || ["other"])[0];
-    const r = g === "cortex" ? (REGION_RULES.find(([, re]) => re.test(name)) || [null])[0] : null;
+    const unsure = UNCERTAIN.test(name);
+    const r = g === "cortex" && !unsure ? (REGION_RULES.find(([, re]) => re.test(name)) || [null])[0] : null;
     o.material = new THREE.MeshStandardMaterial({ color: 0x9fb4b8, roughness: 0.55, metalness: 0.02 });
-    o.userData = { name, group: g, region: r, side: side(name), label: pretty(name) };
+    o.userData = { name, group: g, region: r, side: side(name), solid: o.material,
+      label: unsure ? "Unnamed part (label uncertain in this atlas)" : pretty(name) };
+    if (g === "excluded") { o.visible = false; return; }
     const wb = new THREE.Box3().setFromObject(o); o.userData.center = wb.getCenter(new THREE.Vector3());
     parts.push(o);
     (groups[g] ||= []).push(o); if (r) (regions[r] ||= []).push(o);
@@ -163,7 +172,7 @@ export async function createViewer(stage, { onPick, onProgress, glbUrl }) {
       const hot = selected && (selected === region || selected === group);
       m.visible = mode !== "hidden";
       if (mode === "glass") { m.material = glass; m.renderOrder = 2; continue; }
-      if (m.material === glass) m.material = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.02 });
+      m.material = m.userData.solid;
       m.renderOrder = 0;
       m.material.color.setHex(col !== undefined ? col : BASE);
       m.material.transparent = mode === "faint"; m.material.opacity = mode === "faint" ? 0.35 : 1; m.material.depthWrite = mode !== "faint";
@@ -203,8 +212,11 @@ export async function createViewer(stage, { onPick, onProgress, glbUrl }) {
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); lblR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   new ResizeObserver(size).observe(stage); size();
   const clock = new THREE.Clock();
+  let onScreen = true;
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.1);
+    if (!onScreen || document.hidden) return;
     if (tween) {
       tween.t = Math.min(1, tween.t + dt / 1.1); const k = tween.t < .5 ? 2 * tween.t * tween.t : 1 - Math.pow(-2 * tween.t + 2, 2) / 2;
       camera.position.lerpVectors(tween.from, tween.to, k); controls.target.lerpVectors(tween.tf, new THREE.Vector3(), k);

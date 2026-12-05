@@ -6,7 +6,7 @@
   "minutes": 8,
   "scene": {"preset": "overview"},
   "predict": {
-    "q": "The largest MRI study of ADHD found the amygdala about 0.19 standard deviations smaller on average. Pick one child with ADHD and one without at random. How often does the child with ADHD have the smaller amygdala?",
+    "q": "A large international MRI mega-analysis (ENIGMA-ADHD, 3,242 participants) found the amygdala about 0.19 standard deviations smaller on average. Pick one child with ADHD and one without at random. How often does the child with ADHD have the smaller amygdala?",
     "opts": ["About 95% of the time", "About 75% of the time", "About 55% of the time", "Exactly 50% of the time"],
     "a": 2,
     "fb": "About 55%, barely better than a coin toss. A real group difference can still be almost invisible in any one child."
@@ -16,11 +16,11 @@
       "h": "Group averages, not individual brains",
       "parent": [
         "Almost every brain finding in ADHD is a difference between group averages. When researchers say a structure is \"smaller in ADHD\", they mean the average across hundreds or thousands of children is a little smaller [@hoogman2017].",
-        "The ranges of the two groups overlap almost completely. That is why no scan, blood test or EEG can diagnose ADHD in one child [@faraone2024]. The diagnosis still rests on a careful history and on how a child functions at home and at school."
+        "The ranges of the two groups overlap almost completely. That is why no scan, blood test or EEG can diagnose ADHD in one child [@cortese2023]. The diagnosis still rests on a careful history and on how a child functions at home and at school."
       ],
       "trainee": [
-        "Imaging and genetic findings in ADHD are reported as standardized mean differences (Cohen's d). The largest subcortical effect in ENIGMA-ADHD was d = −0.19 for the amygdala [@hoogman2017].",
-        "Two summaries make d concrete. Overlap of two normal distributions is OVL = 2Φ(−|d|/2). The probability of superiority, the chance a random case scores lower than a random control, is Φ(|d|/√2). At d = 0.19 those are 92% and 55%. No biological marker has the sensitivity and specificity needed for individual diagnosis [@faraone2024]."
+        "Imaging findings in ADHD are usually reported as standardized mean differences (Cohen's d). The largest subcortical effect in ENIGMA-ADHD was d = −0.19 for the amygdala [@hoogman2017].",
+        "Two summaries make d concrete. Overlap of two normal distributions is OVL = 2Φ(−|d|/2). The probability of superiority, the chance a random case scores lower than a random control, is Φ(|d|/√2). At d = 0.19 those are 92% and 55%. A systematic review of 780 studies found no candidate biomarker for ADHD or other neurodevelopmental disorders with sensitivity and specificity of at least 80% in two or more independent studies [@cortese2023]."
       ],
       "widget": {"type": "overlap", "d": 0.19}
     },
@@ -39,7 +39,7 @@
       "h": "Three more questions to ask",
       "parent": [
         "<strong>Same children over time, or different children at different ages?</strong> Following the same children shows change. Comparing different age groups can only suggest it [@shaw2007].",
-        "<strong>Could medication explain it?</strong> Good studies check. In the largest MRI study, medication did not explain the differences [@hoogman2017].",
+        "<strong>Could medication explain it?</strong> Good studies check. In a large international MRI mega-analysis (ENIGMA-ADHD, 3,242 participants), medication did not explain the differences [@hoogman2017].",
         "<strong>How strong is the evidence?</strong> Each citation in this app carries a badge, from a single study to a meta-analysis, so you can see at a glance how much weight it bears."
       ],
       "trainee": [
@@ -50,8 +50,8 @@
     }
   ],
   "myths": [
-    {"belief": "A brain scan can show whether my child has ADHD.", "evidence": "No scan, gene test or EEG is accurate enough to diagnose ADHD in an individual. Group differences are real but small, with heavy overlap [@faraone2024] [@hoogman2017]."},
-    {"belief": "If a difference shows on a scan, it must be permanent.", "evidence": "Structural differences are clearest in childhood and are not significant in adult groups [@hoogman2017] [@hoogman2019], and cortical maturation in ADHD follows the usual pattern, only later [@shaw2007]."}
+    {"belief": "A brain scan can show whether my child has ADHD.", "evidence": "No scan, gene test or EEG is accurate enough to diagnose ADHD in an individual. Group differences are real but small, with heavy overlap [@cortese2023] [@hoogman2017]."},
+    {"belief": "If a difference shows on a scan, it must be permanent.", "evidence": "Many differences are smaller in older age groups [@hoogman2017] [@hoogman2019]. Following the same children shows the cortex often catches up in those whose ADHD eases, but differences can persist when ADHD continues into adulthood [@shaw2013]."}
   ],
   "quiz": [
     {"q": "A study reports d = 0.2 for a brain measure in ADHD. Which statement is correct?", "opts": ["Most children with ADHD have the difference", "The two groups' distributions overlap by more than 90%", "The measure could be used to screen for ADHD"], "a": 1, "why": "At d = 0.2 the distributions overlap by about 92%, so the measure cannot tell individuals apart."},

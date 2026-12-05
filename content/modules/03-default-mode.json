@@ -15,12 +15,12 @@
     {
       "h": "Networks that take turns",
       "parent": [
-        "Large brain networks take turns. Task networks, such as the frontoparietal and dorsal attention networks, switch on when we focus. The <strong>default mode network</strong>, shown in green, switches on when the mind wanders [@castellanos2012].",
+        "Large brain networks tend to work in opposition: attention networks rise when we focus, and the <strong>default mode network</strong>, shown in green, rises when the mind wanders. The frontoparietal network sits between the two [@castellanos2012].",
         "One leading idea is that in ADHD the default mode network does not quiet down as fully during tasks, so lapses intrude. That would fit the moment-to-moment ups and downs in attention that families see [@sonugabarke2007]."
       ],
       "trainee": [
-        "Default mode interference hypothesis: low-frequency DMN activity persists into task states and intrudes on task-positive networks, producing periodic lapses and greater reaction-time variability [@sonugabarke2007].",
-        "Pooled data show reduced anticorrelation between default mode and attention networks in ADHD [@faraone2024]."
+        "Default mode interference hypothesis: low-frequency DMN activity persists into task states and intrudes on task-positive networks, producing periodic lapses and greater reaction-time variability [@sonugabarke2007]; it remains a hypothesis, and the effects that support it are small [@norman2023].",
+        "A mega-analysis of 2,602 children (1,301 with ADHD and 1,301 matched controls; mean age about 11) found slightly less anticorrelation between the default mode and the dorsal attention, salience and somatomotor networks in ADHD (d about 0.14 to 0.17) [@norman2023]. Coordinate-based meta-analysis finds no consistent location [@cortese2021]."
       ],
       "widget": {"type": "networks"}
     },
@@ -28,7 +28,7 @@
       "h": "Many networks, a little each",
       "parent": [
         "Larger and more careful studies have made the picture less tidy. A review of 30 brain-connection studies found no single location that consistently differed [@cortese2021].",
-        "A very large study of children found that small differences spread across all brain networks, added together, related to ADHD symptoms better than any single network [@mooney2024]. ADHD looks less like one faulty part and more like a brain-wide pattern."
+        "A very large study of children found that small connection differences across the brain, added together, related to ADHD symptoms; the best-performing score drew on all networks, most strongly the default mode and cingulo-opercular networks, and held up in a second cohort [@mooney2024]. ADHD looks less like one faulty part and more like a brain-wide pattern."
       ],
       "trainee": [
         "A whole-brain coordinate meta-analysis of 30 resting-state fMRI studies (1,978 participants) found no spatial convergence [@cortese2021].",

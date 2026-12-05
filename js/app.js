@@ -1,9 +1,17 @@
 import * as W from "./widgets.js";
 
 /* ---------- storage (learner's browser only) ---------- */
+/* Values that could not be saved (storage blocked or full) are kept in memory for this visit. */
+const mem = new Map();
 const store = {
-  get(k, d) { try { const v = localStorage.getItem("abm:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("abm:" + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  get(k, d) {
+    if (mem.has(k)) return mem.get(k);
+    try { const v = localStorage.getItem("abm:" + k); if (v !== null) return JSON.parse(v); } catch { /* blocked */ }
+    return d;
+  },
+  set(k, v) {
+    try { localStorage.setItem("abm:" + k, JSON.stringify(v)); mem.delete(k); } catch { mem.set(k, v); }
+  },
 };
 
 /* ---------- state ---------- */
@@ -14,7 +22,7 @@ let viewer = null, sceneState = {};
 const card = document.getElementById("card");
 const $ = s => document.querySelector(s);
 
-const BADGE = { review: "expert review", meta: "meta-analysis", nma: "network meta-analysis", registry: "registry study", cohort: "cohort study", gwas: "genome-wide study", theory: "hypothesis", atlas: "atlas", learning: "education research" };
+const BADGE = { review: "expert review", meta: "meta-analysis", nma: "network meta-analysis", registry: "registry study", cohort: "cohort study", gwas: "genome-wide study", theory: "hypothesis", atlas: "atlas", learning: "education research", study: "single study", mega: "mega-analysis" };
 const NETS = {
   fpn: { name: "Frontoparietal", col: "#d28e05", hex: 0xd28e05, regions: ["mfg", "ifg", "supramarginal"], what: "Flexible, moment-to-moment control" },
   con: { name: "Cingulo-opercular", col: "#9887ef", hex: 0x9887ef, regions: ["acc", "insula", "fop"], what: "Keeping the task set in place" },
@@ -64,12 +72,17 @@ function optButtons(q, ans, cls, extra = "") {
   return `<div class="opts">${q.opts.map((o, i) => `<button class="opt ${cls} ${ans !== null ? (i === q.a ? "right" : (i === ans ? "wrong" : "")) : ""}" data-i="${i}" ${extra} ${ans !== null ? 'aria-disabled="true"' : ""}>${o}${ans !== null && i === q.a ? '<span class="sr"> (correct answer)</span>' : ""}</button>`).join("")}</div>`;
 }
 
-function renderCard() {
+function renderCard(focusSel) {
   const m = MODS[view];
   if (!m) return;
+  /* New module: reset the 3D scene. Same module (quiz answer, mode switch): keep the user's choices. */
+  if (sceneState.mod !== m.id) {
+    sceneState = { ...(m.scene || {}), mod: m.id, cx: "sub", dset: "all", drug: "none" };
+    if (m.scene && m.scene.nets) Object.assign(netOn, m.scene.nets);
+  }
   const done = store.get("pred:" + m.id, null);
   const mounts = [];
-  const wctx = { setScene, netOn, cx: sceneState.cx || "sub" };
+  const wctx = { setScene, netOn, cx: sceneState.cx, dset: sceneState.dset, drug: sceneState.drug };
   const widget = spec => {
     let w = null;
     if (spec.type === "overlap") w = W.overlap({ d: spec.d });
@@ -82,8 +95,8 @@ function renderCard() {
       const d = m.data[spec.data];
       const isIRR = spec.data === "outcomes";
       w = W.dotci(isIRR
-        ? { title: d.title, rows: d.rows, min: 0.7, max: 1.1, ref: 1, refLabel: "no difference", axisLabel: "Incidence rate ratio", note: cites(d.note), better: { side: "left", text: "← lower with medication" } }
-        : { title: d.title, rows: d.rows, min: -0.7, max: 1.3, ref: 0, refLabel: "placebo", axisLabel: "Standardized mean difference", note: cites(m.data.efficacyNote + " [@cortese2018]"), better: { side: "right", text: "more improvement →" } });
+        ? { title: d.title, rows: d.rows, min: 0.7, max: 1.1, log: true, ticks: [0.8, 0.9, 1.1], ref: 1, refLabel: "no difference", axisLabel: "Incidence rate ratio", note: cites(d.note), better: { side: "left", text: "← lower with medication" } }
+        : { title: d.title, rows: d.rows, min: -0.7, max: 1.3, ticks: [-0.5, 0.5, 1], ref: 0, refLabel: "placebo", axisLabel: "Standardized mean difference (higher = more improvement than placebo)", note: cites(m.data.efficacyNote + " [@cortese2018]"), better: { side: "right", text: "more improvement →" } });
     }
     if (!w) return "";
     if (w.mount) mounts.push(w.mount);
@@ -112,8 +125,7 @@ function renderCard() {
   h += `</div>`;
   card.innerHTML = h; card.scrollTop = 0;
   mounts.forEach(f => f(card));
-  sceneState = { ...(m.scene || {}), cx: "sub", dset: "all", drug: "none" };
-  if (m.scene && m.scene.nets) Object.assign(netOn, m.scene.nets);
+  if (focusSel) card.querySelector(focusSel)?.focus({ preventScroll: true });
   card.querySelectorAll("[data-net]").forEach(b => b.setAttribute("aria-pressed", netOn[b.dataset.net]));
   applyScene();
 }
@@ -132,11 +144,13 @@ function applyScene() {
   }
   if (p === "structure") {
     const set = sceneState.dset || "all";
-    const D = m.data.d[set];
+    const D = (m.data && m.data.d && m.data.d[set]) || {};
     if (sceneState.cx === "sa" || sceneState.cx === "th") {
-      const regs = sceneState.cx === "sa" ? ["sfg", "mfg", "ifg", "ofc", "acc", "pcc", "temporal"] : ["fusiform", "temporal"];
-      preset = { camera: sceneState.cx === "sa" ? "left" : "below", cortex: "glass", colors: Object.fromEntries(regs.map(r => [r, 0xe4572e])), labels: sceneState.cx === "sa" ? ["mfg", "acc", "temporal"] : ["fusiform", "temporal"] };
-      legend = sceneState.cx === "sa" ? "Coral: frontal, cingulate and temporal regions where children with ADHD had less surface area on average" : "Coral: fusiform and temporal regions; thinner cortex on average in children with ADHD (temporal pole within the temporal colour)";
+      /* Hoogman 2019, children: regions whose difference survived split-half validation (Tables 1 and 2).
+         Atlas regions approximate the Desikan-Killiany ones. */
+      const regs = sceneState.cx === "sa" ? ["sfg", "mfg", "ofc", "acc", "pcc", "mtg"] : ["fusiform", "tpole"];
+      preset = { camera: sceneState.cx === "sa" ? "left" : "below", cortex: "glass", colors: Object.fromEntries(regs.map(r => [r, 0xe4572e])), labels: sceneState.cx === "sa" ? ["sfg", "mfg", "ofc", "mtg"] : ["fusiform", "tpole"] };
+      legend = sceneState.cx === "sa" ? "Coral (approximate): frontal, orbitofrontal, cingulate and middle temporal regions where smaller surface area in children with ADHD held up in a validation check. Smaller differences were found in most other regions too." : "Coral (approximate): fusiform gyrus and temporal pole, where cortex was thinner on average in children with ADHD";
     } else {
       const colors = {}, labelText = {};
       for (const [k, d] of Object.entries(D)) { colors[k] = d === null ? 0x7f9196 : lerp(0xf0b49e, 0xc8371a, (Math.abs(d) - 0.1) / 0.1); labelText[k] = `${m.data.names[k]}: ${d === null ? "n.s." : "d " + d.toFixed(2).replace("-", "−")}`; }
@@ -173,10 +187,11 @@ function applyScene() {
 card.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const m = MODS[view];
-  if (b.classList.contains("pr")) { if (store.get("pred:" + m.id, null) === null) { store.set("pred:" + m.id, +b.dataset.i); renderCard(); card.querySelector("#body h3")?.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
+  if (b.classList.contains("pr")) { if (store.get("pred:" + m.id, null) === null) { store.set("pred:" + m.id, +b.dataset.i); renderCard(`.pr[data-i="${b.dataset.i}"]`); $("#announce").textContent = m.predict.fb.replace(/\s*\[@\w+\]/g, "") + " The module is now open."; card.querySelector("#body h3")?.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
   if (b.classList.contains("qz")) {
     const i = +b.dataset.q, k = "q:" + qid(m.id, i);
-    if (store.get(k, null) === null) { const a = +b.dataset.i; store.set(k, a); record(qid(m.id, i), a === m.quiz[i].a); const y = card.scrollTop; renderCard(); card.scrollTop = y; renderNav(); }
+    if (store.get(k, null) === null) { const a = +b.dataset.i; store.set(k, a); record(qid(m.id, i), a === m.quiz[i].a); const y = card.scrollTop; renderCard(`.qz[data-q="${i}"][data-i="${a}"]`); card.scrollTop = y; renderNav();
+      $("#announce").textContent = (a === m.quiz[i].a ? "Correct. " : "Not quite. ") + m.quiz[i].why.replace(/\s*\[@\w+\]/g, ""); }
     return;
   }
   if (b.dataset.select) { selectKey(b.dataset.select); return; }
@@ -191,8 +206,9 @@ function selectKey(k) { if (!viewer) return; viewer.stopSpin(); viewer.select(vi
 $("#levels").addEventListener("click", e => {
   const b = e.target.closest("button[data-view]"); if (!b) return;
   view = b.dataset.view; store.set("view", view); if (viewer) viewer.select(null); renderNav(); renderCard();
+  $(`#levels [data-view="${view}"]`)?.focus();
 });
-const setMode = md => { mode = md; store.set("mode", md); $("#mParent").setAttribute("aria-pressed", md === "parent"); $("#mTrainee").setAttribute("aria-pressed", md === "trainee"); const y = card.scrollTop; renderCard(); card.scrollTop = y; };
+const setMode = md => { mode = md; store.set("mode", md); $("#mParent").setAttribute("aria-pressed", md === "parent"); $("#mTrainee").setAttribute("aria-pressed", md === "trainee"); const y = card.scrollTop; renderCard(); card.scrollTop = y; $(md === "parent" ? "#mParent" : "#mTrainee").focus(); };
 $("#mParent").onclick = () => setMode("parent");
 $("#mTrainee").onclick = () => setMode("trainee");
 
@@ -204,7 +220,8 @@ function renderReview() {
   const body = dlg.querySelector(".rbody");
   if (!items.length) { body.innerHTML = `<p>Nothing is due for review. Questions you answer come back after a day, then after 3, 7, 21 and 60 days if you keep getting them right.</p>`; return; }
   const { m, q, i } = items[0];
-  body.innerHTML = `<p class="kicker">From Module ${m.num}: ${m.title} · ${items.length} due</p><p class="q">${q.q}</p>${optButtons(q, null, "rq", `data-m="${m.id}" data-q="${i}"`)}<p class="fb hidden"></p>`;
+  body.innerHTML = `<p class="kicker">From Module ${m.num}: ${m.title} · ${items.length} due</p><p class="q">${q.q}</p>${optButtons(q, null, "rq", `data-m="${m.id}" data-q="${i}"`)}<p class="fb hidden" role="status"></p><ol class="refs"></ol>`;
+  body.querySelector("button.rq")?.focus();
 }
 dlg.addEventListener("click", e => {
   const b = e.target.closest("button.rq"); if (!b || b.getAttribute("aria-disabled")) return;
@@ -213,8 +230,9 @@ dlg.addEventListener("click", e => {
   dlg.querySelectorAll("button.rq").forEach((x, j) => { x.setAttribute("aria-disabled", "true"); if (j === q.a) x.classList.add("right"); else if (j === a) x.classList.add("wrong"); });
   const fb = dlg.querySelector(".rbody .fb"); fb.classList.remove("hidden");
   fb.innerHTML = `${a === q.a ? "Correct. " : "Not quite. "}${cites(q.why)} <button class="chipb next">Next</button>`;
+  fb.querySelector(".next").focus();
 });
-dlg.addEventListener("click", e => { if (e.target.closest(".next")) renderReview(); if (e.target.closest(".cite")) { const k = e.target.closest(".cite").dataset.ref; dlg.querySelector(".rbody").insertAdjacentHTML("beforeend", `<ol class="refs">${refItem(k)}</ol>`); } });
+dlg.addEventListener("click", e => { if (e.target.closest(".next")) renderReview(); if (e.target.closest(".cite")) { const k = e.target.closest(".cite").dataset.ref; const ol = dlg.querySelector(".rbody .refs"); if (ol && REFS[k]) ol.innerHTML = refItem(k); } });
 
 /* about dialog */
 $("#aboutBtn").onclick = () => $("#about").showModal();
@@ -223,13 +241,19 @@ document.querySelectorAll("dialog .close").forEach(b => b.onclick = () => b.clos
 /* ---------- boot ---------- */
 async function boot() {
   $("#mParent").setAttribute("aria-pressed", mode === "parent"); $("#mTrainee").setAttribute("aria-pressed", mode === "trainee");
-  const [refs, idx] = await Promise.all([fetch("content/references.json").then(r => r.json()), fetch("content/modules/index.json").then(r => r.json())]);
+  const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
+  const [refs, idx] = await Promise.all([getJSON("content/references.json"), getJSON("content/modules/index.json")]);
   for (const r of refs.refs) REFS[r.id] = r;
   INDEX = idx.modules;
-  const loaded = await Promise.all(INDEX.filter(e => e.file).map(e => fetch("content/modules/" + e.file).then(r => r.json())));
-  for (const m of loaded) MODS[m.id] = m;
-  if (!MODS[view]) view = "reading";
+  const want = INDEX.filter(e => e.file);
+  const loaded = await Promise.allSettled(want.map(e => getJSON("content/modules/" + e.file)));
+  loaded.forEach((res, i) => {
+    if (res.status === "fulfilled") MODS[res.value.id] = res.value;
+    else { console.error(res.reason); want[i].file = null; want[i].short += " (failed to load)"; }
+  });
+  if (!MODS[view]) view = Object.keys(MODS)[0];
   renderNav(); renderCard(); updateReviewCount();
+  setInterval(updateReviewCount, 60e3);
   try {
     const vm = await import("./viewer.js"); const createViewer = vm.createViewer; NAMES = vm.NAMES;
     viewer = await createViewer($("#stage"), {
@@ -250,4 +274,9 @@ async function boot() {
     const l = $("#load"); if (l) l.textContent = "The 3D model could not load in this browser. The text, figures and questions still work.";
   }
 }
-boot().catch(err => { console.error(err); card.innerHTML = `<p>Content failed to load. If you opened this file directly from disk, serve the folder over http instead (see README).</p>`; });
+boot().catch(err => {
+  console.error(err);
+  card.innerHTML = location.protocol === "file:"
+    ? `<p>Content failed to load. This page has to be served over http, not opened from disk (see README).</p>`
+    : `<p>Content failed to load. Please reload the page.</p>`;
+});

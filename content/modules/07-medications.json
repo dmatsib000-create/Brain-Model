@@ -24,22 +24,27 @@
         {"label": "Modafinil", "est": -0.16, "lo": -0.59, "hi": 0.28, "ns": true}
       ]
     },
-    "efficacyNote": "Standardized mean difference (SMD), sign flipped so that larger means more improvement. Source: Cortese et al. 2018 network meta-analysis of 133 trials. Guanfacine and clonidine also beat placebo in children; their estimates are in the paper.",
+    "efficacyNote": "Standardized mean difference (SMD), sign flipped so that larger means more improvement. Source: Cortese et al. 2018 network meta-analysis of 133 trials. Guanfacine (0.67), clonidine (0.71), bupropion (0.96, wide CI) and modafinil (0.62) also beat placebo in children; atomoxetine had the smallest effect.",
     "outcomes": {
-      "title": "Rate of a first event in the 2 years after diagnosis, started medication vs did not",
+      "title": "Rate of a first event in the 2 years after diagnosis: started and stayed on medication vs did not start",
       "rows": [
         {"label": "Suicidal behaviour", "est": 0.83, "lo": 0.78, "hi": 0.88},
         {"label": "Substance misuse", "est": 0.85, "lo": 0.83, "hi": 0.87},
         {"label": "Transport accidents", "est": 0.88, "lo": 0.82, "hi": 0.94},
-        {"label": "Criminality", "est": 0.87, "lo": 0.83, "hi": 0.90},
+        {"label": "Criminal convictions", "est": 0.87, "lo": 0.83, "hi": 0.9},
         {"label": "Accidental injuries", "est": 0.98, "lo": 0.96, "hi": 1.01, "ns": true}
       ],
-      "note": "Adjusted incidence rate ratio; below 1 means lower rates with medication. Source: Zhang et al. 2025, Swedish national registers, 148,581 people aged 6 to 64 (target trial emulation, an observational design)."
+      "note": "Adjusted incidence rate ratio; below 1 means lower rates with medication. Source: Zhang et al. 2025, Swedish national registers, 148,581 people aged 6 to 64 (transport accidents and criminality: ages 15 to 64, n = 89,672). Compares starting within 3 months and staying on treatment with not starting (target trial emulation, an observational design)."
     }
   },
   "predict": {
     "q": "Why does a stimulant help a child who is already hyperactive?",
-    "opts": ["It sedates the child", "It strengthens dopamine and noradrenaline signalling in prefrontal and striatal circuits", "It works mainly as a placebo", "It speeds up the whole brain equally"],
+    "opts": [
+      "It sedates the child",
+      "It strengthens dopamine and noradrenaline signalling in prefrontal and striatal circuits",
+      "It works mainly as a placebo",
+      "It speeds up the whole brain equally"
+    ],
     "a": 1,
     "fb": "Stimulants raise dopamine and noradrenaline where they are released, which improves signalling in the circuits that support attention and self-control. They are not sedatives."
   },
@@ -48,33 +53,33 @@
       "h": "Where the medicines act",
       "parent": [
         "Nerve cells in attention circuits talk using dopamine and noradrenaline. After each message, pumps called transporters pull these chemicals back in. <strong>Methylphenidate</strong> blocks the pumps, so the message lasts longer. <strong>Amphetamine</strong> blocks them too and also pushes more out [@faraone2018].",
-        "Non-stimulants work differently. <strong>Atomoxetine</strong> and <strong>viloxazine</strong> block mainly the noradrenaline pump. <strong>Guanfacine</strong> and <strong>clonidine</strong> act on receptors in the front of the brain that help its networks hold information [@arnsten2012] [@faraone2024]."
+        "Non-stimulants work differently. <strong>Atomoxetine</strong> blocks mainly the noradrenaline pump [@arnsten2011]. <strong>Viloxazine</strong> blocks it more moderately and also acts on some serotonin receptors [@yu2020]. <strong>Guanfacine</strong> and <strong>clonidine</strong> act on alpha-2 receptors in the front of the brain that help its networks hold information. Guanfacine targets these receptors more selectively; clonidine acts more strongly at sites linked to sleepiness and lower blood pressure [@arnsten2011]."
       ],
       "trainee": [
         "Methylphenidate is a DAT and NET blocker. Amphetamine is a DAT and NET substrate: it enters the terminal, disrupts vesicular storage via VMAT2, and drives reverse transport, producing larger catecholamine efflux; it is also a TAAR1 agonist [@faraone2018].",
-        "Prefrontal cortex has little DAT, so NET clears much of its dopamine; NET inhibitors therefore raise prefrontal dopamine and noradrenaline without much striatal dopamine, consistent with their low abuse potential [@delcampo2011]. Alpha-2A agonists act on postsynaptic receptors on prefrontal dendritic spines, closing HCN channels and strengthening network connectivity [@arnsten2012]."
+        "Prefrontal cortex has little DAT, so NET clears much of its dopamine; NET inhibitors therefore raise prefrontal dopamine and noradrenaline without much striatal dopamine, consistent with their low abuse potential [@delcampo2011]. Alpha-2A agonists act on postsynaptic receptors on prefrontal dendritic spines (guanfacine selectively; clonidine is a less selective alpha-2 agonist with stronger presynaptic, sedating actions and imidazoline-receptor effects on blood pressure), closing nearby ion channels and strengthening network connectivity [@arnsten2011]."
       ],
       "widget": {"type": "synapse"}
     },
     {
       "h": "The right amount",
       "parent": [
-        "More is not always better. The front of the brain works best with a moderate level of dopamine and noradrenaline; too little or too much both hurt focus, like a radio that needs the right tuning [@arnsten2012].",
+        "More is not always better. The front of the brain works best with a moderate level of dopamine and noradrenaline; too little or too much both hurt focus, like a radio that needs the right tuning [@arnsten2011].",
         "That is one reason doses are adjusted step by step, and why too high a dose can make a child flat or irritable."
       ],
       "trainee": [
-        "Prefrontal function follows an inverted-U relation to catecholamine signalling: moderate D1 and alpha-2A stimulation is optimal, while excess (as in high stress or high doses) impairs working memory [@arnsten2012].",
+        "Prefrontal function follows an inverted-U relation to catecholamine signalling: moderate catecholamine levels (D1 and alpha-2A stimulation) are optimal, while excess dopamine and noradrenaline (acting at D1, alpha-1 and beta receptors, as in high stress or high doses) impairs working memory [@arnsten2011].",
         "This framework explains why clinically effective stimulant doses are relatively low and why titration targets function, not maximum dose."
       ]
     },
     {
       "h": "How well they work",
       "parent": [
-        "In the largest comparison of medication trials, every medicine studied reduced core symptoms more than placebo in children. Amphetamines and methylphenidate had the biggest effects [@cortese2018].",
+        "In a large comparison of 133 medication trials, every medicine studied reduced core symptoms more than placebo in children. Amphetamines had the biggest effect, and methylphenidate also had a large, precisely estimated effect [@cortese2018].",
         "An improvement of 0.78, the figure for methylphenidate in children, is large by medical standards. It means a child on methylphenidate improves more than a child on placebo about 7 times in 10. Use the slider in Module 0 to see it."
       ],
       "trainee": [
-        "Network meta-analysis of 133 double-blind RCTs [@cortese2018]: in children and adolescents (clinician ratings, ~12 weeks), SMD −1.02 for amphetamines, −0.78 for methylphenidate, −0.56 for atomoxetine; all drugs beat placebo. On teacher ratings only methylphenidate and modafinil did. In adults, amphetamines −0.79, methylphenidate −0.49, bupropion −0.46, atomoxetine −0.45; modafinil did not differ from placebo.",
+        "Network meta-analysis of 133 double-blind RCTs [@cortese2018]: in children and adolescents (clinician ratings, ~12 weeks), SMD 1.02 for amphetamines, 0.78 for methylphenidate, 0.56 for atomoxetine (positive values favour the drug); all drugs beat placebo. On teacher ratings only methylphenidate and modafinil did; no teacher-rated data were available for amphetamines or clonidine. In adults, amphetamines 0.79, methylphenidate 0.49, bupropion 0.46, atomoxetine 0.45; modafinil did not differ from placebo.",
         "Weighing efficacy and tolerability, the authors supported methylphenidate first in children and adolescents and amphetamines first in adults for short-term treatment. Data beyond 12 weeks were insufficient."
       ],
       "widgets": [
@@ -85,25 +90,63 @@
     {
       "h": "Beyond symptom scores",
       "parent": [
-        "Families care about real life, not rating scales. A Swedish study of nearly 150,000 people followed those who did and did not start medication after diagnosis. Starting medication was linked to fewer first episodes of suicidal behaviour, substance misuse, transport accidents and crime over the next two years [@zhang2025].",
+        "Families care about real life, not rating scales. A Swedish study of nearly 150,000 people followed those who did and did not start medication after diagnosis. Starting and staying on medication was linked to fewer first episodes of suicidal behaviour, substance misuse, transport accidents and criminal convictions over the next two years [@zhang2025].",
         "This was not a randomized trial, so some of the difference could come from who chose medication, but the design was built to imitate a trial as closely as registry data allow."
       ],
       "trainee": [
-        "Target trial emulation in Swedish registers (2007 to 2020): 148,581 people with new ADHD diagnoses, 56.7% started medication (88.4% methylphenidate). Adjusted IRRs for first events: suicidal behaviour 0.83, substance misuse 0.85, transport accidents 0.88, criminality 0.87; accidental injuries 0.98 (not significant). Recurrent events were reduced for all five outcomes [@zhang2025].",
+        "Target trial emulation in Swedish registers (2007 to 2020): 148,581 people with new ADHD diagnoses, 56.7% started medication within 3 months (88.4% methylphenidate). Starting and staying on treatment was compared with not starting. Adjusted IRRs for first events: suicidal behaviour 0.83, substance misuse 0.85, transport accidents 0.88, criminal convictions 0.87; accidental injuries 0.98 (not significant). Recurrent events were reduced for all five outcomes [@zhang2025].",
         "Residual confounding by indication remains possible, so these are associations under strong design assumptions."
       ],
-      "widgets": [{"type": "dotci", "data": "outcomes"}]
+      "widgets": [
+        {"type": "dotci", "data": "outcomes"}
+      ]
     }
   ],
   "myths": [
     {"belief": "Stimulants work by sedating children.", "evidence": "Stimulants increase dopamine and noradrenaline signalling, improving control in prefrontal and striatal circuits; they do not sedate [@faraone2018] [@arnsten2012]."},
-    {"belief": "Medication only changes rating scales, not real life.", "evidence": "In national registry data, starting medication was associated with lower rates of suicidal behaviour, substance misuse, transport accidents and criminality [@zhang2025]."},
-    {"belief": "Medication causes the brain differences seen in ADHD.", "evidence": "The largest MRI study found that medication history did not explain the subcortical differences [@hoogman2017]."}
+    {"belief": "Medication only changes rating scales, not real life.", "evidence": "In national registry data, starting and staying on medication was associated with lower rates of suicidal behaviour, substance misuse, transport accidents and criminal convictions [@zhang2025]."},
+    {"belief": "Medication causes the brain differences seen in ADHD.", "evidence": "A large MRI mega-analysis of deep brain structures (ENIGMA-ADHD, 3,242 people) found that medication history did not explain the subcortical differences [@hoogman2017]."}
   ],
   "quiz": [
-    {"q": "Which medicine blocks DAT and NET but does not itself drive dopamine release?", "opts": ["Amphetamine", "Methylphenidate", "Guanfacine"], "a": 1, "why": "Methylphenidate is a reuptake blocker; amphetamine also releases catecholamines [@faraone2018]."},
-    {"q": "Guanfacine mainly acts on:", "opts": ["The dopamine transporter", "Alpha-2A receptors in prefrontal cortex", "Serotonin receptors"], "a": 1, "why": "Guanfacine is an alpha-2A agonist that strengthens prefrontal network signalling [@arnsten2012]."},
-    {"q": "In the Cortese 2018 network meta-analysis, which class had the largest effect on clinician-rated symptoms in children?", "opts": ["Atomoxetine", "Amphetamines", "Modafinil"], "a": 1, "why": "Amphetamines, SMD −1.02, then methylphenidate −0.78 [@cortese2018]."},
-    {"q": "An incidence rate ratio of 0.88 for transport accidents means:", "opts": ["88% fewer accidents", "About 12% lower rate among those who started medication", "No difference"], "a": 1, "why": "IRR 0.88 is a 12% relative reduction in rate, in observational data [@zhang2025]."}
+    {
+      "q": "Which medicine blocks DAT and NET but does not itself drive dopamine release?",
+      "opts": [
+        "Amphetamine",
+        "Methylphenidate",
+        "Guanfacine"
+      ],
+      "a": 1,
+      "why": "Methylphenidate is a reuptake blocker; amphetamine also releases catecholamines [@faraone2018]."
+    },
+    {
+      "q": "Guanfacine mainly acts on:",
+      "opts": [
+        "The dopamine transporter",
+        "Alpha-2A receptors in prefrontal cortex",
+        "Serotonin receptors"
+      ],
+      "a": 1,
+      "why": "Guanfacine is an alpha-2A agonist that strengthens prefrontal network signalling [@arnsten2012]."
+    },
+    {
+      "q": "In the Cortese 2018 network meta-analysis, which class had the largest effect on clinician-rated symptoms in children?",
+      "opts": [
+        "Atomoxetine",
+        "Amphetamines",
+        "Modafinil"
+      ],
+      "a": 1,
+      "why": "Amphetamines, SMD 1.02 versus placebo. Methylphenidate was 0.78; bupropion's 0.96 rests on few trials with a very wide CI [@cortese2018]."
+    },
+    {
+      "q": "An incidence rate ratio of 0.88 for transport accidents means:",
+      "opts": [
+        "88% fewer accidents",
+        "About 12% lower rate among those who started medication",
+        "No difference"
+      ],
+      "a": 1,
+      "why": "IRR 0.88 is a 12% relative reduction in rate, in observational data [@zhang2025]."
+    }
   ]
 }

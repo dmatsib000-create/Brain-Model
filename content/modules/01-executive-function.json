@@ -26,12 +26,12 @@
     {
       "h": "The networks behind them",
       "parent": [
-        "Executive skills do not live in one spot. They depend on brain-wide networks, chiefly a <strong>frontoparietal</strong> network that adjusts control from moment to moment and a <strong>cingulo-opercular</strong> network that keeps us on task [@braithwaite2026].",
+        "Executive skills do not live in one spot. They depend on brain-wide networks, chiefly a <strong>frontoparietal</strong> network that adjusts control from moment to moment and a <strong>cingulo-opercular</strong> network that keeps us on task [@dosenbach2007] [@braithwaite2026].",
         "On the model these are shown by colouring whole folds of the cortex, which is a simplification. Real network borders do not follow the folds."
       ],
       "trainee": [
-        "The frontoparietal network (lateral prefrontal and posterior parietal cortex) supports flexible, trial-by-trial control; the cingulo-opercular network (dorsal anterior cingulate, anterior insula and frontal operculum) supports sustained task-set maintenance [@braithwaite2026].",
-        "ADHD findings extend beyond these to dorsal and ventral attention, motor, visual and default networks [@castellanos2012]. Network maps on the model approximate published parcellations such as Yeo 2011 [@yeo2011]."
+        "The frontoparietal network (lateral prefrontal and posterior parietal cortex) supports flexible, trial-by-trial control; the cingulo-opercular network (dorsal anterior cingulate, anterior insula and frontal operculum) supports sustained task-set maintenance [@dosenbach2007].",
+        "ADHD findings extend beyond these to dorsal attention, motor, visual and default networks [@castellanos2012]. In Yeo's 7-network atlas the cingulo-opercular network corresponds most closely to the ventral attention (salience) network [@castellanos2012]. Network maps on the model approximate published parcellations such as Yeo 2011 [@yeo2011]."
       ],
       "widget": {"type": "networks"}
     },
@@ -42,29 +42,29 @@
         "In ADHD, the cortex reaches its peak thickness about three years later on average, especially in the front of the brain [@shaw2007]."
       ],
       "trainee": [
-        "Early EF development already recruits prefrontal cortex, with parietal and other regions contributing as networks integrate; neuroimaging in infants and preschoolers is still sparse and mostly fNIRS-based [@fiske2019].",
+        "Early EF development already recruits prefrontal cortex, with parietal and other regions contributing as networks integrate; neuroimaging in infants and preschoolers is still sparse and relies mainly on EEG and fNIRS [@fiske2019].",
         "Delayed prefrontal maturation in ADHD [@shaw2007] fits the protracted developmental course of the control networks [@braithwaite2026]."
       ]
     },
     {
       "h": "Executive function and ADHD",
       "parent": [
-        "As a group, people with ADHD score lower on executive function tests, but not every person with ADHD does, and these weaknesses also appear in many other conditions [@faraone2024] [@braithwaite2026].",
-        "Effort matters too. Newer work treats executive control as a cost-benefit choice: the brain weighs whether a task is worth the effort. In ADHD that weighing, and the reward signals behind it, may differ, which is why interest and immediate rewards change performance so much [@braithwaite2026]."
+        "As a group, people with ADHD score lower on executive function tests, but not every person with ADHD does [@willcutt2005], and these weaknesses also appear in many other conditions [@braithwaite2026].",
+        "Effort matters too. Newer work treats executive control as a cost-benefit choice: the brain weighs whether a task is worth the effort [@braithwaite2026]. In ADHD, reward processing differs on average [@koirala2024], which may help explain why interest and immediate rewards change performance so much."
       ],
       "trainee": [
-        "EF deficits in ADHD are group-level and heterogeneous; many individuals perform within the typical range [@faraone2024]. Braithwaite and colleagues frame EF as a transdiagnostic endophenotype rather than a specific marker of ADHD [@braithwaite2026].",
-        "They also cast EF as cost-benefit computation, linking control networks to valuation and reward circuitry, which connects this module to the fronto-striatal and mesolimbic circuits in Module 2 [@braithwaite2026] [@koirala2024]."
+        "A meta-analysis of 83 studies found EF deficits in ADHD at the group level (meta-analytic d about 0.5 to 0.7) but not in every individual, so EF weakness is neither necessary nor sufficient to explain all cases [@willcutt2005]. Braithwaite and colleagues frame EF as a transdiagnostic endophenotype rather than a specific marker of ADHD [@braithwaite2026].",
+        "They also cast EF performance as a cost-benefit computation shaped by reward and effort processing [@braithwaite2026], which connects this module to the fronto-striatal and mesolimbic reward circuits in Module 2 [@koirala2024]."
       ]
     }
   ],
   "myths": [
-    {"belief": "Executive function is fixed by early childhood.", "evidence": "Executive functions keep developing into adolescence and early adulthood, and they respond to practice, sleep, stress and exercise [@diamond2013] [@fiske2019]."},
-    {"belief": "Every child with ADHD has an executive function deficit.", "evidence": "EF weaknesses are common at the group level but not universal, and they also occur in other conditions [@faraone2024] [@braithwaite2026]."}
+    {"belief": "Executive function is fixed by early childhood.", "evidence": "Executive functions keep developing into adolescence and early adulthood, and they are affected by sleep, stress and exercise [@diamond2013] [@fiske2019]. Practice improves the trained tasks, but gains from computer-based training transfer narrowly [@diamond2013], and executive function training has done little to reduce mental health symptoms [@braithwaite2026]."},
+    {"belief": "Every child with ADHD has an executive function deficit.", "evidence": "EF weaknesses are common at the group level but not universal [@willcutt2005], and they also occur in other conditions [@braithwaite2026]."}
   ],
   "quiz": [
-    {"q": "Which network links lateral prefrontal and posterior parietal cortex and supports moment-to-moment control?", "opts": ["Default mode network", "Frontoparietal network", "Visual network"], "a": 1, "why": "The frontoparietal network supports flexible control; the cingulo-opercular network maintains the task set [@braithwaite2026]."},
+    {"q": "Which network links lateral prefrontal and posterior parietal cortex and supports moment-to-moment control?", "opts": ["Default mode network", "Frontoparietal network", "Visual network"], "a": 1, "why": "The frontoparietal network supports flexible control; the cingulo-opercular network maintains the task set [@dosenbach2007]."},
     {"q": "\"Unity and diversity\" of executive functions means:", "opts": ["They are one ability measured three ways", "They are related but separable abilities", "They are unrelated to each other"], "a": 1, "why": "Inhibition, updating and shifting correlate moderately yet are separable [@miyake2000]."},
-    {"q": "Which statement about executive function in ADHD is best supported?", "opts": ["All people with ADHD have EF deficits", "EF weaknesses are common at group level, not universal, and also seen in other conditions", "EF tests can diagnose ADHD"], "a": 1, "why": "EF weakness is heterogeneous and transdiagnostic [@faraone2024] [@braithwaite2026]."}
+    {"q": "Which statement about executive function in ADHD is best supported?", "opts": ["All people with ADHD have EF deficits", "EF weaknesses are common at group level, not universal, and also seen in other conditions", "EF tests can diagnose ADHD"], "a": 1, "why": "EF weakness is heterogeneous and transdiagnostic [@willcutt2005] [@braithwaite2026]."}
   ]
 }

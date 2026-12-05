@@ -36,12 +36,13 @@ export function overlap({ d = 0.19, label = "How big is a difference of", groups
 /* ---------- ENIGMA subcortical bars ---------- */
 export function subcortical(data, ctx) {
   const id = "sc" + Math.random().toString(36).slice(2, 7);
+  const sets = Object.keys(data.d), start = sets.includes(ctx.dset) ? ctx.dset : sets[0];
   const rows = set => Object.entries(data.d[set]).map(([k, d]) => `<button class="row ${d === null ? "ns" : ""}" data-select="${k}" aria-label="${data.names[k]}: ${d === null ? "no significant difference" : "d " + fmt(d)}">
       <span>${data.names[k]}</span><span class="bar"><b style="width:${d === null ? 0 : Math.abs(d) / 0.25 * 100}%"></b></span><span class="v">${d === null ? "n.s." : "d " + fmt(d)}</span></button>`).join("");
   return {
     html: `<figure class="widget" id="${id}"><figcaption>Average volume difference, ADHD vs comparison group</figcaption>
-      <div class="toggle" role="group" aria-label="Age group">${Object.keys(data.d).map((k, i) => `<button class="chipb" data-set="${k}" aria-pressed="${i === 0}">${data.setNames[k]}</button>`).join("")}</div>
-      <div class="rows">${rows(Object.keys(data.d)[0])}</div>
+      <div class="toggle" role="group" aria-label="Age group">${sets.map(k => `<button class="chipb" data-set="${k}" aria-pressed="${k === start}">${data.setNames[k]}</button>`).join("")}</div>
+      <div class="rows">${rows(start)}</div>
       <p class="fb">${data.note}</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id);
@@ -60,8 +61,8 @@ export function maturation() {
   return {
     html: `<figure class="widget" id="${id}"><figcaption>When does the cortex reach its peak thickness?</figcaption>
       <div class="fig tall"><svg role="img" aria-label="Schematic: cortical thickness rises then falls with age; the ADHD curve peaks at 10.5 years and the comparison curve at 7.5 years"></svg></div>
-      <div class="legend2"><span><i class="sw c2"></i>Typically developing: median peak 7.5 years</span><span><i class="sw c1"></i>ADHD: median peak 10.5 years</span></div>
-      <p class="fb">Schematic shape; only the two peak ages are data. Same general pattern, shifted later, most of all in prefrontal cortex.</p></figure>`,
+      <div class="legend2"><span><i class="sw c2"></i>Typically developing: half of cortex had peaked by 7.5 years</span><span><i class="sw c1"></i>ADHD: by 10.5 years</span></div>
+      <p class="fb">Schematic shape; only the two ages are data (the median age by which half of cortical points reached peak thickness). Same general pattern, shifted later, most of all in prefrontal cortex.</p></figure>`,
     mount(root) {
       const s = root.querySelector("#" + id + " svg");
       const draw = () => {
@@ -81,7 +82,7 @@ export function maturation() {
 }
 
 /* ---------- dot + CI chart (efficacy SMDs, IRRs) ---------- */
-export function dotci({ title, rows, min, max, ref, refLabel, axisLabel, note, better }) {
+export function dotci({ title, rows, min, max, ref, refLabel, axisLabel, note, better, ticks = [], log = false }) {
   const id = "dc" + Math.random().toString(36).slice(2, 7);
   const table = `<table class="sr"><caption>${title}</caption><tr><th>Item</th><th>Estimate</th><th>95% CI</th></tr>${rows.map(r => `<tr><td>${r.label}</td><td>${r.est}</td><td>${r.lo} to ${r.hi}</td></tr>`).join("")}</table>`;
   return {
@@ -89,11 +90,18 @@ export function dotci({ title, rows, min, max, ref, refLabel, axisLabel, note, b
       <p class="fb">${note}</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id + " .dots");
-      const pos = v => ((v - min) / (max - min) * 100).toFixed(2) + "%";
-      el.innerHTML = rows.map(r => `<div class="drow${r.ns ? " ns" : ""}" tabindex="0" title="${r.label}: ${r.est} (95% CI ${r.lo} to ${r.hi})">
-          <span class="dl">${r.label}</span><span class="track"><i class="ref" style="left:${pos(ref)}"></i><i class="ci" style="left:${pos(Math.min(r.lo, r.hi))};width:calc(${pos(Math.max(r.lo, r.hi))} - ${pos(Math.min(r.lo, r.hi))})"></i><i class="pt" style="left:${pos(r.est)}"></i></span><span class="dv">${r.est.toFixed(2)}</span></div>`).join("")
+      /* log axis for ratios, so 0.8 and 1.25 sit the same distance from 1 */
+      const f = log ? Math.log : v => v, clamp = v => Math.max(min, Math.min(max, v));
+      const pos = v => ((f(clamp(v)) - f(min)) / (f(max) - f(min)) * 100).toFixed(2) + "%";
+      el.innerHTML = rows.map(r => {
+        const lo = Math.min(r.lo, r.hi), hi = Math.max(r.lo, r.hi);
+        const over = (lo < min ? `<i class="ovf l" style="left:0">◂</i>` : "") + (hi > max ? `<i class="ovf r" style="left:100%">▸</i>` : "");
+        return `<div class="drow${r.ns ? " ns" : ""}" title="${r.label}: ${r.est} (95% CI ${r.lo} to ${r.hi})">
+          <span class="dl">${r.label}</span><span class="track"><i class="ref" style="left:${pos(ref)}"></i><i class="ci" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></i>${over}<i class="pt" style="left:${pos(r.est)}"></i></span><span class="dv">${r.est.toFixed(2)}</span></div>`;
+      }).join("")
+        + (ticks.length ? `<div class="drow tickrow"><span></span><span class="track tk">${ticks.map(t => `<em style="left:${pos(t)}">${String(t).replace("-", "−")}</em>`).join("")}</span><span></span></div>` : "")
         + `<div class="drow axisrow"><span></span><span class="track ax"><em style="left:${pos(ref)}">${refLabel}</em>${better ? `<em class="bt" style="left:${better.side === "left" ? "0" : "auto"};right:${better.side === "right" ? "0" : "auto"}">${better.text}</em>` : ""}</span><span></span></div>
-        <p class="axl">${axisLabel}</p>`;
+        <p class="axl">${axisLabel}${log ? " (log scale)" : ""}</p>`;
     },
   };
 }
@@ -103,19 +111,20 @@ const DRUGS = {
   none: { name: "No medicine", t: [] },
   mph: { name: "Methylphenidate", t: ["dat", "net"], how: "Blocks the dopamine and noradrenaline transporters (DAT and NET), so both stay in the synapse longer." },
   amph: { name: "Amphetamine", t: ["dat", "net", "vmat", "rel"], how: "Also blocks DAT and NET, and in addition enters the terminal, empties vesicles through VMAT2 and drives release through the transporters." },
-  atx: { name: "Atomoxetine, viloxazine", t: ["net"], how: "Block mainly NET. In prefrontal cortex NET also clears dopamine, so dopamine rises there but much less in the striatum." },
-  gfc: { name: "Guanfacine, clonidine", t: ["a2a"], how: "Stimulate alpha-2A receptors on prefrontal dendritic spines, which strengthens network signals rather than changing release." },
+  atx: { name: "Atomoxetine, viloxazine", t: ["net"], how: "Block mainly NET. In prefrontal cortex NET also clears dopamine, so dopamine rises there but much less in the striatum. Viloxazine also acts on some serotonin receptors." },
+  gfc: { name: "Guanfacine, clonidine", t: ["a2a"], how: "Stimulate alpha-2A receptors on prefrontal dendritic spines, which strengthens network signals. Guanfacine is selective for alpha-2A; clonidine also acts on other alpha-2 subtypes and reduces noradrenaline release, which adds sedation." },
 };
 export function synapse(ctx) {
   const id = "sy" + Math.random().toString(36).slice(2, 7);
+  const start = DRUGS[ctx.drug] ? ctx.drug : "none";
   return {
     html: `<figure class="widget" id="${id}"><figcaption>Where each medicine acts at a catecholamine synapse</figcaption>
-      <div class="toggle" role="group" aria-label="Medicine">${Object.entries(DRUGS).map(([k, d], i) => `<button class="chipb" data-drug="${k}" aria-pressed="${i === 0}">${d.name}</button>`).join("")}</div>
+      <div class="toggle" role="group" aria-label="Medicine">${Object.entries(DRUGS).map(([k, d], i) => `<button class="chipb" data-drug="${k}" aria-pressed="${k === start}">${d.name}</button>`).join("")}</div>
       <div class="fig syn"><svg viewBox="0 0 360 230" role="img" aria-label="Diagram of a presynaptic terminal releasing dopamine and noradrenaline onto a postsynaptic spine"></svg></div>
       <p class="how" aria-live="polite">Choose a medicine to see its target.</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id), s = el.querySelector("svg"), how = el.querySelector(".how");
-      const draw = k => {
+      const draw = (k, sync = true) => {
         const t = new Set(DRUGS[k].t), on = x => t.has(x) ? " on" : "";
         const dots = n => Array.from({ length: n }, (_, i) => `<circle cx="${120 + (i * 37) % 130}" cy="${108 + (i * 13) % 26}" r="3.2" class="nt"/>`).join("");
         s.innerHTML = `
@@ -130,10 +139,10 @@ export function synapse(ctx) {
           <g class="rc${on("a2a")}"><rect x="160" y="136" width="40" height="16" rx="5"/><text x="180" y="148" class="t s" text-anchor="middle">α2A</text></g>
           <text x="180" y="200" class="t" text-anchor="middle">Postsynaptic spine (prefrontal neuron)</text>`;
         how.textContent = DRUGS[k].how || "Dopamine and noradrenaline are released, act on receptors, then are cleared back into the terminal by DAT and NET.";
-        ctx.setScene({ drug: k });
+        if (sync) ctx.setScene({ drug: k });
       };
       el.addEventListener("click", e => { const b = e.target.closest("[data-drug]"); if (!b) return; el.querySelectorAll("[data-drug]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.drug); });
-      draw("none");
+      draw(start, false);
     },
   };
 }
@@ -160,7 +169,7 @@ export function cortexmap(ctx) {
   return {
     html: `<figure class="widget" id="${id}"><figcaption>What to show on the model</figcaption>
       <div class="toggle" role="group">${Object.entries(opts).map(([k, v]) => `<button class="chipb" data-cx="${k}" aria-pressed="${ctx.cx === k}">${v}</button>`).join("")}</div>
-      <p class="fb">Cortical colours mark the regions named in the ENIGMA cortex study's summary (frontal, cingulate and temporal for surface area; fusiform gyrus and temporal pole for thickness). They are not a map of effect sizes.</p></figure>`,
+      <p class="fb">Cortical colours mark the regions where the ENIGMA cortex study's child findings held up in a split-half validation check: superior frontal, caudal middle frontal, lateral orbitofrontal, rostral anterior cingulate, posterior cingulate and middle temporal for surface area; fusiform gyrus and temporal pole for thickness. Smaller surface-area differences were found in 24 of 34 regions. Atlas regions only approximate the study's, and colours are not a map of effect sizes.</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id);
       el.addEventListener("click", e => { const b = e.target.closest("[data-cx]"); if (!b) return; el.querySelectorAll("[data-cx]").forEach(x => x.setAttribute("aria-pressed", x === b)); ctx.setScene({ cx: b.dataset.cx }); });

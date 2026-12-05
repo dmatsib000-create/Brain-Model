@@ -16,8 +16,13 @@
     "note": "Source: Hoogman et al. 2017. Bars scaled to d = 0.25. Select a row to find the structure on the model."
   },
   "predict": {
-    "q": "In the largest MRI study of ADHD (about 3,200 children and adults), which structure showed the biggest volume difference?",
-    "opts": ["Caudate", "Amygdala", "Thalamus", "Globus pallidus"],
+    "q": "In the largest study of deep brain structures in ADHD (about 3,200 children and adults), which structure showed the biggest volume difference?",
+    "opts": [
+      "Caudate",
+      "Amygdala",
+      "Thalamus",
+      "Globus pallidus"
+    ],
     "a": 1,
     "fb": "Amygdala, d = −0.19, with the nucleus accumbens close behind. The thalamus and globus pallidus showed no difference."
   },
@@ -30,7 +35,7 @@
       ],
       "trainee": [
         "ENIGMA-ADHD mega-analysis: 1,713 cases and 1,529 controls from 23 sites, ages 4 to 63 [@hoogman2017]. Smaller accumbens (d −0.15), amygdala (−0.19), caudate (−0.11), hippocampus (−0.11), putamen (−0.14) and intracranial volume (−0.10); no difference for pallidum or thalamus.",
-        "Effects were larger under age 15 and not significant in adults. Stimulant use, symptom scores and comorbidity did not change the results."
+        "Effects were larger under age 15 and not significant in adults. Effect sizes were similar after excluding participants currently on stimulants, never-treated (n = 82) and ever-treated (n = 637) patients did not differ, and comorbidity did not explain the differences; symptom scores did not correlate with volumes in cases [@hoogman2017]."
       ],
       "widget": {"type": "subcortical"}
     },
@@ -38,10 +43,10 @@
       "h": "The cortex",
       "parent": [
         "The outer layer of the brain shows a similar story. Children with ADHD had slightly less cortical surface area on average, mainly in frontal, cingulate and temporal regions, and slightly thinner cortex in two temporal areas. Teenagers and adults with ADHD showed no difference [@hoogman2019].",
-        "The same surface-area pattern appeared, more weakly, in unaffected brothers and sisters, and in a large population study it tracked attention problems across all children, not just those with a diagnosis. ADHD behaves like the far end of a continuum [@hoogman2019]."
+        "Part of the same surface-area pattern appeared in unaffected brothers and sisters. In a large population study it tracked attention problems across all children, not just those with a diagnosis. ADHD behaves like the far end of a continuum [@hoogman2019]."
       ],
       "trainee": [
-        "ENIGMA cortex: 2,246 cases and 1,934 controls across 36 centres, Desikan-Killiany atlas [@hoogman2019]. In children, lower surface area, largest for total surface area (d −0.21), mainly frontal, cingulate and temporal; lower thickness in fusiform gyrus and temporal pole. No differences in adolescents or adults.",
+        "ENIGMA cortex: 2,246 cases and 1,934 controls across 36 centres, Desikan-Killiany atlas [@hoogman2019]. In children, lower surface area, largest for total surface area (d −0.21), mainly frontal, cingulate and temporal; lower thickness in fusiform gyrus and temporal pole (parahippocampal and precentral were also significant after FDR correction but did not validate in a split-half check). No differences in adolescents or adults.",
         "Familial effects on surface area in NeuroIMAGE siblings, and association with CBCL attention scores in Generation R (N = 2,707), support a dimensional, endophenotype-like pattern [@hoogman2019]."
       ],
       "widget": {"type": "cortexmap"}
@@ -50,7 +55,7 @@
       "h": "Delay, not deviation",
       "parent": [
         "A landmark study scanned the same children repeatedly as they grew. In children with ADHD the cortex followed the usual pattern of thickening then thinning, but reached its peak about three years later, most of all in the front of the brain [@shaw2007].",
-        "That fits the clinical picture of many children whose self-control catches up with time, and the fading of group differences in adults."
+        "That may fit the clinical picture of many children whose self-control improves with time. Group differences also look smaller in adults, though those studies compared different people at different ages rather than following the same ones [@hoogman2019]."
       ],
       "trainee": [
         "Shaw 2007: 824 scans from 223 children with ADHD and 223 controls; median age at which half of cortical points reached peak thickness was 10.5 vs 7.5 years, most delayed in prefrontal regions [@shaw2007].",
@@ -60,12 +65,39 @@
     }
   ],
   "myths": [
-    {"belief": "An MRI can show whether my child has ADHD.", "evidence": "No biological measure is accurate enough to diagnose ADHD in an individual [@faraone2024]. Group differences of d ≈ 0.1 to 0.2 overlap almost completely."},
+    {"belief": "An MRI can show whether my child has ADHD.", "evidence": "No biological measure is accurate enough to diagnose ADHD in an individual [@cortese2023]. Group differences of d ≈ 0.1 to 0.2 overlap almost completely."},
     {"belief": "Stimulant medication causes these brain differences.", "evidence": "In ENIGMA-ADHD, medication use did not explain the subcortical differences [@hoogman2017]."}
   ],
   "quiz": [
-    {"q": "A colleague asks whether a brain MRI would help confirm their son's ADHD. The best answer:", "opts": ["Yes, a small caudate confirms it", "No, group differences are small and overlap heavily, and no scan is diagnostic", "Only if the amygdala is enlarged"], "a": 1, "why": "No biomarker diagnoses ADHD [@faraone2024]."},
-    {"q": "In ENIGMA-ADHD, case–control subcortical differences were:", "opts": ["Larger in children than adults", "Larger in adults than children", "Explained by stimulant exposure"], "a": 0, "why": "Effects were larger under age 15 and not significant in adults [@hoogman2017]."},
-    {"q": "In Shaw 2007, the median age of peak cortical thickness was:", "opts": ["7.5 years in ADHD and 10.5 in controls", "10.5 years in ADHD and 7.5 in controls", "The same in both groups"], "a": 1, "why": "Peak thickness came about three years later in ADHD [@shaw2007]."}
+    {
+      "q": "A colleague asks whether a brain MRI would help confirm their son's ADHD. The best answer:",
+      "opts": [
+        "Yes, a small caudate confirms it",
+        "No, group differences are small and overlap heavily, and no scan is diagnostic",
+        "Only if the amygdala is enlarged"
+      ],
+      "a": 1,
+      "why": "No candidate biomarker has reached diagnostic accuracy for ADHD [@cortese2023]."
+    },
+    {
+      "q": "In ENIGMA-ADHD, case–control subcortical differences were:",
+      "opts": [
+        "Larger in children than adults",
+        "Larger in adults than children",
+        "Explained by stimulant exposure"
+      ],
+      "a": 0,
+      "why": "Effects were larger under age 15 and not significant in adults [@hoogman2017]."
+    },
+    {
+      "q": "In Shaw 2007, the median age of peak cortical thickness was:",
+      "opts": [
+        "7.5 years in ADHD and 10.5 in controls",
+        "10.5 years in ADHD and 7.5 in controls",
+        "The same in both groups"
+      ],
+      "a": 1,
+      "why": "Peak thickness came about three years later in ADHD [@shaw2007]."
+    }
   ]
 }
