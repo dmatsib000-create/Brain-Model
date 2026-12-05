@@ -77,21 +77,21 @@ The prototype uses simple placeholder shapes at approximate MNI coordinates beca
 - Build: none needed for the prototype; Vite later if the codebase grows.
 - Hosting: options below. The repo is currently private.
 
-## 8. Decisions for you
+## 8. Decisions (made by David, 5 Dec 2026)
 
-1. **Hosting and visibility.** GitHub Pages from a private repo needs a paid GitHub plan; alternatives are making the repo public, or Netlify / Cloudflare Pages (free, can deploy from a private repo). Who should be able to open it at first: you and your residents, or anyone?
-2. **Content licence.** Suggest code under MIT and text under CC BY-NC 4.0 (keeps it free for education, attributable). Your call.
-3. **Two tracks in one app** (Parent / Trainee toggle) vs two separate apps. I recommend one app with a toggle.
-4. **Module priority.** Suggested first build: Module 0 (reading findings), 4 (structure), 1 (EF networks, given your folder's emphasis) and 7 (medications).
-5. **Expert review and authorship.** Who reviews content before residents use it, and whether this is headed toward a publication or CME/curriculum evaluation (pre/post knowledge test).
-6. **Atlas choice.** HRA/Allen GLB (CC BY 4.0, accurate, less polished look) vs BodyParts3D (CC BY 4.0, artist-style, no accumbens). I recommend HRA/Allen.
+1. **Hosting and visibility.** The repo will be public, and the site publishes with GitHub Pages from `main` via `.github/workflows/pages.yml`.
+2. **Licence.** Code under MIT (`LICENSE`); teaching content under CC BY-NC 4.0 (`LICENSE-CONTENT.md`); third-party assets keep their own licences (`CREDITS.md`).
+3. **One app** with a Parent / Trainee toggle.
+4. **Module priority.** Build Module 0 (reading findings), 4 (structure), 1 (EF networks) and 7 (medications) first.
+5. **Review and attribution.** Content is drafted with AI and checked by David. David is credited for the concept. No learner tracking or analytics: progress stays in the learner's own browser, with an optional summary a learner could choose to share later (low priority). No formal pre/post evaluation planned.
+6. **Atlas.** HRA / Allen brain GLB (CC BY 4.0).
 
-## 9. Next steps after approval
+## 9. Next steps
 
 1. Pull the HRA brain GLB, confirm structure names, compress, wire into the viewer.
 2. Build the content pipeline (module JSON, references, evidence badges).
-3. Write Modules 0, 4, 1, 7 at both depths; draft question banks.
-4. Pilot with a few residents; measure with a short pre/post retrieval quiz.
+3. Write Modules 0, 4, 1, 7 at both depths; draft question banks for David to check.
+4. Pilot informally with a few residents.
 
 ## 10. Sources consulted
 

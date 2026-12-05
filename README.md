@@ -13,6 +13,14 @@ An interactive, well-cited teaching model of the brain in ADHD for two audiences
 
 Open `prototype/index.html` in a modern browser with an internet connection (three.js loads from jsDelivr). No build step.
 
+## Licence and credits
+
+Code: MIT (`LICENSE`). Teaching content: CC BY-NC 4.0 (`LICENSE-CONTENT.md`). Concept and clinical direction by David; 3D atlas and other credits in `CREDITS.md`.
+
+## Live site
+
+Once the repo is public and GitHub Pages is set to deploy from GitHub Actions, the site publishes from `main` automatically.
+
 ## Important caveat
 
 Findings shown are group-level averages with small effect sizes. Nothing in this model is diagnostic for an individual child.
