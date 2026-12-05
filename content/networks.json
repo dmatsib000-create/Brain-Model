@@ -1,0 +1,9 @@
+{
+  "nets": {
+    "fpn": {"name": "Frontoparietal", "col": "#d28e05", "regions": ["mfg", "ifg", "supramarginal"], "what": "Flexible, moment-to-moment control"},
+    "con": {"name": "Cingulo-opercular", "col": "#9887ef", "regions": ["acc", "insula", "fop"], "what": "Keeping the task set in place"},
+    "dmn": {"name": "Default mode", "col": "#00a888", "regions": ["pcc", "precuneus", "angular", "ofc"], "what": "Mind-wandering, self-referential thought"},
+    "dan": {"name": "Dorsal attention", "col": "#338ced", "regions": ["spl", "precentral"], "what": "Directing attention to the outside world"}
+  },
+  "note": "Networks are drawn by colouring whole gyri, a teaching approximation of published network maps [@yeo2011]. Real network borders do not follow gyri."
+}

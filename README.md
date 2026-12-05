@@ -4,12 +4,12 @@ An interactive, well-cited teaching model of the brain in ADHD for two audiences
 
 ## What is here
 
-- `index.html`, `css/`, `js/`: the app. `js/viewer.js` is the 3D viewer, `js/widgets.js` the 2D teaching figures, `js/app.js` the page logic.
-- `content/modules/*.json`: the teaching text, predictions, myth cards and questions for each module, with Parent and Trainee versions. Edit these to change wording; citations are written as `[@key]`.
+- `index.html`, `css/`, `js/`: the app. `js/viewer.js` is the 3D viewer, `js/atlas-rules.js` maps atlas part names to structures and regions, `js/widgets.js` draws the 2D teaching figures, `js/app.js` is the page logic.
+- `content/modules/*.json`: the teaching text, predictions, myth cards and questions for each module, with Parent and Trainee versions, plus the data and wording of each figure. Edit these to change wording; citations are written as `[@key]`. `content/networks.json` holds the brain networks shared by several modules.
 - `content/references.json`: the citation registry. Every `[@key]` resolves here, with DOI, PMID and an evidence type.
 - `assets/brain/allen-brain.glb`: the 3D brain (283 labelled parts), from the HuBMAP Human Reference Atlas, derived from the Allen Human Reference Atlas 3D. CC BY 4.0; see `CREDITS.md`.
 - `docs/PLAN.md`: the design plan and decisions. `docs/3D-SOURCES.md`: 3D atlas options and licences.
-- `prototype/`: the first single-file prototype, kept for reference.
+- `tests/`: automatic checks (see below). `CONTRIBUTING.md`: how to add or edit content. `docs/TECH-DEBT.md`: the maintenance plan.
 
 ## Modules in this draft
 
@@ -23,7 +23,11 @@ The app loads its content with `fetch`, so it must be served over http rather th
 npx http-server -c-1 .
 ```
 
-Then open the address it prints. Once the repo is public and GitHub Pages is set to deploy from GitHub Actions, it publishes automatically from `main`.
+Then open the address it prints. Once GitHub Pages is set to deploy from GitHub Actions, the site publishes automatically from `main`, but only after the checks pass.
+
+## Checks
+
+`npm install` then `npm test` runs three sets of checks in a few seconds: every module is well formed and every `[@key]` citation resolves (`tests/content.test.mjs`); every part of the 3D brain is sorted into the right structure and every region the content names exists in the model (`tests/atlas.test.mjs`); and every module opens, quizzes and reviews without errors (`tests/app.test.mjs`). GitHub also runs a real-browser test (`tests/browser.mjs`) on every push and keeps screenshots of each module as a download on the workflow run.
 
 ## Licence and credits
 

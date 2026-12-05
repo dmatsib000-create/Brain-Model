@@ -23,12 +23,8 @@ const card = document.getElementById("card");
 const $ = s => document.querySelector(s);
 
 const BADGE = { review: "expert review", meta: "meta-analysis", nma: "network meta-analysis", registry: "registry study", cohort: "cohort study", gwas: "genome-wide study", theory: "hypothesis", atlas: "atlas", learning: "education research", study: "single study", mega: "mega-analysis" };
-const NETS = {
-  fpn: { name: "Frontoparietal", col: "#d28e05", hex: 0xd28e05, regions: ["mfg", "ifg", "supramarginal"], what: "Flexible, moment-to-moment control" },
-  con: { name: "Cingulo-opercular", col: "#9887ef", hex: 0x9887ef, regions: ["acc", "insula", "fop"], what: "Keeping the task set in place" },
-  dmn: { name: "Default mode", col: "#00a888", hex: 0x00a888, regions: ["pcc", "precuneus", "angular", "ofc"], what: "Mind-wandering, self-referential thought" },
-  dan: { name: "Dorsal attention", col: "#338ced", hex: 0x338ced, regions: ["spl", "precentral"], what: "Directing attention to the outside world" },
-};
+/* Network definitions live in content/networks.json (loaded at boot). */
+let NETS = {}, NETNOTE = "";
 const netOn = { fpn: true, con: true, dmn: false, dan: false };
 
 /* ---------- citations ---------- */
@@ -83,20 +79,19 @@ function renderCard(focusSel) {
   const done = store.get("pred:" + m.id, null);
   const mounts = [];
   const wctx = { setScene, netOn, cx: sceneState.cx, dset: sceneState.dset, drug: sceneState.drug };
+  /* Teaching text and settings come from the module JSON; citation tokens are resolved here. */
+  const c = x => x ? cites(x) : "";
   const widget = spec => {
     let w = null;
-    if (spec.type === "overlap") w = W.overlap({ d: spec.d });
-    if (spec.type === "subcortical") w = W.subcortical(m.data, wctx);
-    if (spec.type === "maturation") w = W.maturation();
-    if (spec.type === "networks") w = W.networks(NETS, wctx);
-    if (spec.type === "cortexmap") w = W.cortexmap(wctx);
-    if (spec.type === "synapse") w = W.synapse(wctx);
+    if (spec.type === "overlap") w = W.overlap({ d: spec.d, note: c(spec.note) });
+    if (spec.type === "subcortical") w = W.subcortical({ ...m.data, note: c(m.data.note) }, wctx);
+    if (spec.type === "maturation") w = W.maturation({ ...spec, note: c(spec.note) });
+    if (spec.type === "networks") w = W.networks({ nets: NETS, note: c(NETNOTE) }, wctx);
+    if (spec.type === "cortexmap") w = W.cortexmap({ ...spec, note: c(spec.note) }, wctx);
+    if (spec.type === "synapse") w = W.synapse({ ...spec, note: c(spec.note) }, wctx);
     if (spec.type === "dotci") {
       const d = m.data[spec.data];
-      const isIRR = spec.data === "outcomes";
-      w = W.dotci(isIRR
-        ? { title: d.title, rows: d.rows, min: 0.7, max: 1.1, log: true, ticks: [0.8, 0.9, 1.1], ref: 1, refLabel: "no difference", axisLabel: "Incidence rate ratio", note: cites(d.note), better: { side: "left", text: "← lower with medication" } }
-        : { title: d.title, rows: d.rows, min: -0.7, max: 1.3, ticks: [-0.5, 0.5, 1], ref: 0, refLabel: "placebo", axisLabel: "Standardized mean difference (higher = more improvement than placebo)", note: cites(m.data.efficacyNote + " [@cortese2018]"), better: { side: "right", text: "more improvement →" } });
+      w = W.dotci({ title: d.title, rows: d.rows, note: c(d.note), axis: m.data.axes[d.axis] });
     }
     if (!w) return "";
     if (w.mount) mounts.push(w.mount);
@@ -145,12 +140,11 @@ function applyScene() {
   if (p === "structure") {
     const set = sceneState.dset || "all";
     const D = (m.data && m.data.d && m.data.d[set]) || {};
-    if (sceneState.cx === "sa" || sceneState.cx === "th") {
-      /* Hoogman 2019, children: regions whose difference survived split-half validation (Tables 1 and 2).
-         Atlas regions approximate the Desikan-Killiany ones. */
-      const regs = sceneState.cx === "sa" ? ["sfg", "mfg", "ofc", "acc", "pcc", "mtg"] : ["fusiform", "tpole"];
-      preset = { camera: sceneState.cx === "sa" ? "left" : "below", cortex: "glass", colors: Object.fromEntries(regs.map(r => [r, 0xe4572e])), labels: sceneState.cx === "sa" ? ["sfg", "mfg", "ofc", "mtg"] : ["fusiform", "tpole"] };
-      legend = sceneState.cx === "sa" ? "Coral (approximate): frontal, orbitofrontal, cingulate and middle temporal regions where smaller surface area in children with ADHD held up in a validation check. Smaller differences were found in most other regions too." : "Coral (approximate): fusiform gyrus and temporal pole, where cortex was thinner on average in children with ADHD";
+    const cxs = m.data.cortex && m.data.cortex[sceneState.cx];
+    if (cxs) {
+      /* Validated cortical regions and their legend come from the module JSON (data.cortex). */
+      preset = { camera: cxs.camera, cortex: "glass", colors: Object.fromEntries(cxs.regions.map(r => [r, 0xe4572e])), labels: cxs.labels };
+      legend = cxs.legend;
     } else {
       const colors = {}, labelText = {};
       for (const [k, d] of Object.entries(D)) { colors[k] = d === null ? 0x7f9196 : lerp(0xf0b49e, 0xc8371a, (Math.abs(d) - 0.1) / 0.1); labelText[k] = `${m.data.names[k]}: ${d === null ? "n.s." : "d " + d.toFixed(2).replace("-", "−")}`; }
@@ -160,7 +154,7 @@ function applyScene() {
   }
   if (p === "networks") {
     const colors = {};
-    for (const [k, n] of Object.entries(NETS)) if (netOn[k]) n.regions.forEach(r => colors[r] = n.hex);
+    for (const [k, n] of Object.entries(NETS)) if (netOn[k]) n.regions.forEach(r => colors[r] = parseInt(n.col.slice(1), 16));
     preset = { camera: "left", cortex: "glass", colors, labels: [], hindbrain: "glass" };
     legend = Object.entries(NETS).filter(([k]) => netOn[k]).map(([, n]) => `<span><i class="sw" style="background:${n.col}"></i>${n.name}</span>`).join("") || "No networks selected";
   }
@@ -242,8 +236,9 @@ document.querySelectorAll("dialog .close").forEach(b => b.onclick = () => b.clos
 async function boot() {
   $("#mParent").setAttribute("aria-pressed", mode === "parent"); $("#mTrainee").setAttribute("aria-pressed", mode === "trainee");
   const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
-  const [refs, idx] = await Promise.all([getJSON("content/references.json"), getJSON("content/modules/index.json")]);
+  const [refs, idx, nets] = await Promise.all([getJSON("content/references.json"), getJSON("content/modules/index.json"), getJSON("content/networks.json")]);
   for (const r of refs.refs) REFS[r.id] = r;
+  NETS = nets.nets; NETNOTE = nets.note;
   INDEX = idx.modules;
   const want = INDEX.filter(e => e.file);
   const loaded = await Promise.allSettled(want.map(e => getJSON("content/modules/" + e.file)));

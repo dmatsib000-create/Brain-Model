@@ -55,14 +55,14 @@ export function subcortical(data, ctx) {
   };
 }
 
-/* ---------- schematic maturation curves (Shaw 2007 peak ages) ---------- */
-export function maturation() {
+/* ---------- schematic maturation curves (peak ages come from the module JSON) ---------- */
+export function maturation({ ages, labels, note }) {
   const id = "mt" + Math.random().toString(36).slice(2, 7);
   return {
     html: `<figure class="widget" id="${id}"><figcaption>When does the cortex reach its peak thickness?</figcaption>
-      <div class="fig tall"><svg role="img" aria-label="Schematic: cortical thickness rises then falls with age; the ADHD curve peaks at 10.5 years and the comparison curve at 7.5 years"></svg></div>
-      <div class="legend2"><span><i class="sw c2"></i>Typically developing: half of cortex had peaked by 7.5 years</span><span><i class="sw c1"></i>ADHD: by 10.5 years</span></div>
-      <p class="fb">Schematic shape; only the two ages are data (the median age by which half of cortical points reached peak thickness). Same general pattern, shifted later, most of all in prefrontal cortex.</p></figure>`,
+      <div class="fig tall"><svg role="img" aria-label="Schematic: cortical thickness rises then falls with age; the ADHD curve peaks at ${ages.adhd} years and the comparison curve at ${ages.td} years"></svg></div>
+      <div class="legend2"><span><i class="sw c2"></i>${labels.td}</span><span><i class="sw c1"></i>${labels.adhd}</span></div>
+      <p class="fb">${note}</p></figure>`,
     mount(root) {
       const s = root.querySelector("#" + id + " svg");
       const draw = () => {
@@ -72,9 +72,9 @@ export function maturation() {
         s.innerHTML = `<line x1="34" x2="${W - 10}" y1="${H - 26}" y2="${H - 26}" class="axis"/>${ticks}
           <text x="${W - 12}" y="${H - 30}" class="t" text-anchor="end">age, years</text>
           <text x="38" y="14" class="t">thickness (schematic)</text>
-          <path d="${curve(7.5)}" class="l2"/><path d="${curve(10.5)}" class="l1"/>
-          <line x1="${X(7.5)}" x2="${X(7.5)}" y1="${Y(0.85)}" y2="${H - 26}" class="tick2"/><line x1="${X(10.5)}" x2="${X(10.5)}" y1="${Y(0.85)}" y2="${H - 26}" class="tick1"/>
-          <circle cx="${X(7.5)}" cy="${Y(0.85)}" r="5" class="d2"/><circle cx="${X(10.5)}" cy="${Y(0.85)}" r="5" class="d1"/>`;
+          <path d="${curve(ages.td)}" class="l2"/><path d="${curve(ages.adhd)}" class="l1"/>
+          <line x1="${X(ages.td)}" x2="${X(ages.td)}" y1="${Y(0.85)}" y2="${H - 26}" class="tick2"/><line x1="${X(ages.adhd)}" x2="${X(ages.adhd)}" y1="${Y(0.85)}" y2="${H - 26}" class="tick1"/>
+          <circle cx="${X(ages.td)}" cy="${Y(0.85)}" r="5" class="d2"/><circle cx="${X(ages.adhd)}" cy="${Y(0.85)}" r="5" class="d1"/>`;
       };
       new ResizeObserver(draw).observe(s); draw();
     },
@@ -82,7 +82,9 @@ export function maturation() {
 }
 
 /* ---------- dot + CI chart (efficacy SMDs, IRRs) ---------- */
-export function dotci({ title, rows, min, max, ref, refLabel, axisLabel, note, better, ticks = [], log = false }) {
+/* axis: { min, max, ref, refLabel, label, better: { side, text }, ticks, log } */
+export function dotci({ title, rows, note, axis }) {
+  const { min, max, ref, refLabel, label: axisLabel, better, ticks = [], log = false } = axis;
   const id = "dc" + Math.random().toString(36).slice(2, 7);
   const table = `<table class="sr"><caption>${title}</caption><tr><th>Item</th><th>Estimate</th><th>95% CI</th></tr>${rows.map(r => `<tr><td>${r.label}</td><td>${r.est}</td><td>${r.lo} to ${r.hi}</td></tr>`).join("")}</table>`;
   return {
@@ -107,25 +109,19 @@ export function dotci({ title, rows, min, max, ref, refLabel, axisLabel, note, b
 }
 
 /* ---------- synapse diagram with drug selector ---------- */
-const DRUGS = {
-  none: { name: "No medicine", t: [] },
-  mph: { name: "Methylphenidate", t: ["dat", "net"], how: "Blocks the dopamine and noradrenaline transporters (DAT and NET), so both stay in the synapse longer." },
-  amph: { name: "Amphetamine", t: ["dat", "net", "vmat", "rel"], how: "Also blocks DAT and NET, and in addition enters the terminal, empties vesicles through VMAT2 and drives release through the transporters." },
-  atx: { name: "Atomoxetine, viloxazine", t: ["net"], how: "Block mainly NET. In prefrontal cortex NET also clears dopamine, so dopamine rises there but much less in the striatum. Viloxazine also acts on some serotonin receptors." },
-  gfc: { name: "Guanfacine, clonidine", t: ["a2a"], how: "Stimulate alpha-2A receptors on prefrontal dendritic spines, which strengthens network signals. Guanfacine is selective for alpha-2A; clonidine also acts on other alpha-2 subtypes and reduces noradrenaline release, which adds sedation." },
-};
-export function synapse(ctx) {
+/* drugs: { key: { name, targets: ["dat","net","vmat","rel","a2a"], how } }, from the module JSON */
+export function synapse({ drugs, idle, note = "" }, ctx) {
   const id = "sy" + Math.random().toString(36).slice(2, 7);
-  const start = DRUGS[ctx.drug] ? ctx.drug : "none";
+  const start = drugs[ctx.drug] ? ctx.drug : "none";
   return {
     html: `<figure class="widget" id="${id}"><figcaption>Where each medicine acts at a catecholamine synapse</figcaption>
-      <div class="toggle" role="group" aria-label="Medicine">${Object.entries(DRUGS).map(([k, d], i) => `<button class="chipb" data-drug="${k}" aria-pressed="${k === start}">${d.name}</button>`).join("")}</div>
+      <div class="toggle" role="group" aria-label="Medicine">${Object.entries(drugs).map(([k, d], i) => `<button class="chipb" data-drug="${k}" aria-pressed="${k === start}">${d.name}</button>`).join("")}</div>
       <div class="fig syn"><svg viewBox="0 0 360 230" role="img" aria-label="Diagram of a presynaptic terminal releasing dopamine and noradrenaline onto a postsynaptic spine"></svg></div>
-      <p class="how" aria-live="polite">Choose a medicine to see its target.</p></figure>`,
+      <p class="how" aria-live="polite">Choose a medicine to see its target.</p>${note ? `<p class="fb">${note}</p>` : ""}</figure>`,
     mount(root) {
       const el = root.querySelector("#" + id), s = el.querySelector("svg"), how = el.querySelector(".how");
       const draw = (k, sync = true) => {
-        const t = new Set(DRUGS[k].t), on = x => t.has(x) ? " on" : "";
+        const t = new Set(drugs[k].targets), on = x => t.has(x) ? " on" : "";
         const dots = n => Array.from({ length: n }, (_, i) => `<circle cx="${120 + (i * 37) % 130}" cy="${108 + (i * 13) % 26}" r="3.2" class="nt"/>`).join("");
         s.innerHTML = `
           <path d="M40,12 C40,70 70,95 180,95 C290,95 320,70 320,12 Z" class="pre"/>
@@ -138,7 +134,7 @@ export function synapse(ctx) {
           <path d="M40,218 C40,160 80,140 180,140 C280,140 320,160 320,218 Z" class="post"/>
           <g class="rc${on("a2a")}"><rect x="160" y="136" width="40" height="16" rx="5"/><text x="180" y="148" class="t s" text-anchor="middle">α2A</text></g>
           <text x="180" y="200" class="t" text-anchor="middle">Postsynaptic spine (prefrontal neuron)</text>`;
-        how.textContent = DRUGS[k].how || "Dopamine and noradrenaline are released, act on receptors, then are cleared back into the terminal by DAT and NET.";
+        how.textContent = drugs[k].how || idle;
         if (sync) ctx.setScene({ drug: k });
       };
       el.addEventListener("click", e => { const b = e.target.closest("[data-drug]"); if (!b) return; el.querySelectorAll("[data-drug]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.drug); });
@@ -148,13 +144,13 @@ export function synapse(ctx) {
 }
 
 /* ---------- network chips (state lives in app) ---------- */
-export function networks(nets, ctx) {
+export function networks({ nets, note }, ctx) {
   const id = "nw" + Math.random().toString(36).slice(2, 7);
   return {
     html: `<figure class="widget" id="${id}"><figcaption>Show networks on the model</figcaption>
       <div class="toggle">${Object.entries(nets).map(([k, n]) => `<button class="chipb" data-net="${k}" aria-pressed="${ctx.netOn[k]}"><span class="dot" style="background:${n.col}"></span>${n.name}</button>`).join("")}</div>
       <dl class="netlist">${Object.entries(nets).map(([k, n]) => `<div><dt><span class="dot" style="background:${n.col}"></span>${n.name}</dt><dd>${n.what}</dd></div>`).join("")}</dl>
-      <p class="fb">Networks are drawn by colouring whole gyri, a teaching approximation of maps such as Yeo et al. 2011. Real network borders do not follow gyri.</p></figure>`,
+      <p class="fb">${note}</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id);
       el.addEventListener("click", e => { const b = e.target.closest("[data-net]"); if (!b) return; ctx.netOn[b.dataset.net] = !ctx.netOn[b.dataset.net]; b.setAttribute("aria-pressed", ctx.netOn[b.dataset.net]); ctx.setScene({}); });
@@ -163,13 +159,12 @@ export function networks(nets, ctx) {
 }
 
 /* ---------- cortex finding toggle ---------- */
-export function cortexmap(ctx) {
+export function cortexmap({ options: opts, note }, ctx) {
   const id = "cx" + Math.random().toString(36).slice(2, 7);
-  const opts = { sub: "Deep structures", sa: "Cortical surface area (children)", th: "Cortical thickness (children)" };
   return {
     html: `<figure class="widget" id="${id}"><figcaption>What to show on the model</figcaption>
       <div class="toggle" role="group">${Object.entries(opts).map(([k, v]) => `<button class="chipb" data-cx="${k}" aria-pressed="${ctx.cx === k}">${v}</button>`).join("")}</div>
-      <p class="fb">Cortical colours mark the regions where the ENIGMA cortex study's child findings held up in a split-half validation check: superior frontal, caudal middle frontal, lateral orbitofrontal, rostral anterior cingulate, posterior cingulate and middle temporal for surface area; fusiform gyrus and temporal pole for thickness. Smaller surface-area differences were found in 24 of 34 regions. Atlas regions only approximate the study's, and colours are not a map of effect sizes.</p></figure>`,
+      <p class="fb">${note}</p></figure>`,
     mount(root) {
       const el = root.querySelector("#" + id);
       el.addEventListener("click", e => { const b = e.target.closest("[data-cx]"); if (!b) return; el.querySelectorAll("[data-cx]").forEach(x => x.setAttribute("aria-pressed", x === b)); ctx.setScene({ cx: b.dataset.cx }); });

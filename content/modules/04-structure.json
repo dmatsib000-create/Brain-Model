@@ -13,7 +13,40 @@
       "all": {"amygdala": -0.19, "accumbens": -0.15, "putamen": -0.14, "caudate": -0.11, "hippocampus": -0.11, "pallidum": null, "thalamus": null},
       "child": {"accumbens": -0.19, "amygdala": -0.18, "putamen": -0.18, "caudate": -0.13, "hippocampus": -0.12, "pallidum": null, "thalamus": null}
     },
-    "note": "Source: Hoogman et al. 2017. Bars scaled to d = 0.25. Select a row to find the structure on the model."
+    "note": "Source: ENIGMA-ADHD mega-analysis [@hoogman2017]. Bars scaled to d = 0.25. Select a row to find the structure on the model.",
+    "cortex": {
+      "_source": "Hoogman et al. 2019, children: regions whose difference survived split-half validation (Tables 1 and 2). Atlas regions approximate the Desikan-Killiany ones.",
+      "sa": {
+        "regions": [
+          "sfg",
+          "mfg",
+          "ofc",
+          "acc",
+          "pcc",
+          "mtg"
+        ],
+        "labels": [
+          "sfg",
+          "mfg",
+          "ofc",
+          "mtg"
+        ],
+        "camera": "left",
+        "legend": "Coral (approximate): frontal, orbitofrontal, cingulate and middle temporal regions where smaller surface area in children with ADHD held up in a validation check. Smaller differences were found in most other regions too."
+      },
+      "th": {
+        "regions": [
+          "fusiform",
+          "tpole"
+        ],
+        "labels": [
+          "fusiform",
+          "tpole"
+        ],
+        "camera": "below",
+        "legend": "Coral (approximate): fusiform gyrus and temporal pole, where cortex was thinner on average in children with ADHD"
+      }
+    }
   },
   "predict": {
     "q": "In the largest study of deep brain structures in ADHD (about 3,200 children and adults), which structure showed the biggest volume difference?",
@@ -49,7 +82,11 @@
         "ENIGMA cortex: 2,246 cases and 1,934 controls across 36 centres, Desikan-Killiany atlas [@hoogman2019]. In children, lower surface area, largest for total surface area (d −0.21), mainly frontal, cingulate and temporal; lower thickness in fusiform gyrus and temporal pole (parahippocampal and precentral were also significant after FDR correction but did not validate in a split-half check). No differences in adolescents or adults.",
         "Familial effects on surface area in NeuroIMAGE siblings, and association with CBCL attention scores in Generation R (N = 2,707), support a dimensional, endophenotype-like pattern [@hoogman2019]."
       ],
-      "widget": {"type": "cortexmap"}
+      "widget": {
+        "type": "cortexmap",
+        "options": {"sub": "Deep structures", "sa": "Cortical surface area (children)", "th": "Cortical thickness (children)"},
+        "note": "Cortical colours mark the regions where the ENIGMA cortex study's child findings held up in a split-half validation check: superior frontal, caudal middle frontal, lateral orbitofrontal, rostral anterior cingulate, posterior cingulate and middle temporal for surface area; fusiform gyrus and temporal pole for thickness. Smaller surface-area differences were found in 24 of 34 regions [@hoogman2019]. Atlas regions only approximate the study's, and colours are not a map of effect sizes."
+      }
     },
     {
       "h": "Delay, not deviation",
@@ -61,7 +98,12 @@
         "Shaw 2007: 824 scans from 223 children with ADHD and 223 controls; median age at which half of cortical points reached peak thickness was 10.5 vs 7.5 years, most delayed in prefrontal regions [@shaw2007].",
         "Caveats: the ENIGMA lifespan pattern is cross-sectional, and a coordinate meta-analysis of 96 studies found no consistent regional location [@samea2019]."
       ],
-      "widget": {"type": "maturation"}
+      "widget": {
+        "type": "maturation",
+        "ages": {"td": 7.5, "adhd": 10.5},
+        "labels": {"td": "Typically developing: half of cortex had peaked by 7.5 years", "adhd": "ADHD: by 10.5 years"},
+        "note": "Schematic shape; only the two ages are data (the median age by which half of cortical points reached peak thickness) [@shaw2007]. Same general pattern, shifted later, most of all in prefrontal cortex."
+      }
     }
   ],
   "myths": [
