@@ -1,4 +1,5 @@
 import * as W from "./widgets.js";
+import { createTalk } from "./talk.js";
 
 /* ---------- storage (learner's browser only) ---------- */
 /* Values that could not be saved (storage blocked or full) are kept in memory for this visit. */
@@ -19,10 +20,13 @@ let REFS = {}, INDEX = [], MODS = {}, NAMES = {};
 let mode = store.get("mode", "parent");
 let view = store.get("view", "reading");
 let viewer = null, sceneState = {};
+let TALK = null, talk = null, talkMod = null;   /* talkMod: the scene source while a talk is on screen */
+let beforeTalk = null;                           /* the module view to restore when the talk ends */
+const activeMod = () => talkMod || MODS[view];
 const card = document.getElementById("card");
 const $ = s => document.querySelector(s);
 
-const BADGE = { review: "expert review", meta: "meta-analysis", nma: "network meta-analysis", registry: "registry study", cohort: "cohort study", gwas: "genome-wide study", theory: "hypothesis", atlas: "atlas", learning: "education research", study: "single study", mega: "mega-analysis" };
+const BADGE = { review: "expert review", meta: "meta-analysis", nma: "network meta-analysis", registry: "registry study", cohort: "cohort study", gwas: "genome-wide study", theory: "hypothesis", atlas: "atlas", learning: "education research", study: "single study", mega: "mega-analysis", guideline: "clinical guideline" };
 /* Network definitions live in content/networks.json (loaded at boot). */
 let NETS = {}, NETNOTE = "";
 const netOn = { fpn: true, con: true, dmn: false, dan: false };
@@ -68,6 +72,65 @@ function optButtons(q, ans, cls, extra = "") {
   return `<div class="opts">${q.opts.map((o, i) => `<button class="opt ${cls} ${ans !== null ? (i === q.a ? "right" : (i === ans ? "wrong" : "")) : ""}" data-i="${i}" ${extra} ${ans !== null ? 'aria-disabled="true"' : ""}>${o}${ans !== null && i === q.a ? '<span class="sr"> (correct answer)</span>' : ""}</button>`).join("")}</div>`;
 }
 
+/* Builds one figure from its spec; m is the module whose data the figure draws on. */
+function buildWidget(spec, m, mounts) {
+  const wctx = { setScene, netOn, cx: sceneState.cx, dset: sceneState.dset, drug: sceneState.drug };
+  /* Teaching text and settings come from the module JSON; citation tokens are resolved here. */
+  const c = x => x ? cites(x) : "";
+  let w = null;
+  if (spec.type === "overlap") w = W.overlap({ ...spec, note: c(spec.note) });
+  if (spec.type === "subcortical") w = W.subcortical({ ...m.data, note: c(m.data.note) }, wctx);
+  if (spec.type === "maturation") w = W.maturation({ ...spec, note: c(spec.note) });
+  if (spec.type === "networks") w = W.networks({ nets: NETS, note: c(NETNOTE) }, wctx);
+  if (spec.type === "cortexmap") w = W.cortexmap({ ...spec, note: c(spec.note) }, wctx);
+  if (spec.type === "synapse") w = W.synapse({ ...spec, note: c(spec.note) }, wctx);
+  if (spec.type === "invertedu") w = W.invertedu({ ...spec, note: c(spec.note) });
+  if (spec.type === "rttrace") w = W.rttrace({ ...spec, note: c(spec.note) });
+  if (spec.type === "bars") { const d = m.data[spec.data]; w = W.bars({ ...d, note: c(d.note) }); }
+  if (spec.type === "dotci") {
+    const d = m.data[spec.data];
+    w = W.dotci({ title: d.title, rows: d.rows, note: c(d.note), axis: m.data.axes[d.axis] });
+  }
+  if (!w) return "";
+  if (w.mount) mounts.push(w.mount);
+  return w.html;
+}
+
+/* ---------- talk mode hooks ---------- */
+/* A talk figure is either a figure borrowed from a module ({ from, type, data? }) or a talk figure (icons, options). */
+function buildFigure(fig, talkData) {
+  const mounts = [];
+  let html = "";
+  if (fig.from) {
+    const m = MODS[fig.from];
+    const spec = m && m.sections.flatMap(s => [s.widget, ...(s.widgets || [])]).find(w => w && w.type === fig.type && (!fig.data || w.data === fig.data));
+    if (spec) html = buildWidget(spec, m, mounts);
+  } else if (fig.type === "icons") html = W.icons({ ...fig, note: fig.note ? cites(fig.note) : "" }).html;
+  else if (fig.type === "options") {
+    const o = talkData.options;
+    html = W.options({ ...o, rows: o.rows.map(r => ({ ...r, cells: r.cells.map(cites) })) }).html;
+  }
+  return html ? { html, mounts } : null;
+}
+/* Talk screens borrow a module's scene ({ from }) or describe their own ({ view }). */
+function showTalkScene(scene = {}, title = "") {
+  const src = scene.from ? MODS[scene.from] : null;
+  if (!beforeTalk) beforeTalk = { scene: { ...sceneState }, nets: { ...netOn }, y: card.scrollTop, sel: viewer ? viewer.selected : null };
+  talkMod = { id: "talk", title, scene: src ? src.scene : { view: scene.view }, data: src ? src.data : {} };
+  sceneState = { ...(talkMod.scene || {}), mod: "talk", cx: "sub", dset: "all", drug: "none" };
+  if (talkMod.scene && talkMod.scene.nets) Object.assign(netOn, talkMod.scene.nets);
+  if (viewer) viewer.select(null);
+  applyScene();
+}
+function endTalk() {
+  const b = beforeTalk || { scene: {}, nets: {}, y: 0, sel: null };
+  talkMod = null; beforeTalk = null;
+  sceneState = b.scene; Object.assign(netOn, b.nets);
+  renderNav(); renderCard(); card.scrollTop = b.y;
+  if (viewer && b.sel) viewer.select(b.sel);
+  $("#presentBtn")?.focus();
+}
+
 function renderCard(focusSel) {
   const m = MODS[view];
   if (!m) return;
@@ -78,25 +141,7 @@ function renderCard(focusSel) {
   }
   const done = store.get("pred:" + m.id, null);
   const mounts = [];
-  const wctx = { setScene, netOn, cx: sceneState.cx, dset: sceneState.dset, drug: sceneState.drug };
-  /* Teaching text and settings come from the module JSON; citation tokens are resolved here. */
-  const c = x => x ? cites(x) : "";
-  const widget = spec => {
-    let w = null;
-    if (spec.type === "overlap") w = W.overlap({ d: spec.d, note: c(spec.note) });
-    if (spec.type === "subcortical") w = W.subcortical({ ...m.data, note: c(m.data.note) }, wctx);
-    if (spec.type === "maturation") w = W.maturation({ ...spec, note: c(spec.note) });
-    if (spec.type === "networks") w = W.networks({ nets: NETS, note: c(NETNOTE) }, wctx);
-    if (spec.type === "cortexmap") w = W.cortexmap({ ...spec, note: c(spec.note) }, wctx);
-    if (spec.type === "synapse") w = W.synapse({ ...spec, note: c(spec.note) }, wctx);
-    if (spec.type === "dotci") {
-      const d = m.data[spec.data];
-      w = W.dotci({ title: d.title, rows: d.rows, note: c(d.note), axis: m.data.axes[d.axis] });
-    }
-    if (!w) return "";
-    if (w.mount) mounts.push(w.mount);
-    return w.html;
-  };
+  const widget = spec => buildWidget(spec, m, mounts);
   let h = `<p class="kicker">Module ${m.num} · ${m.level} · about ${m.minutes} min</p><h2>${m.title}</h2>
     <div class="predict"><p><span class="tag">Predict first</span> ${m.predict.q}</p>${optButtons(m.predict, done, "pr")}
     <p class="fb ${done === null ? "hidden" : ""}">${m.predict.fb}</p></div>
@@ -129,10 +174,17 @@ function renderCard(focusSel) {
 const lerp = (a, b, t) => { t = Math.max(0, Math.min(1, t)); const c = (x, s) => x >> s & 255; return [16, 8, 0].reduce((acc, s) => acc | Math.round(c(a, s) + (c(b, s) - c(a, s)) * t) << s, 0); };
 function setScene(patch) { Object.assign(sceneState, patch); applyScene(); }
 function applyScene() {
-  const m = MODS[view]; if (!viewer || !m) return;
+  const m = activeMod(); if (!viewer || !m) return;
   const p = sceneState.preset;
   let preset = { camera: "oblique", labels: [], colors: {} };
   let legend = "";
+  /* Newer modules describe their scene as data: scene.view = { camera, colors: {region: "#hex"}, labels, legend, dimOthers, overlay } */
+  const v = m.scene && m.scene.view;
+  if (v) {
+    const colors = Object.fromEntries(Object.entries(v.colors || {}).map(([k, hex]) => [k, parseInt(hex.slice(1), 16)]));
+    preset = { camera: v.camera || "oblique", colors, labels: v.labels || [], dimOthers: !!v.dimOthers, overlay: !!v.overlay, cortex: v.cortex, hindbrain: v.hindbrain };
+    legend = v.legend || "";
+  }
   if (p === "overview") {
     preset = { camera: "oblique", colors: { caudate: 0xb9c9cc, putamen: 0xb9c9cc, thalamus: 0xb9c9cc, amygdala: 0xe4572e }, labels: ["amygdala", "thalamus", "caudate"] };
     legend = "Grey: deep structures inside a see-through cortex · Coral: amygdala, the example in this module";
@@ -174,7 +226,7 @@ function applyScene() {
   }
   viewer.apply(preset);
   $("#legend").innerHTML = legend;
-  $("#sceneText").textContent = `Model view: ${m.title}. ${legend.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")}`;
+  if (!talkMod) $("#sceneText").textContent = `Model view: ${m.title}. ${legend.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")}`;
 }
 
 /* ---------- events ---------- */
@@ -228,6 +280,9 @@ dlg.addEventListener("click", e => {
 });
 dlg.addEventListener("click", e => { if (e.target.closest(".next")) renderReview(); if (e.target.closest(".cite")) { const k = e.target.closest(".cite").dataset.ref; const ol = dlg.querySelector(".rbody .refs"); if (ol && REFS[k]) ol.innerHTML = refItem(k); } });
 
+/* talk mode */
+$("#presentBtn").onclick = () => talk && talk.show();
+
 /* about dialog */
 $("#aboutBtn").onclick = () => $("#about").showModal();
 document.querySelectorAll("dialog .close").forEach(b => b.onclick = () => b.closest("dialog").close());
@@ -237,6 +292,11 @@ async function boot() {
   $("#mParent").setAttribute("aria-pressed", mode === "parent"); $("#mTrainee").setAttribute("aria-pressed", mode === "trainee");
   const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
   const [refs, idx, nets] = await Promise.all([getJSON("content/references.json"), getJSON("content/modules/index.json"), getJSON("content/networks.json")]);
+  getJSON("content/talks/family.json").then(t => {
+    TALK = t;
+    talk = createTalk(TALK, { $, store, cites, refItem, refsIn, buildFigure, showScene: showTalkScene, onExit: endTalk, announce: msg => { $("#announce").textContent = msg; } });
+    $("#presentBtn").hidden = false;
+  }).catch(err => console.warn("Talk mode unavailable:", err.message));
   for (const r of refs.refs) REFS[r.id] = r;
   NETS = nets.nets; NETNOTE = nets.note;
   INDEX = idx.modules;

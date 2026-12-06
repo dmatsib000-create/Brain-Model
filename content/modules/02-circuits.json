@@ -26,12 +26,25 @@
     {
       "h": "The reward pathway",
       "parent": [
-        "A neighbouring circuit, shown in orange, carries dopamine from a small midbrain area (the ventral tegmental area) to the nucleus accumbens and the frontal lobe. It helps weigh rewards against effort and waiting [@koirala2024].",
-        "This may help explain why children with ADHD often work well for immediate, interesting rewards and struggle with long, delayed ones [@koirala2024]."
+        "A neighbouring circuit, shown in orange, carries dopamine from a small midbrain area (the ventral tegmental area) to the nucleus accumbens and the frontal lobe. It helps weigh rewards against waiting [@sonugabarke2003] and, in newer accounts, against effort [@braithwaite2026].",
+        "On average, people with ADHD discount delayed rewards more steeply, choosing a smaller reward now over a larger one later [@jackson2016]. This may help explain why distant rewards, like a good grade at the end of term, often motivate less than immediate ones [@sonugabarke2003]."
       ],
       "trainee": [
         "In the dual-pathway model, delay aversion is tied to mesolimbic (VTA to ventral striatum) reward circuits, and executive dysfunction to fronto-dorsal striatal circuits with mesocortical dopamine input [@sonugabarke2003]. Meta-analysis shows reduced ventral-striatal response while anticipating reward (d about 0.5) [@plichta2014].",
         "Dopamine and noradrenaline act on an inverted-U: too little or too much impairs prefrontal function [@arnsten2011] [@koirala2024]. The VTA marker on the model is placed by hand, medial to the substantia nigra, because the atlas does not outline it."
+      ]
+    },
+    {
+      "h": "When feelings run hot",
+      "parent": [
+        "Many families say the hardest part is not focus but feelings: quick frustration, big outbursts, trouble calming down. This is called emotional dysregulation. It is not one of the official diagnostic criteria for ADHD, but it is common and causes real problems at home, at school and with friends [@faraone2024] [@shaw2014].",
+        "One review estimates that roughly a quarter to nearly half of children with ADHD, and roughly 30 to 70% of adults (mostly in clinic studies), have marked emotional dysregulation [@shaw2014]. The brain areas proposed are emotion hubs: the lower front part of the anterior cingulate, the amygdala and the hippocampus [@faraone2024], working with the ventral striatum and the inner (medial) surface of the prefrontal cortex [@shaw2014]. This map is still tentative: the imaging studies behind it disagree with each other and many are small [@shaw2014].",
+        "Treating ADHD often eases emotional symptoms too [@shaw2014]. Alpha-2 medicines such as guanfacine may reduce temper outbursts [@faraone2024]; in one trial guanfacine reduced oppositional behaviour more than placebo, largely in step with its effect on ADHD symptoms [@connor2010]."
+      ],
+      "trainee": [
+        "Emotional symptoms were part of early descriptions but became an associated feature rather than a criterion by DSM-III; they are common across the lifespan and add impairment in peer, family, academic and work functioning, in one study even after controlling for comorbid disorders including ODD [@shaw2014]. Faraone and colleagues likewise call emotional dysregulation common and clinically impairing though not a core symptom [@faraone2024].",
+        "Prevalence: in a population sample of 5,326 youth, mood lability was present in 38% of children with ADHD, about ten times the population rate, and rates were also raised in children with ADHD alone; clinic studies report 24 to 50% in youth and 34 to 70% in adults, and the review summarizes this as about 25 to 45% of children and 30 to 70% of adults [@shaw2014]. Proposed circuitry: ventral (affective) ACC, amygdala and hippocampus in the Primer's schematic [@faraone2024]; a striato-amygdalo-medial prefrontal network in Shaw's review, where imaging findings are disparate (larger studies report amygdala hyperactivation, but results are mixed) and smaller studies have limited power [@shaw2014].",
+        "Treatment: the Primer notes alpha-2 agonists may reduce temper outbursts [@faraone2024]. In an RCT of guanfacine XR (n = 217, ages 6 to 12, ADHD with oppositional symptoms), guanfacine XR reduced the CPRS-R:L oppositional subscale more than placebo (effect size 0.59; ADHD-RS-IV effect size 0.92), and the two changes correlated (r = 0.74); sedation, somnolence or hypersomnia occurred in 62.5% [@connor2010]. Evidence for stimulants on emotional symptoms is more limited and mixed: two placebo-controlled child trials found less lability and irritability, two amphetamine trials found no benefit on emotional problems, and some studies report amphetamine preparations increasing irritability [@shaw2014]."
       ]
     }
   ],
@@ -40,6 +53,7 @@
   ],
   "quiz": [
     {"q": "Which loop runs frontal cortex → striatum → pallidum → thalamus → frontal cortex?", "opts": ["Papez circuit", "Cortico-striato-thalamo-cortical loop", "Mesocortical pathway"], "a": 1, "why": "This is the CSTC loop that supports action selection and inhibition [@arnsten2012]."},
-    {"q": "Which statement about ADHD genetics is best supported?", "opts": ["A single dopamine receptor variant explains most cases", "ADHD is highly polygenic, with 27 loci in the largest GWAS", "Genes play a minor role"], "a": 1, "why": "ADHD is highly heritable (twin estimate about 74%) [@faraone2019] and polygenic, with 27 loci in the largest genome-wide study [@demontis2023]."}
+    {"q": "Which statement about ADHD genetics is best supported?", "opts": ["A single dopamine receptor variant explains most cases", "ADHD is highly polygenic, with 27 loci in the largest GWAS", "Genes play a minor role"], "a": 1, "why": "ADHD is highly heritable (twin estimate about 74%) [@faraone2019] and polygenic, with 27 loci in the largest genome-wide study [@demontis2023]."},
+    {"q": "A child with ADHD has frequent, intense outbursts. Which statement fits the evidence best?", "opts": ["Outbursts are a core DSM criterion for ADHD", "Emotional dysregulation is common and impairing in ADHD but is not a core criterion", "Emotional symptoms are rare in ADHD and point to another diagnosis"], "a": 1, "why": "Emotional dysregulation is an associated feature rather than a diagnostic criterion, yet it is common and adds impairment [@shaw2014] [@faraone2024]."}
   ]
 }

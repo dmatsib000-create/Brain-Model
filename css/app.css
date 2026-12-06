@@ -141,3 +141,81 @@ dialog .q{font-weight:500;font-size:17px}
 dialog p{font-size:15px}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}nav.levels{border-right:0;border-bottom:1px solid var(--line)}nav.levels ol{display:flex;overflow-x:auto;gap:6px}nav.levels li{flex:none}nav.levels small{display:none}.viewer{height:42vh;min-height:300px}.card{border-left:0}.row{grid-template-columns:110px minmax(0,1fr) 58px}.drow{grid-template-columns:110px minmax(0,1fr) 40px}.netlist div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* bars, inverted U and reaction-time widgets */
+.hbars{display:grid;gap:8px;margin:8px 0}
+.hb{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:4px 10px;align-items:center;font-size:14px}
+.hb small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.hb .bar{height:12px}.hb.alt .bar b{background:var(--c2)}
+.hb .rg{position:absolute;top:-3px;bottom:-3px;border:2px solid var(--ink);border-radius:3px;opacity:.55}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.fig .rtb{fill:var(--c2);fill-opacity:.7}.fig .rtl{fill:var(--c1)}
+@media(max-width:600px){.hb{grid-template-columns:110px minmax(0,1fr) 40px}}
+/* ---------- talk mode: one idea per screen, large type, the brain beside it ---------- */
+.talk{display:none}
+body.talking header{display:none}
+body.talking .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);height:100vh}
+body.talking nav.levels,body.talking #card{display:none}
+body.talking .talk{display:flex;flex-direction:column;border-left:1px solid var(--line);min-height:0;position:relative}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px clamp(14px,2vw,24px);border-bottom:1px solid var(--line)}
+.tbar .tsp{flex:1}
+.tprog{font:600 14px "Instrument Sans",system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.5em}
+.tscreen{flex:1;overflow:auto;padding:clamp(18px,3vw,40px) clamp(18px,3vw,44px) 24px}
+.tscreen:focus{outline:none}
+.tscreen h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
+.tscreen h2:focus{outline:none}
+.tscreen .prose{font-size:clamp(19px,1.55vw,24px);line-height:1.55;max-width:44em}
+.tscreen .prose p{margin:0 0 16px}
+.tscreen .cite{font-size:13px}
+.tscreen .widget{max-width:44em}
+.tnav{display:flex;align-items:center;gap:12px;padding:10px clamp(14px,2vw,24px);border-top:1px solid var(--line)}
+.thint{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+.big{min-height:48px;font-size:16px;padding:10px 20px}
+.primary{border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.beliefs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.chipb.big{font-size:17px;padding:10px 18px;min-height:48px}
+.tnotes{position:absolute;right:12px;top:62px;bottom:76px;width:min(420px,calc(100% - 24px));overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.18);font-size:15px;z-index:3}
+.tnotes h3{margin-top:0}.tnotes h4{font-size:13px;margin:16px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tnotes ul{padding-left:18px}
+.plan{display:grid;gap:12px;max-width:40em;font-size:17px}
+.plan fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:10px}
+.plan legend{font-weight:600;padding:0 6px}
+.plan label{display:grid;gap:4px}
+.plan input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+/* icon arrays */
+.icons figcaption .span{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.iarr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin:8px 0}
+.ia .il{margin:0 0 6px;font-weight:600;font-size:15px}
+.ia svg{width:100%;height:auto;display:block}
+.ia .off{fill:var(--chip)}
+.ia .on{fill:var(--accent)}
+.ia.alt .on{fill:var(--c2)}
+.ia .ic{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.ia .ic b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+/* options table */
+.tscroll{overflow-x:auto}
+.optab table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+.optab th,.optab td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.optab thead th{font-size:14px;background:var(--panel)}
+.optab tbody th{font-weight:600;width:8.5em}
+/* take-home page: shown only when printing from talk mode */
+.takehome{display:none}
+@media print{
+  body.printing>*:not(#takehome){display:none!important}
+  body.printing .takehome{display:block;color:#000;font:12pt/1.45 Georgia,serif}
+  .takehome h1{font:600 20pt "Instrument Sans",sans-serif;margin:0 0 4pt}
+  .takehome h2{font:600 13pt "Instrument Sans",sans-serif;margin:14pt 0 4pt}
+  .takehome table{border-collapse:collapse;width:100%;font-size:10pt}
+  .takehome th,.takehome td{border:1px solid #999;padding:4pt;text-align:left;vertical-align:top}
+  .takehome .refs{font-size:9pt;color:#000}
+  .takehome .badge{display:none}
+  .takehome .small{font-size:10pt}
+}
+@media(max-width:1000px){
+  body.talking .wrap{grid-template-columns:minmax(0,1fr);height:auto}
+  body.talking .viewer{height:38vh;min-height:240px}
+  body.talking .talk{border-left:0;min-height:62vh}
+  .thint{display:none}
+  .tnav{position:sticky;bottom:0;background:var(--bg);z-index:4}
+  .tnotes{position:fixed;top:auto;bottom:76px;max-height:55vh}
+}

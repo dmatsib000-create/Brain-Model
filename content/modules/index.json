@@ -6,9 +6,9 @@
     {"id": "circuits", "num": 2, "short": "Circuits and reward", "file": "02-circuits.json"},
     {"id": "lapses", "num": 3, "short": "Attention lapses and the default mode", "file": "03-default-mode.json"},
     {"id": "structure", "num": 4, "short": "Brain structure", "file": "04-structure.json"},
-    {"id": "chemistry", "num": 5, "short": "Dopamine and noradrenaline"},
-    {"id": "genes", "num": 6, "short": "Genes and environment"},
+    {"id": "arousal", "num": 5, "short": "Arousal, effort and motivation", "file": "05-arousal.json"},
+    {"id": "genes", "num": 6, "short": "Genes and environment", "file": "06-genes.json"},
     {"id": "meds", "num": 7, "short": "Medications in the brain", "file": "07-medications.json"},
-    {"id": "cases", "num": 8, "short": "Putting it together"}
+    {"id": "cases", "num": 8, "short": "ADHD across a life", "file": "08-life.json"}
   ]
 }

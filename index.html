@@ -18,6 +18,7 @@
       <button id="mParent" aria-pressed="true">Parent</button>
       <button id="mTrainee" aria-pressed="false">Trainee</button>
     </div>
+    <button class="ghost" id="presentBtn" hidden>Present</button>
     <button class="ghost" id="reviewBtn">Review</button>
     <button class="ghost" id="aboutBtn">About</button>
   </div>
@@ -36,7 +37,29 @@
     <div class="vnote"><span><b>Drag</b> to rotate · <b>scroll</b> to zoom · <b>click</b> any part to name it</span><span id="legend"></span></div>
   </section>
   <article class="card" id="card"><p>Loading…</p></article>
+  <section class="talk" id="talk" aria-label="Talk mode" hidden>
+    <div class="tbar">
+      <span class="tprog" id="tProg"></span>
+      <div class="seg" role="group" aria-label="Wording">
+        <button data-level="short" aria-pressed="false">Short version</button>
+        <button data-level="parent" aria-pressed="true">Details</button>
+        <button data-level="trainee" aria-pressed="false">Trainee</button>
+      </div>
+      <span class="tsp"></span>
+      <button class="ghost" id="tNotesBtn" aria-expanded="false" aria-controls="tNotes" title="Speaker notes (N)">Notes</button>
+      <button class="ghost" id="tFull" title="Full screen">Full screen</button>
+      <button class="ghost" id="tExit" title="Leave talk mode (Esc)">Exit</button>
+    </div>
+    <div class="tscreen" id="tScreen"></div>
+    <aside class="tnotes" id="tNotes" aria-label="Speaker notes" hidden></aside>
+    <div class="tnav">
+      <button class="ghost big" id="tPrev">Back</button>
+      <span class="thint">Arrow keys or a clicker move between screens · N opens your notes</span>
+      <button class="big primary" id="tNext">Next</button>
+    </div>
+  </section>
 </div>
+<section class="takehome" id="takehome" aria-hidden="true"></section>
 
 <dialog id="review" aria-label="Review questions">
   <button class="ghost close">Close</button>

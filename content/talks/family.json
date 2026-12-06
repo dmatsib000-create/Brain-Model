@@ -1,0 +1,745 @@
+{
+  "id": "family",
+  "title": "ADHD: what it is and what treatment can do",
+  "audience": "Families",
+  "minutes": 20,
+  "_source": "Numbers checked against the primary papers on 6 December 2026; quotes and locations in docs/sources/talk-family.md.",
+  "levels": {
+    "short": "Short version",
+    "parent": "Details",
+    "trainee": "Trainee"
+  },
+  "screens": [
+    {
+      "id": "beliefs",
+      "kind": "beliefs",
+      "h": "What have you heard about ADHD?",
+      "noClaims": true,
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "People hear many things about ADHD. Tap any you have heard or wondered about. There are no wrong answers. We will look at each one later."
+      ],
+      "parent": [
+        "Families hear many ideas about ADHD, from friends, school, the news and online. Tap any you have heard or wondered about, and later we will look at what the research says about each one. There are no wrong answers."
+      ],
+      "trainee": [
+        "Start by finding out what the family already believes. Each idea tapped here adds a short evidence screen later, so the talk answers this family's questions rather than a script."
+      ],
+      "ask": "What have you heard about ADHD, from anyone at all?",
+      "notes": [
+        "Let the family do the choosing. Nothing tapped here is saved or sent anywhere."
+      ]
+    },
+    {
+      "id": "schedule",
+      "h": "A brain on its own schedule",
+      "scene": {
+        "view": {
+          "camera": "left",
+          "colors": {
+            "sfg": "#e4572e",
+            "mfg": "#e4572e",
+            "ifg": "#e4572e"
+          },
+          "labels": [
+            "mfg",
+            "ifg"
+          ],
+          "legend": "Coral: the front of the brain, where the later peak was most marked in one study"
+        }
+      },
+      "figure": {
+        "from": "structure",
+        "type": "maturation"
+      },
+      "short": [
+        "The outer layer of the brain gets thicker in childhood, then thinner. In one study that scanned children as they grew, children with ADHD reached the thickest point about three years later. This was most true in the front of the brain [@shaw2007].",
+        "Many children do not simply grow out of ADHD. When children were followed until age 25, about 15 out of 100 still had full ADHD. About 65 out of 100 still had ADHD or symptoms that caused problems [@faraone2006]. In another study, only about 9 out of 100 got better and stayed better [@sibley2022]."
+      ],
+      "parent": [
+        "A landmark study scanned the same children again and again as they grew. In children with ADHD, the cortex, the brain's outer layer, followed the usual pattern of thickening and then thinning, but reached its peak about three years later, most of all in the front of the brain [@shaw2007].",
+        "But most children do not simply grow out of ADHD. In follow-up studies, about 15 in 100 still met full criteria at age 25, and about 65 in 100 had either full ADHD or impairing symptoms below the full threshold [@faraone2006]. In a large US study, most young people went in and out of remission over the years, and only about 9 in 100 stayed in remission to the end [@sibley2022]."
+      ],
+      "trainee": [
+        "In repeated MRI, the median age by which half of cortical points reached peak thickness was 10.5 years in ADHD versus 7.5 years in typically developing children, with the largest delay in prefrontal cortex [@shaw2007].",
+        "Persistence depends on the definition: about 15% met full criteria at 25 in a meta-analysis of follow-up studies, but about 65% met full or residual impairing criteria [@faraone2006]. In the MTA follow-up, remission usually fluctuated, and about 9% had sustained remission [@sibley2022]."
+      ],
+      "ask": "Does that fit what you have seen as your child has grown?",
+      "notes": [
+        "Only the two ages on the curve are data; the shape is drawn for teaching.",
+        "A later schedule is not the whole story: most children do not simply grow out of it."
+      ],
+      "takeaway": "ADHD brains tend to mature on a later schedule, and many children still have symptoms as adults."
+    },
+    {
+      "id": "focus",
+      "h": "Why can my child focus on games but not homework?",
+      "scene": {
+        "from": "arousal"
+      },
+      "figure": {
+        "from": "arousal",
+        "type": "invertedu"
+      },
+      "short": [
+        "Focus depends on two things. One is what the brain can do. The other is whether the effort seems worth it [@braithwaite2026].",
+        "A game pays off fast and often, and it is clear that trying works. A worksheet pays off slowly, takes more effort, and it is less clear that trying will help [@braithwaite2026]. So good focus on games does not rule out ADHD. Poor focus on homework is not proof of being lazy [@braithwaite2026].",
+        "Some scientists also think the ADHD brain may sit too low on an alertness curve during slow, dull tasks [@koirala2024] [@geissler2014]. These are ideas still being tested, not proven facts [@koirala2024] [@braithwaite2026]."
+      ],
+      "parent": [
+        "Sticking with a hard mental task depends on what the brain can do, its capacity, and on whether the effort seems worth it [@braithwaite2026].",
+        "A game and a worksheet differ on each of those dials: how soon and how often effort pays off, how much effort is needed, and how clearly trying makes a difference [@braithwaite2026]. So focus on games does not rule out ADHD, and poor focus on homework is not proof of laziness [@braithwaite2026].",
+        "An older theory adds an alertness curve: people work best when alert but not overwhelmed, and the ADHD brain may sit too low on it during slow, repetitive tasks [@koirala2024] [@geissler2014]. Both are theories still being tested, not settled facts [@koirala2024] [@braithwaite2026]."
+      ],
+      "trainee": [
+        "Braithwaite and colleagues frame sustained effort as capacity plus a cost-benefit weighing of reward, effort cost and efficacy, meaning whether trying is likely to work [@braithwaite2026], building on the expected value of control model [@shenhav2013].",
+        "The under-arousal account predicts worse performance on slow, repetitive tasks and reads stimulation seeking as an attempt to raise arousal [@koirala2024] [@geissler2014]. Neither account has won general agreement, and the cost-benefit view has barely been tested in children [@koirala2024] [@braithwaite2026]."
+      ],
+      "ask": "Which tasks go well for your child, and which ones fall apart?",
+      "notes": [
+        "Drag the curve slowly and ask where the child sits during homework and during a game.",
+        "The curve is schematic: no point on it is data."
+      ],
+      "takeaway": "Focus depends on what the brain can do and on whether effort seems worth it, so it can change a lot from task to task."
+    },
+    {
+      "id": "real",
+      "h": "Is ADHD real, and did we cause it?",
+      "scene": {
+        "from": "genes"
+      },
+      "figure": {
+        "from": "genes",
+        "type": "bars",
+        "data": "herit"
+      },
+      "short": [
+        "ADHD runs in families. Twin studies find that about three quarters of the differences between people in ADHD traits go along with differences in their genes [@faraone2019]. That is about groups, not one child [@faraone2019].",
+        "Adopted children's ADHD risk follows their birth family, not the family that raises them [@faraone2019]. That points away from parenting as the cause.",
+        "No brain scan, blood test or brain wave test can diagnose ADHD in one child [@cortese2023]. No gene test can either. A diagnosis comes from a careful check by a doctor [@faraone2024]."
+      ],
+      "parent": [
+        "ADHD runs in families [@faraone2019]. Across 37 twin studies, the average heritability was 74%: in the groups studied, about three quarters of the differences between people in ADHD traits lined up with genetic differences [@faraone2019]. That does not mean 74% of one child's ADHD is genetic, and because it is below 100%, the environment plays a part too [@faraone2019].",
+        "Adoption studies find that the risk follows biological relatives, not adoptive ones, which points away from parenting as the cause [@faraone2019].",
+        "No scan, blood test or EEG can diagnose ADHD in one child [@cortese2023], and no gene test can either; diagnosis rests on careful clinical assessment [@faraone2024]."
+      ],
+      "trainee": [
+        "Mean twin heritability across 37 studies is 74% [@faraone2019]; measured common variants capture far less, about 14 to 22% [@demontis2019] [@demontis2023]. Twin designs attribute the environmental share mostly to factors specific to each child rather than to the shared family [@faraone2024].",
+        "Imaging differences are small group averages with heavy overlap, so imaging has no diagnostic role [@cortese2023]."
+      ],
+      "ask": "Has anyone in the family had similar troubles, now or growing up?",
+      "notes": [
+        "For parents who blame themselves: adoption studies point to biology, not parenting.",
+        "Heritability describes differences in a population, not a share of one child."
+      ],
+      "takeaway": "ADHD is real and largely inherited. It is not caused by bad parenting, and no scan or blood test can diagnose it."
+    },
+    {
+      "id": "daily",
+      "h": "What treatment can change in daily life",
+      "scene": {
+        "from": "meds"
+      },
+      "figure": {
+        "type": "icons",
+        "title": "Children doing well after 14 months of treatment",
+        "window": "14 months",
+        "what": "doing well",
+        "arrays": [
+          {
+            "label": "Carefully managed medicine",
+            "count": 560
+          },
+          {
+            "label": "Usual care from local doctors",
+            "count": 250,
+            "tone": "alt"
+          }
+        ],
+        "note": "Out of 1,000 children in each group. From the MTA trial's success rates, 56% and 25%: average parent and teacher ratings of ADHD and oppositional symptoms at \"just a little\" or less [@swanson2001]. Two thirds of the usual-care group also took medicine [@mta1999]."
+      },
+      "short": [
+        "The main reason to treat ADHD is to make each day go better, at home and at school.",
+        "In a big trial, children got treatment for 14 months. Out of 1,000 children on carefully managed medicine, about 560 were doing well. Out of 1,000 with usual care from local doctors, about 250 were [@swanson2001]. Two out of three children in usual care also took medicine [@mta1999]. So how carefully medicine is managed matters.",
+        "This was while treatment was going on. Years later, after families made their own choices, the groups looked about the same [@molina2009]. There are no strong long-term trials yet [@gosling2025]."
+      ],
+      "parent": [
+        "The main reason to treat is everyday life, at home and at school.",
+        "In the MTA trial, 579 children were randomly assigned to four kinds of care for 14 months [@mta1999]. A child counted as doing well if parents and teachers rated their symptoms at \"just a little\" or less: 68% with medicine plus behaviour therapy, 56% with carefully managed medicine, 34% with behaviour therapy alone and 25% with usual community care [@swanson2001]. Two thirds of the community-care group also took medicine, so the gap reflects careful management, not just whether a pill was taken [@mta1999].",
+        "That advantage was measured while the treatment was running. After the trial, families chose their own care, about 6 in 10 children who had been on medicine stopped, and by 8 years the original groups no longer differed [@molina2009]. High-certainty long-term evidence is still missing for every ADHD treatment [@gosling2025]."
+      ],
+      "trainee": [
+        "Swanson 2001 is a secondary analysis: success meant an averaged end-of-treatment SNAP-IV rating of ADHD and ODD symptoms at or below \"just a little\" (combined 68%, medication management 56%, behavioural 34%, community care 25%) [@swanson2001]. Medication management beat community care although two thirds of community-care children were medicated [@mta1999].",
+        "At 8 years the randomised groups did not differ on nearly any outcome; 61.5% of children medicated at 14 months had stopped, and adjusting for that did not change the results [@molina2009]. Short-term effect sizes are large (clinician-rated SMD vs placebo, methylphenidate −0.78), but there were insufficient data at 26 and 52 weeks [@cortese2018] [@gosling2025]."
+      ],
+      "ask": "What would doing well look like for your child, day to day?",
+      "notes": [
+        "Doing well here means parent and teacher ratings of ADHD and oppositional symptoms at \"just a little\" or less.",
+        "Be open that the advantage faded once the trial ended and families chose freely."
+      ],
+      "takeaway": "With carefully managed treatment, many more children were doing well day to day: about 560 instead of 250 out of 1,000 after 14 months."
+    },
+    {
+      "id": "protection",
+      "h": "Lowering serious risks: extra protection",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "figure": {
+        "type": "icons",
+        "title": "First drug or alcohol problem in a year",
+        "window": "1 year",
+        "what": "had a first drug or alcohol problem",
+        "arrays": [
+          {
+            "label": "Started and kept taking medicine",
+            "count": 59
+          },
+          {
+            "label": "Did not start",
+            "count": 69,
+            "tone": "alt"
+          }
+        ],
+        "note": "Out of 1,000 people in each group, rounded from weighted rates of 58.7 and 69.1 per 1,000 person-years. Swedish registers, ages 6 to 64, followed for 2 years; an observational study [@zhang2025]."
+      },
+      "short": [
+        "Most young people with ADHD will not crash a car or be convicted of a crime this year, with or without medicine [@zhang2025]. We treat mainly to make each day go better. Lowering serious risks is extra protection, like a seatbelt.",
+        "In a big study in Sweden, out of 1,000 people who started and kept taking ADHD medicine, about 59 had a first drug or alcohol problem in a year. Out of 1,000 who did not start, about 69 did [@zhang2025]. That is about 10 fewer, roughly 1 in 7 of these problems. That last number is our own calculation.",
+        "Criminal convictions, for people 15 and older, went from about 76 to about 65 out of 1,000 in a year [@zhang2025]. This study watched real life, so it shows a link. It cannot fully prove that the medicine caused it [@zhang2025]."
+      ],
+      "parent": [
+        "Most young people with ADHD will not crash or be convicted of a crime in a given year, with or without medicine [@zhang2025]. The main reason to treat is daily life; lowering serious risks is extra protection, like a seatbelt.",
+        "In Swedish national registers, people who started and stayed on ADHD medicine had about 59 first drug or alcohol problems per 1,000 per year, against about 69 among those who did not start [@zhang2025]. That is about 10 fewer, roughly 1 in 7 of the events that would otherwise happen (our arithmetic from the study's rates).",
+        "Criminal convictions among people aged 15 and over were about 65 versus 76 per 1,000 per year [@zhang2025]. This was an observational study that copied the design of a trial; it shows a link and cannot fully rule out other explanations [@zhang2025]."
+      ],
+      "trainee": [
+        "Zhang and colleagues emulated target trials in Swedish registers, comparing starting and staying on medication with usual care, per protocol: first-event IRRs were 0.85 for substance misuse, 0.87 for criminality, 0.83 for suicidal behaviour, 0.88 for transport accidents and 0.98 (not significant) for accidental injuries; a type 1 diabetes negative control was null (1.06) [@zhang2025].",
+        "Deaths are rare: 2-year all-cause mortality was 39.1 versus 48.1 per 10,000, HR 0.79, mainly from unnatural causes, with accidental poisoning 6.0 versus 12.1 per 10,000 [@li2024]. Present the relative reduction only beside the absolute counts."
+      ],
+      "ask": "Which of these risks, if any, worries you most?",
+      "notes": [
+        "Keep the order: daily life first, serious events second.",
+        "The 1 in 7 is our arithmetic from the paper's weighted rates, not a figure the authors report.",
+        "The seatbelt comparison is a teaching image, not a finding."
+      ],
+      "takeaway": "Medicine was linked to fewer serious problems, such as drug or alcohol problems: about 59 instead of 69 out of 1,000 in a year. Think of it as extra protection."
+    },
+    {
+      "id": "moments",
+      "h": "When the protection matters most",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "The gains were bigger for people who had already had a serious problem [@zhang2025]. Examples are a past conviction or a past drug or alcohol problem. So a first trip to the emergency room, arrest or crash is a good time to talk about treatment again.",
+        "New drivers with ADHD crash more. This is most true in their first month of driving [@curry2019]. In one group of teens in New Jersey, only about 1 in 8 with ADHD had ADHD medicine prescribed in the month before they got a license [@curry2017].",
+        "In a big US study, mostly of adults, people had about 4 in 10 fewer car crashes that led to an emergency visit. That was in months when they took medicine, compared with months when they did not [@chang2017]."
+      ],
+      "parent": [
+        "Reductions were larger for people who already had a previous event, most clearly for substance misuse and criminal convictions, and repeat events fell more than first events for most outcomes [@zhang2025]. That makes a first emergency visit, arrest, crash or self-harm episode a natural moment to revisit treatment.",
+        "Teen drivers with ADHD had a higher crash rate, especially in their first month of driving, about 1.6 times that of other new drivers [@curry2019]. Yet in one New Jersey cohort only about 1 in 8 had an ADHD medicine prescription in the month before licensing [@curry2017].",
+        "In a large US study comparing the same people with themselves, crash-related emergency visits were 38% lower for men and 42% lower for women in months on medicine; most were adults [@chang2017]."
+      ],
+      "trainee": [
+        "Zhang 2025 subgroups: with a previous event, IRRs ranged from 0.79 (suicidal behaviour) to 0.97 (injuries), and the benefit was significantly stronger with prior substance misuse (P<0.01) and criminality (P=0.02). Recurrent-event IRRs were 0.75 for substance misuse and criminality, but not lower than first-event estimates for suicidal behaviour (0.85 versus 0.83) [@zhang2025].",
+        "Curry: first-crash aHR 1.36 for licensed drivers with ADHD [@curry2017]; first-month adjusted rate ratio 1.62 (1.18 to 2.23) [@curry2019]. Chang: within-individual ORs 0.62 (men) and 0.58 (women), mean age 32.5 [@chang2017]."
+      ],
+      "ask": "Is your child learning to drive soon, or has anything serious happened already?",
+      "notes": [
+        "Learning to drive is a good moment to plan medicine around driving times.",
+        "Medicine helps only during the hours it works; it does not replace safe driving rules."
+      ],
+      "takeaway": "The protection matters most at risky times: learning to drive, and after a first serious problem."
+    },
+    {
+      "id": "honest",
+      "h": "What medicine does not do",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "figure": {
+        "type": "icons",
+        "title": "Got worse after stopping long-term medicine",
+        "window": "7 weeks",
+        "what": "got worse",
+        "arrays": [
+          {
+            "label": "Kept taking it",
+            "count": 159
+          },
+          {
+            "label": "Stopped (switched to a dummy pill)",
+            "count": 404,
+            "tone": "alt"
+          }
+        ],
+        "note": "Out of 1,000 children and teens in each group who had taken methylphenidate for over 2 years: 15.9% and 40.4%, rated by clinicians. Stopping meant a 3-week taper, then 4 weeks on a dummy pill [@matthijssen2019]."
+      },
+      "short": [
+        "Medicine helps while it is taken. It does not fix ADHD for good. In Sweden, crime was lower in the months people took medicine, but not after they stopped [@lichtenstein2012].",
+        "In a trial with children who had taken medicine for over 2 years, out of 1,000 who stopped, about 404 got worse within 7 weeks. Out of 1,000 who kept taking it, about 159 did [@matthijssen2019]. Some children did fine after stopping, so it is worth checking now and then [@matthijssen2019].",
+        "Some things did not change. Everyday injuries were about the same, 89 or 90 out of 1,000 in a year [@zhang2025]. And there are no strong long-term trials yet [@gosling2025]."
+      ],
+      "parent": [
+        "Medicine works while it is taken. In Sweden, conviction rates were 32% lower for men and 41% lower for women during medicated periods, with no lasting reduction after stopping [@lichtenstein2012].",
+        "In a trial of children and teens on methylphenidate for over 2 years, 40.4% of those switched to a dummy pill got worse within 7 weeks, against 15.9% of those who kept taking it [@matthijssen2019]. Some did fine without it, which supports planned checks on whether it is still needed [@matthijssen2019].",
+        "Accidental injuries did not differ (about 89 versus 90 per 1,000 per year) [@zhang2025], and there is no high-certainty long-term evidence for any ADHD treatment [@gosling2025]."
+      ],
+      "trainee": [
+        "Lichtenstein used within-person comparisons; medication on 1 January 2006 had no significant association with crime in 2009 (HR 0.94, 0.83 to 1.07) [@lichtenstein2012].",
+        "Randomised discontinuation enrols people already doing well on medicine, and worsening was clinician-rated (CGI-I) [@matthijssen2019]. Gosling's umbrella review: \"No high certainty, long term evidence was found for any intervention\" [@gosling2025]. The injury estimate in the target-trial emulation was null (IRR 0.98) [@zhang2025]."
+      ],
+      "ask": "How would you want to check, later on, whether it is still needed?",
+      "notes": [
+        "This screen builds trust: say plainly what medicine does not do."
+      ],
+      "takeaway": "Medicine helps while it is taken, so it is worth checking now and then whether it is still needed."
+    },
+    {
+      "id": "harms",
+      "h": "Side effects, on the same scale",
+      "scene": {
+        "from": "meds"
+      },
+      "figure": {
+        "type": "icons",
+        "title": "Suicidal thoughts in short trials of atomoxetine",
+        "window": "short trials",
+        "what": "had suicidal thoughts",
+        "arrays": [
+          {
+            "label": "Atomoxetine (a non-stimulant)",
+            "count": 4
+          },
+          {
+            "label": "Dummy pill",
+            "count": 0,
+            "tone": "alt"
+          }
+        ],
+        "note": "Out of 1,000 children in each group: 5 of 1,357 on atomoxetine (0.37%) and 0 of 851 on placebo. No suicides occurred. The study's authors worked for the drug's maker [@bangs2008]."
+      },
+      "short": [
+        "The most common side effects of stimulant medicines are less hunger, stomach aches, headaches and trouble sleeping [@wolraich2019]. Tell us if you see them. We can change the dose, the time or the medicine.",
+        "Some children grow a little less tall. They may end up about 1 to 2 cm shorter as adults. That is less than an inch [@wolraich2019].",
+        "Serious problems are rare. Some children took atomoxetine, a medicine that is not a stimulant. Out of 1,000 in short studies, about 4 had thoughts of suicide. None on a dummy pill did [@bangs2008].",
+        "About 1 in 660 young people aged 13 to 25 who started a stimulant had psychosis. That means seeing or hearing things that are not there. That study had no group without medicine to compare [@moran2019]."
+      ],
+      "parent": [
+        "The most common short-term side effects of stimulants are appetite loss, stomach ache, headaches and sleep problems [@wolraich2019]. We can change the dose, the timing or the medicine.",
+        "Growth can slow a little: in the range of 1 to 2 cm off predicted adult height, with no catch-up growth later [@wolraich2019].",
+        "Serious harms are rare. In short trials of atomoxetine, a non-stimulant, about 4 in 1,000 children had suicidal thoughts, against none on placebo; no child died by suicide [@bangs2008]. New psychosis occurred in about 1 in 660 people aged 13 to 25 starting a stimulant, in a study with no untreated comparison group [@moran2019]."
+      ],
+      "trainee": [
+        "AAP 2019: \"Stimulants' most common short-term adverse effects are appetite loss, abdominal pain, headaches, and sleep disturbance\"; the 1 to 2 cm height deficit comes from the MTA, with no compensatory rebound [@wolraich2019]. At 25, MTA consistent or inconsistent users were 2.55 cm shorter than negligible users, without a significant difference in adult symptoms, in self-selected subgroups [@swanson2017].",
+        "Atomoxetine suicidal ideation: 0.37% versus 0%, risk difference significant though the risk ratio's CI included 1; all authors were manufacturer employees [@bangs2008]. Psychosis: 0.10% on methylphenidate versus 0.21% on amphetamine, HR 1.65, ages 13 to 25 [@moran2019]. Dropouts for side effects were higher than placebo for amphetamines in children (OR 2.30) [@cortese2018]."
+      ],
+      "ask": "Which side effects would matter most to you?",
+      "notes": [
+        "Give harms the same weight and the same picture as benefits.",
+        "The psychosis figure comes from a study with no untreated group, so it is how often it happened, not the extra risk.",
+        "Stimulant pills can be misused by others: advise safe storage."
+      ],
+      "takeaway": "Common side effects are less hunger, stomach aches, headaches and poor sleep. Serious side effects are rare."
+    },
+    {
+      "id": "options",
+      "h": "The options, side by side",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "figure": {
+        "type": "options"
+      },
+      "short": [
+        "There is more than one way to help. Here are four choices side by side [@wolraich2019]. You can change your mind later."
+      ],
+      "parent": [
+        "There is more than one reasonable way to help, and the choice is yours. Here are four options compared on the same points [@wolraich2019]. Any choice can be revisited."
+      ],
+      "trainee": [
+        "AAP 2019: ages 4 to 5, parent training and/or behavioural classroom interventions first, methylphenidate if these do not help enough; ages 6 to 11, FDA-approved medicine with parent training and/or classroom interventions; ages 12 to 18, medicine with the adolescent's assent, with behavioural or training interventions encouraged if available [@wolraich2019].",
+        "With probably blinded raters, behavioural interventions improved parenting (SMD 0.63 positive, 0.43 negative) and conduct problems (0.31), without a blinded effect on ADHD symptoms reported [@daley2014]. Medication effects on core symptoms are large in short trials [@cortese2018]."
+      ],
+      "ask": "Which of these feels closest to right for your family today?",
+      "notes": [
+        "Let the family say which option fits before you add your own view."
+      ]
+    },
+    {
+      "id": "topics",
+      "kind": "topics",
+      "h": "Your questions",
+      "noClaims": true,
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [],
+      "parent": [],
+      "trainee": []
+    },
+    {
+      "id": "plan",
+      "kind": "plan",
+      "h": "A plan you can test",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "If you choose medicine, we can try it like a test. We write goals in your words. We decide how we will know it is working. Then we check in and decide together.",
+        "In a small study, parents felt less torn about the choice after trying medicine this way [@banister2026]. It is also good to check now and then whether medicine is still needed [@matthijssen2019]."
+      ],
+      "parent": [
+        "If you choose medicine, we can run it as a measured trial: goals in your words, what would count as success, and a date to review it together.",
+        "In a small pilot study of planned medicine trials with goals and check-ins, parents' decision-conflict scores fell from 15.9 to 9.3 [@banister2026]. Planned checks also matter later, since some children do fine without medicine [@matthijssen2019]."
+      ],
+      "trainee": [
+        "Banister 2026: open-label pilot, 30 children aged 11 to 15, no control group; parents' Decisional Conflict Scale fell from 15.9 to 9.3, the children's change was not significant [@banister2026]. Matthijssen 2019 supports scheduled discontinuation reviews [@matthijssen2019]."
+      ],
+      "ask": "What are the two or three things you would most like to see change?",
+      "notes": [
+        "Type the goals as the family says them. Nothing typed here is saved; it appears only on the printed page."
+      ]
+    },
+    {
+      "id": "teachback",
+      "kind": "teachback",
+      "h": "In your own words",
+      "noClaims": true,
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "I want to make sure I explained this well. When you get home, what will you tell your family about today?"
+      ],
+      "parent": [
+        "I want to check that I explained this clearly. When you get home, how would you explain today to someone in your family?"
+      ],
+      "trainee": [
+        "Ask the family to explain the plan back in their own words, and frame it as checking your explanation, not testing them."
+      ],
+      "ask": "What will you tell your family about today?",
+      "notes": [
+        "Then print the take-home page. Nothing is stored or sent anywhere."
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "sugar",
+      "label": "Sugar causes it",
+      "h": "Does sugar cause ADHD?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "In careful studies, some children got sugar and some got a sweetener with no sugar. The people watching did not know which. Sugar did not change how the children acted or thought [@wolraich1995]. A small effect in some children could not be ruled out [@wolraich1995]."
+      ],
+      "parent": [
+        "In blinded trials, sugar did not change children's behaviour or thinking compared with a sweetener placebo, though a small effect in some children could not be ruled out [@wolraich1995]."
+      ],
+      "trainee": [
+        "Meta-analysis of double-blind, placebo-controlled trials: no effect of sugar on behaviour or cognition, with the caveat that a small effect in subsets of children cannot be excluded [@wolraich1995]."
+      ],
+      "takeaway": "In careful studies, sugar did not change children's behaviour."
+    },
+    {
+      "id": "parenting",
+      "label": "Bad parenting causes it",
+      "h": "Is ADHD caused by parenting?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "Adopted children's risk of ADHD follows their birth family. It does not follow the family that raises them [@faraone2019]. Twin studies point to things that differ for each child, not the home they share [@faraone2024].",
+        "Parenting skills can still help. Parent training helped parents and cut down on behaviour problems. This held even when the people rating probably did not know who got it [@daley2014]."
+      ],
+      "parent": [
+        "Adoption studies find ADHD risk follows biological rather than adoptive relatives [@faraone2019], and twin studies attribute its environmental influences mostly to factors specific to each child rather than to the shared family [@faraone2024].",
+        "That does not make parenting irrelevant: parent training improved parenting and reduced conduct problems, even with probably blinded raters [@daley2014]."
+      ],
+      "trainee": [
+        "Adoption and twin designs point to genetic and non-shared environmental variance rather than shared family environment [@faraone2019] [@faraone2024]. Blinded effects of behavioural interventions were on parenting and conduct problems, not ADHD symptoms [@daley2014]."
+      ],
+      "takeaway": "ADHD is not caused by bad parenting, but parenting skills can help with behaviour."
+    },
+    {
+      "id": "phase",
+      "label": "It's just a phase",
+      "h": "Will my child grow out of it?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "Some children do. Many do not. When children were followed until age 25, about 65 out of 100 still had ADHD or symptoms that caused problems [@faraone2006]. Symptoms often come and go over the years [@sibley2022]."
+      ],
+      "parent": [
+        "Some children improve a great deal, but most do not simply grow out of it: about 65 in 100 still had full ADHD or impairing symptoms at 25 [@faraone2006], and in a large US study symptoms often came and went over the years [@sibley2022]."
+      ],
+      "trainee": [
+        "About 15% syndromic and about 65% syndromic or residual persistence at 25 [@faraone2006]; fluctuating remission in the MTA, with about 9% sustained remission [@sibley2022]."
+      ],
+      "takeaway": "Many children do not simply grow out of ADHD, and symptoms often come and go."
+    },
+    {
+      "id": "everyone",
+      "label": "Everyone has ADHD now",
+      "h": "Does everyone have ADHD now?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "More children are diagnosed than before [@kazda2021]. But when studies use the same careful methods, the share of children who have ADHD has not gone up in 30 years [@polanczyk2014].",
+        "Some of the extra diagnoses are milder cases. For milder cases, the harms of treatment may outweigh the benefits, though only a few studies have looked [@kazda2021]. That is why we check carefully, and why we measure whether treatment helps your child."
+      ],
+      "parent": [
+        "Diagnoses and prescriptions have risen [@kazda2021], yet when standardised methods are used, the share of children who meet criteria has not increased over three decades [@polanczyk2014].",
+        "A review found evidence of overdiagnosis and overtreatment, with extra diagnoses leaning toward milder cases, where harms may outweigh benefits; only 5 studies tested that last point [@kazda2021]. Careful assessment and a measured trial of treatment are the answer to both worries."
+      ],
+      "trainee": [
+        "Prevalence variation is mostly methodological, with no increase over three decades under standardised procedures [@polanczyk2014]. Kazda's scoping review: diagnosis increased in 45 studies, milder additional cases in 25, and a possible benefit-harm imbalance in milder cases from only 5 studies [@kazda2021]."
+      ],
+      "takeaway": "More children are diagnosed now, but when measured the same careful way, the rate has not gone up. Careful checks matter, especially for milder cases."
+    },
+    {
+      "id": "addiction",
+      "label": "Medicine leads to addiction",
+      "h": "Will medicine lead to addiction?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "Children who took stimulants did not have more drug or alcohol problems later. They did not have fewer either [@humphreys2013]. While people were on medicine, they had fewer drug or alcohol problems [@zhang2025].",
+        "The pills can be misused by other people, so keep them in a safe place."
+      ],
+      "parent": [
+        "Across 15 long-term studies, childhood stimulant treatment neither raised nor lowered the later risk of drug or alcohol problems [@humphreys2013]. While people were on medicine, first drug or alcohol problems were less common [@zhang2025].",
+        "Stimulant pills can be misused by others, so store them safely."
+      ],
+      "trainee": [
+        "Humphreys 2013: 15 longitudinal studies, alcohol abuse or dependence OR 0.80 (0.46 to 1.38), marijuana 0.97 (0.59 to 1.59); correlational [@humphreys2013]. Short-term substance misuse IRR 0.85 while on medicine [@zhang2025]."
+      ],
+      "takeaway": "Treating ADHD with medicine did not lead to more drug or alcohol problems later. Store pills safely."
+    },
+    {
+      "id": "personality",
+      "label": "It changes personality",
+      "h": "Will it change who my child is?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "Some children seem flat, quiet or not like themselves on a stimulant. One review linked methylphenidate to less interest and less talking [@pozzi2018]. This was more likely at high doses of short-acting forms [@pozzi2018]. On average, methylphenidate made children less cranky, not more [@stuckelman2017].",
+        "If your child does not seem like themselves, tell us. We can change the dose or the medicine."
+      ],
+      "parent": [
+        "Some children seem flat or \"not themselves\" on a stimulant. A review of trials linked methylphenidate with more apathy and less talking, especially at high doses of immediate-release forms, but also with less irritability and anxiety [@pozzi2018]. Methylphenidate reduced irritability compared with placebo, while amphetamines raised it in a few small trials [@stuckelman2017].",
+        "If your child seems not like themselves, that is a reason to change the dose or the medicine."
+      ],
+      "trainee": [
+        "No good estimate exists of how often emotional blunting occurs. Pozzi 2018: methylphenidate reduced irritability, anxiety and euphoria but increased apathy and reduced talk, with dose and formulation among the moderators [@pozzi2018]. Stuckelman 2017: irritability RR 0.89 for methylphenidate, 2.90 for amphetamine (5 trials) [@stuckelman2017]."
+      ],
+      "takeaway": "If your child seems flat or not like themselves on medicine, tell us; the dose or medicine can be changed."
+    },
+    {
+      "id": "growth",
+      "label": "It stunts growth",
+      "h": "Will it affect growth?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "It can a little. Children on stimulants may end up about 1 to 2 cm, under an inch, shorter than expected as adults [@wolraich2019]. We check height and weight at each visit."
+      ],
+      "parent": [
+        "Growth slowing is real and modest: in the range of 1 to 2 cm off predicted adult height, with no catch-up later [@wolraich2019]. We track height and weight at visits."
+      ],
+      "trainee": [
+        "AAP 2019, from MTA data: 1 to 2 cm, more with higher and more consistent dosing, no compensatory rebound [@wolraich2019]. MTA at 25: consistent or inconsistent users 2.55 cm shorter than negligible users [@swanson2017]."
+      ],
+      "takeaway": "Stimulants can reduce adult height a little, about 1 to 2 cm. We check growth at visits."
+    },
+    {
+      "id": "appetite",
+      "label": "Appetite and sleep",
+      "h": "What about eating and sleep?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "Less hunger and trouble sleeping are among the most common side effects of stimulant medicines [@wolraich2019]. Tell us if they happen. We can change the dose or when it is taken."
+      ],
+      "parent": [
+        "Appetite loss and sleep problems are among the most common short-term side effects of stimulants [@wolraich2019]. Changing the dose, timing or medicine are the usual first steps."
+      ],
+      "trainee": [
+        "AAP 2019 lists appetite loss, abdominal pain, headaches and sleep disturbance as the most common short-term stimulant adverse effects [@wolraich2019]."
+      ],
+      "takeaway": "Less hunger and poor sleep are common side effects. Tell us, so we can adjust."
+    },
+    {
+      "id": "labels",
+      "label": "Worried about a label",
+      "h": "Will a diagnosis label my child?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about daily life, not one brain region, so the model shows the whole brain."
+        }
+      },
+      "noClaims": true,
+      "short": [
+        "Who you tell is your choice. That includes the school. We can talk about what sharing would change and what it would not."
+      ],
+      "parent": [
+        "Who you tell, including the school, is your choice. We can talk through what sharing would and would not change for your child."
+      ],
+      "trainee": [
+        "Ask what the family fears a label would mean, and who they picture finding out."
+      ],
+      "takeaway": "You decide who to tell, including the school."
+    }
+  ],
+  "options": {
+    "title": "Four options, compared on the same points",
+    "cols": [
+      "Medicine",
+      "Parent training",
+      "Both",
+      "Wait and watch"
+    ],
+    "rows": [
+      {
+        "h": "What it helps",
+        "cells": [
+          "ADHD symptoms, clearly, in short trials [@cortese2018]",
+          "Parenting and behaviour problems; ADHD symptoms less clearly [@daley2014]",
+          "In the MTA trial, the most children doing well: 68 in 100 [@swanson2001]",
+          "Symptoms often continue [@faraone2006]"
+        ]
+      },
+      {
+        "h": "Side effects",
+        "cells": [
+          "Less hunger, poor sleep, stomach aches, headaches [@wolraich2019]",
+          "None from medicine",
+          "Those of medicine",
+          "None from treatment"
+        ]
+      },
+      {
+        "h": "How long it lasts",
+        "cells": [
+          "Works while it is taken [@lichtenstein2012]",
+          "Long-term studies are few [@gosling2025]",
+          "Long-term studies are few [@gosling2025]",
+          "Can be revisited at any time"
+        ]
+      },
+      {
+        "h": "What it takes",
+        "cells": [
+          "A daily pill and regular check-ups",
+          "Sessions with a therapist and practice at home",
+          "Both of these",
+          "Regular check-ins"
+        ]
+      },
+      {
+        "h": "Guideline advice",
+        "cells": [
+          "Ages 6 and up, with behaviour help [@wolraich2019]",
+          "First choice for ages 4 to 5 [@wolraich2019]",
+          "Preferred for ages 6 to 11 [@wolraich2019]",
+          "The guideline advises treatment once ADHD is diagnosed [@wolraich2019]"
+        ]
+      }
+    ],
+    "footer": "Costs depend on your insurance plan for every option. We can check yours."
+  }
+}
