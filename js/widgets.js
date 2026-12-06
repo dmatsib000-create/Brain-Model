@@ -259,3 +259,37 @@ export function rttrace({ title, n = 60, series, lapseLabel = "", note = "" }) {
     },
   };
 }
+
+/* ---------- icon arrays: the same 1,000-person grid for every benefit and harm ---------- */
+/* spec: { title, window, what, arrays: [{ label, count, tone? }], note } ; count is out of 1,000 */
+export function icons({ title, window: span = "", what = "", arrays, note = "" }) {
+  const N = 1000, COLS = 40, P = 10, S = 8;
+  const grid = count => {
+    let on = "", off = "";
+    for (let i = 0; i < N; i++) {
+      const x = (i % COLS) * P, y = Math.floor(i / COLS) * P, sq = `M${x},${y}h${S}v${S}h-${S}z`;
+      if (i < count) on += sq; else off += sq;
+    }
+    return { on, off };
+  };
+  const said = a => `about ${a.count.toLocaleString("en-US")} of 1,000${what ? " " + what : ""}`;
+  return {
+    html: `<figure class="widget icons"><figcaption>${title}${span ? `<span class="span">Out of 1,000 people in each group, over ${span}</span>` : ""}</figcaption>
+      <div class="iarr">${arrays.map(a => { const g = grid(a.count); return `<div class="ia${a.tone ? " " + a.tone : ""}">
+        <p class="il">${a.label}</p>
+        <svg viewBox="0 0 ${COLS * P - (P - S)} ${(N / COLS) * P - (P - S)}" role="img" aria-label="${a.label}: ${said(a)}"><path class="off" d="${g.off}"/><path class="on" d="${g.on}"/></svg>
+        <p class="ic"><b>${a.count.toLocaleString("en-US")}</b> of 1,000${what ? " " + what : ""}</p></div>`; }).join("")}</div>
+      ${note ? `<p class="fb">${note}</p>` : ""}</figure>`,
+  };
+}
+
+/* ---------- options compared on the same points (cells arrive with citations already resolved) ---------- */
+/* spec: { title, cols: [..], rows: [{ h, cells: [..] }], footer } */
+export function options({ title, cols, rows, footer = "" }) {
+  return {
+    html: `<figure class="widget optab"><figcaption>${title}</figcaption>
+      <div class="tscroll"><table><thead><tr><th scope="col"><span class="sr">Point</span></th>${cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr><th scope="row">${r.h}</th>${r.cells.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${footer ? `<p class="fb">${footer}</p>` : ""}</figure>`,
+  };
+}

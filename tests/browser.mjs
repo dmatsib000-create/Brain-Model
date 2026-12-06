@@ -60,6 +60,22 @@ try {
     const row = await page.$("#card [data-select]");
     if (row) { await row.click(); await page.waitForTimeout(300); }
     await page.screenshot({ path: path.join(out, `${name}-structure-selected.png`) });
+    /* talk mode: open, pick a belief, step through every screen, then leave */
+    await page.click("#presentBtn");
+    await page.waitForSelector("body.talking #tScreen h2");
+    await page.click("#tScreen [data-topic]");
+    const total = +(await page.textContent("#tProg")).split("/")[1];
+    for (let i = 0; i < total; i++) {
+      const missing = await page.$$eval("#tScreen .cite.missing", els => els.map(e => e.textContent));
+      if (missing.length) problems.push(`${name} talk screen ${i + 1}: unresolved citations ${missing.join(", ")}`);
+      if (await page.$("#tScreen .icons, #tScreen .optab") || i < 2) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(out, `${name}-talk-${String(i + 1).padStart(2, "0")}.png`) }); }
+      if (i < total - 1) await page.click("#tNext");
+    }
+    await page.click("#talk [data-level=short]");
+    await page.keyboard.press("n");
+    await page.screenshot({ path: path.join(out, `${name}-talk-notes.png`) });
+    await page.click("#tExit");
+    if (await page.$("body.talking")) problems.push(`${name}: talk mode did not close`);
     await page.close();
   }
 } finally {

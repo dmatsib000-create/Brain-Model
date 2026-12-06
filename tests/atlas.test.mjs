@@ -50,6 +50,10 @@ test("everything the content and scenes refer to exists in the model", () => {
     if (m.scene?.view) [...Object.keys(m.scene.view.colors || {}), ...(m.scene.view.labels || [])].forEach(k => want.add(k));
     for (const c of Object.values(m.data?.cortex || {})) if (c.regions) [...c.regions, ...c.labels].forEach(k => want.add(k));
   }
+  for (const f of fs.readdirSync(new URL("content/talks/", root)).filter(f => f.endsWith(".json"))) {
+    const t = JSON.parse(read("content/talks/" + f));
+    for (const s of [...t.screens, ...t.topics]) if (s.scene?.view) [...Object.keys(s.scene.view.colors || {}), ...(s.scene.view.labels || [])].forEach(k => want.add(k));
+  }
   /* keys used in the scene presets in app.js: colour maps and label lists */
   const app = read("js/app.js");
   for (const [, k] of app.matchAll(/\b(\w+): 0x[0-9a-f]{6}/g)) want.add(k);
