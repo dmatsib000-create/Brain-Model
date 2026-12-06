@@ -216,5 +216,6 @@ button:disabled{opacity:.4;cursor:default}
   body.talking .viewer{height:38vh;min-height:240px}
   body.talking .talk{border-left:0;min-height:62vh}
   .thint{display:none}
-  .tnotes{position:fixed;top:auto;bottom:70px;max-height:60vh}
+  .tnav{position:sticky;bottom:0;background:var(--bg);z-index:4}
+  .tnotes{position:fixed;top:auto;bottom:76px;max-height:55vh}
 }

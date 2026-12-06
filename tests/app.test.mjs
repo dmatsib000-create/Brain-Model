@@ -101,7 +101,7 @@ test("talk mode presents every screen in every wording, then prints a take-home 
       assert.ok($("#tScreen .prose p"), `no text on ${seen.at(-1)} (${level})`);
       if (i < total - 1) { document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight" })); await sleep(2); }
     }
-    assert.equal($("#tProg").textContent, `${total} / ${total}`, "reached the last screen");
+    assert.match($("#tProg").textContent, new RegExp(`${total} / ${total}$`), "reached the last screen");
     assert.ok($("#tNext").disabled, "Next is disabled on the last screen");
     for (const id of picks) assert.ok(seen.includes(talk.topics.find(t => t.id === id).h), `topic ${id} shown`);
   }
@@ -139,7 +139,10 @@ test("talk mode presents every screen in every wording, then prints a take-home 
   assert.ok(!stored().includes(picks[0]), "beliefs are not stored");
   window.dispatchEvent(new window.Event("afterprint")); await sleep(2);
   assert.ok(!document.body.classList.contains("printing"));
-  /* Escape leaves talk mode and the module card comes back */
+  /* Escape first closes the notes, then leaves talk mode, and the module card comes back where it was */
+  if ($("#tNotes").hidden) { document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "n" })); await sleep(2); }
+  document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })); await sleep(2);
+  assert.ok($("#tNotes").hidden && document.body.classList.contains("talking"), "first Escape closes the notes only");
   document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })); await sleep(10);
   assert.ok(!document.body.classList.contains("talking") && $("#talk").hidden, "talk mode closes");
   assert.ok($("#card h2"), "module card is back");

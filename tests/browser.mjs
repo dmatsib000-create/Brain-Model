@@ -65,6 +65,7 @@ try {
     await page.waitForSelector("body.talking #tScreen h2");
     await page.click("#tScreen [data-topic]");
     const total = +(await page.textContent("#tProg")).split("/")[1];
+    if (!(await page.$("#tNotesBtn"))) problems.push(`${name}: no notes button`);
     for (let i = 0; i < total; i++) {
       const missing = await page.$$eval("#tScreen .cite.missing", els => els.map(e => e.textContent));
       if (missing.length) problems.push(`${name} talk screen ${i + 1}: unresolved citations ${missing.join(", ")}`);
@@ -74,6 +75,8 @@ try {
     await page.click("#talk [data-level=short]");
     await page.keyboard.press("n");
     await page.screenshot({ path: path.join(out, `${name}-talk-notes.png`) });
+    await page.keyboard.press("Escape"); /* the first Escape closes the notes */
+    if (!(await page.$("#tNotes[hidden]"))) problems.push(`${name}: Escape did not close the notes`);
     await page.click("#tExit");
     if (await page.$("body.talking")) problems.push(`${name}: talk mode did not close`);
     await page.close();

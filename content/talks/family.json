@@ -91,7 +91,7 @@
       "short": [
         "Focus depends on two things. One is what the brain can do. The other is whether the effort seems worth it [@braithwaite2026].",
         "A game pays off fast and often, and it is clear that trying works. A worksheet pays off slowly, takes more effort, and it is less clear that trying will help [@braithwaite2026]. So good focus on games does not rule out ADHD. Poor focus on homework is not proof of being lazy [@braithwaite2026].",
-        "Some scientists also think the ADHD brain often sits too low on an alertness curve during slow, dull tasks [@koirala2024] [@geissler2014]. These are ideas still being tested, not proven facts [@koirala2024] [@braithwaite2026]."
+        "Some scientists also think the ADHD brain may sit too low on an alertness curve during slow, dull tasks [@koirala2024] [@geissler2014]. These are ideas still being tested, not proven facts [@koirala2024] [@braithwaite2026]."
       ],
       "parent": [
         "Sticking with a hard mental task depends on what the brain can do, its capacity, and on whether the effort seems worth it [@braithwaite2026].",
@@ -123,7 +123,7 @@
       "short": [
         "ADHD runs in families. Twin studies find that about three quarters of the differences between people in ADHD traits go along with differences in their genes [@faraone2019]. That is about groups, not one child [@faraone2019].",
         "Adopted children's ADHD risk follows their birth family, not the family that raises them [@faraone2019]. That points away from parenting as the cause.",
-        "No brain scan, blood test or brain wave test can diagnose ADHD in one child [@cortese2023]. No gene test can either. Doctors diagnose it by carefully learning how a child does at home and at school [@faraone2024]."
+        "No brain scan, blood test or brain wave test can diagnose ADHD in one child [@cortese2023]. No gene test can either. A diagnosis comes from a careful check by a doctor [@faraone2024]."
       ],
       "parent": [
         "ADHD runs in families [@faraone2019]. Across 37 twin studies, the average heritability was 74%: in the groups studied, about three quarters of the differences between people in ADHD traits lined up with genetic differences [@faraone2019]. That does not mean 74% of one child's ADHD is genetic, and because it is below 100%, the environment plays a part too [@faraone2019].",
@@ -204,7 +204,7 @@
         "what": "had a first drug or alcohol problem",
         "arrays": [
           {
-            "label": "Started ADHD medicine",
+            "label": "Started and kept taking medicine",
             "count": 59
           },
           {
@@ -216,8 +216,8 @@
         "note": "Out of 1,000 people in each group, rounded from weighted rates of 58.7 and 69.1 per 1,000 person-years. Swedish registers, ages 6 to 64, followed for 2 years; an observational study [@zhang2025]."
       },
       "short": [
-        "Most children with ADHD will not crash a car or get arrested this year, with or without medicine [@zhang2025]. We treat mainly to make each day go better. Lowering serious risks is extra protection, like a seatbelt.",
-        "In a big study in Sweden, out of 1,000 people who started ADHD medicine, about 59 had a first drug or alcohol problem in a year. Out of 1,000 who did not start, about 69 did [@zhang2025]. That is about 10 fewer, roughly 1 in 7 of these problems. That last number is our own sum.",
+        "Most young people with ADHD will not crash a car or be convicted of a crime this year, with or without medicine [@zhang2025]. We treat mainly to make each day go better. Lowering serious risks is extra protection, like a seatbelt.",
+        "In a big study in Sweden, out of 1,000 people who started and kept taking ADHD medicine, about 59 had a first drug or alcohol problem in a year. Out of 1,000 who did not start, about 69 did [@zhang2025]. That is about 10 fewer, roughly 1 in 7 of these problems. That last number is our own calculation.",
         "Criminal convictions, for people 15 and older, went from about 76 to about 65 out of 1,000 in a year [@zhang2025]. This study watched real life, so it shows a link. It cannot fully prove that the medicine caused it [@zhang2025]."
       ],
       "parent": [
@@ -255,8 +255,8 @@
       ],
       "parent": [
         "Reductions were larger for people who already had a previous event, most clearly for substance misuse and criminal convictions, and repeat events fell more than first events for most outcomes [@zhang2025]. That makes a first emergency visit, arrest, crash or self-harm episode a natural moment to revisit treatment.",
-        "Teen drivers with ADHD had a higher crash rate, especially in their first month of driving, about 1.6 times that of other new drivers [@curry2019]. Yet in one cohort only about 1 in 8 had an ADHD medicine prescription in the month before licensing [@curry2017].",
-        "Comparing the same people with themselves, crash-related emergency visits were 38% lower for men and 42% lower for women in months on medicine; most were adults [@chang2017]."
+        "Teen drivers with ADHD had a higher crash rate, especially in their first month of driving, about 1.6 times that of other new drivers [@curry2019]. Yet in one New Jersey cohort only about 1 in 8 had an ADHD medicine prescription in the month before licensing [@curry2017].",
+        "In a large US study comparing the same people with themselves, crash-related emergency visits were 38% lower for men and 42% lower for women in months on medicine; most were adults [@chang2017]."
       ],
       "trainee": [
         "Zhang 2025 subgroups: with a previous event, IRRs ranged from 0.79 (suicidal behaviour) to 0.97 (injuries), and the benefit was significantly stronger with prior substance misuse (P<0.01) and criminality (P=0.02). Recurrent-event IRRs were 0.75 for substance misuse and criminality, but not lower than first-event estimates for suicidal behaviour (0.85 versus 0.83) [@zhang2025].",
@@ -505,7 +505,7 @@
       },
       "short": [
         "Adopted children's risk of ADHD follows their birth family. It does not follow the family that raises them [@faraone2019]. Twin studies point to things that differ for each child, not the home they share [@faraone2024].",
-        "Parenting skills can still help. Parent training helped parents and cut down on behaviour problems. This held even when the people rating did not know who got it [@daley2014]."
+        "Parenting skills can still help. Parent training helped parents and cut down on behaviour problems. This held even when the people rating probably did not know who got it [@daley2014]."
       ],
       "parent": [
         "Adoption studies find ADHD risk follows biological rather than adoptive relatives [@faraone2019], and twin studies attribute its environmental influences mostly to factors specific to each child rather than to the shared family [@faraone2024].",
@@ -562,7 +562,7 @@
       "trainee": [
         "Prevalence variation is mostly methodological, with no increase over three decades under standardised procedures [@polanczyk2014]. Kazda's scoping review: diagnosis increased in 45 studies, milder additional cases in 25, and a possible benefit-harm imbalance in milder cases from only 5 studies [@kazda2021]."
       ],
-      "takeaway": "More children are diagnosed now, but the real rate has not changed. Careful checks matter, especially for milder cases."
+      "takeaway": "More children are diagnosed now, but when measured the same careful way, the rate has not gone up. Careful checks matter, especially for milder cases."
     },
     {
       "id": "addiction",

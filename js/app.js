@@ -21,6 +21,7 @@ let mode = store.get("mode", "parent");
 let view = store.get("view", "reading");
 let viewer = null, sceneState = {};
 let TALK = null, talk = null, talkMod = null;   /* talkMod: the scene source while a talk is on screen */
+let beforeTalk = null;                           /* the module view to restore when the talk ends */
 const activeMod = () => talkMod || MODS[view];
 const card = document.getElementById("card");
 const $ = s => document.querySelector(s);
@@ -114,6 +115,7 @@ function buildFigure(fig, talkData) {
 /* Talk screens borrow a module's scene ({ from }) or describe their own ({ view }). */
 function showTalkScene(scene = {}, title = "") {
   const src = scene.from ? MODS[scene.from] : null;
+  if (!beforeTalk) beforeTalk = { scene: { ...sceneState }, nets: { ...netOn }, y: card.scrollTop, sel: viewer ? viewer.selected : null };
   talkMod = { id: "talk", title, scene: src ? src.scene : { view: scene.view }, data: src ? src.data : {} };
   sceneState = { ...(talkMod.scene || {}), mod: "talk", cx: "sub", dset: "all", drug: "none" };
   if (talkMod.scene && talkMod.scene.nets) Object.assign(netOn, talkMod.scene.nets);
@@ -121,8 +123,11 @@ function showTalkScene(scene = {}, title = "") {
   applyScene();
 }
 function endTalk() {
-  talkMod = null; sceneState = {};
-  renderNav(); renderCard();
+  const b = beforeTalk || { scene: {}, nets: {}, y: 0, sel: null };
+  talkMod = null; beforeTalk = null;
+  sceneState = b.scene; Object.assign(netOn, b.nets);
+  renderNav(); renderCard(); card.scrollTop = b.y;
+  if (viewer && b.sel) viewer.select(b.sel);
   $("#presentBtn")?.focus();
 }
 
@@ -221,7 +226,7 @@ function applyScene() {
   }
   viewer.apply(preset);
   $("#legend").innerHTML = legend;
-  $("#sceneText").textContent = `Model view: ${m.title}. ${legend.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")}`;
+  if (!talkMod) $("#sceneText").textContent = `Model view: ${m.title}. ${legend.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")}`;
 }
 
 /* ---------- events ---------- */

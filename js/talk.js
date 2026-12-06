@@ -41,21 +41,27 @@ export function createTalk(talk, deps) {
     if (s.kind === "teachback") h += `<p><button class="ghost big" id="tPrint">Print the take-home page</button></p>`;
     scr.innerHTML = h;
     mounts.forEach(f => f(scr));
-    prog.textContent = `${at + 1} / ${F.length}`;
+    prog.innerHTML = `<span class="sr">Screen </span>${at + 1} / ${F.length}`;
     $("#tPrev").disabled = at === 0; $("#tNext").disabled = at === F.length - 1;
     renderNotes(s);
     showScene(s.scene, s.h);
-    if (focus) { scr.querySelector("h2").focus({ preventScroll: true }); announce(`Screen ${at + 1} of ${F.length}: ${s.h}`); }
     scr.scrollTop = 0;
+    if (focus) {
+      scr.querySelector("h2").focus({ preventScroll: true });
+      /* the heading is read on focus, so announce only the position */
+      announce(`Screen ${at + 1} of ${F.length}`);
+      /* on phones the page scrolls, not the screen: bring the new screen's top into view */
+      if (scr.scrollHeight <= scr.clientHeight && root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: "start" });
+    }
   }
 
   function renderNotes(s) {
-    const refs = refsIn(scr.innerHTML);
+    const all = [...new Set([...refsIn(scr.innerHTML), ...refsIn(cites((s.trainee || []).join(" ")))])];
     notes.innerHTML = `<h3>Speaker notes</h3>
       ${s.ask ? `<p><strong>Ask:</strong> ${esc(s.ask)}</p>` : ""}
       ${(s.notes || []).length ? `<ul>${s.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
       ${level !== "trainee" && s.trainee?.length ? `<h4>For you, in detail</h4>${s.trainee.map(p => `<p>${cites(p)}</p>`).join("")}` : ""}
-      ${refs.length || s.trainee ? `<h4>Sources on this screen</h4><ol class="refs">${[...new Set([...refs, ...refsIn(cites((s.trainee || []).join(" ")))])].map(refItem).join("")}</ol>` : ""}`;
+      ${all.length ? `<h4>Sources on this screen</h4><ol class="refs">${all.map(refItem).join("")}</ol>` : ""}`;
   }
 
   function setLevel(l) {
@@ -65,6 +71,8 @@ export function createTalk(talk, deps) {
   }
   function go(i) { at = i; render(); }
   function toggleNotes(show = notes.hidden) {
+    /* sit below the toolbar, however many rows it wraps to */
+    if (show) notes.style.top = matchMedia("(max-width:1000px)").matches ? "" : `${$(".tbar").offsetHeight + 10}px`;
     notes.hidden = !show; $("#tNotesBtn").setAttribute("aria-expanded", show);
   }
 
@@ -122,10 +130,12 @@ export function createTalk(talk, deps) {
     else if (e.key === "Home") { e.preventDefault(); go(0); }
     else if (e.key === "End") { e.preventDefault(); go(F - 1); }
     else if (e.key === "n" || e.key === "N") toggleNotes();
-    else if (e.key === "Escape" && !document.fullscreenElement) close();
+    else if (e.key === "Escape" && !document.fullscreenElement) { if (!notes.hidden) toggleNotes(false); else close(); }
   });
 
+  document.addEventListener("fullscreenchange", () => { $("#tFull").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen"; });
   function show() {
+    $("#tFull").hidden = !document.fullscreenEnabled;
     open = true; root.hidden = false; document.body.classList.add("talking");
     root.querySelectorAll("[data-level]").forEach(b => b.setAttribute("aria-pressed", b.dataset.level === level));
     toggleNotes(false); render();
