@@ -14,7 +14,7 @@ const index = json("content/modules/index.json").modules;
 const mods = index.filter(e => e.file).map(e => ({ e, m: json("content/modules/" + e.file) }));
 const nets = json("content/networks.json");
 const BADGES = ["review", "meta", "nma", "registry", "cohort", "gwas", "theory", "atlas", "learning", "study", "mega"];
-const WIDGETS = ["overlap", "subcortical", "maturation", "networks", "cortexmap", "synapse", "dotci"];
+const WIDGETS = ["overlap", "subcortical", "maturation", "networks", "cortexmap", "synapse", "dotci", "invertedu", "bars", "rttrace"];
 
 /* every string anywhere in a JSON value, with its path */
 function* strings(v, path = "") {
@@ -61,12 +61,34 @@ for (const { e, m } of mods) {
           assert.ok(m.data.axes?.[d.axis], `dotci ${w.data}: no axis "${d.axis}" in data.axes`);
           for (const r of d.rows) assert.ok(r.lo <= r.est && r.est <= r.hi, `dotci ${w.data} ${r.label}: estimate outside its CI`);
         }
+        if (w.type === "bars") {
+          const d = m.data?.[w.data];
+          assert.ok(d && d.title && Array.isArray(d.rows), `bars: no data.${w.data}`);
+          for (const r of d.rows) {
+            assert.ok(typeof r.value === "number" && r.value >= 0 && r.value <= d.max, `bars ${w.data} ${r.label}: value outside 0 to max`);
+            if (r.lo !== undefined) assert.ok(r.lo <= r.value && r.value <= r.hi, `bars ${w.data} ${r.label}: value outside its range`);
+          }
+        }
+        if (w.type === "invertedu") {
+          assert.ok(w.zones?.length >= 2 && w.zones.at(-1).to === 1, "invertedu: zones must end at 1");
+          w.zones.forEach((z, j) => assert.ok(z.label && z.text && (j === 0 || z.to > w.zones[j - 1].to), `invertedu zone ${j}`));
+          assert.match(w.note, /schematic/i, "invertedu: the note must say the curve is schematic");
+        }
+        if (w.type === "rttrace") {
+          for (const [k, x] of Object.entries(w.series)) assert.ok(x.label && x.mean > 0 && x.sd >= 0 && x.lapseRate >= 0 && x.lapseRate < 1, `rttrace series ${k}`);
+          assert.match(w.note, /schematic|simulat/i, "rttrace: the note must say the trace is simulated");
+        }
         if (w.type === "synapse") for (const [k, x] of Object.entries(w.drugs)) assert.ok(x.name && Array.isArray(x.targets), `synapse drug ${k}`);
         if (w.type === "maturation") assert.ok(w.ages.td < w.ages.adhd, "maturation ages");
         if (w.type === "cortexmap") for (const k of Object.keys(w.options)) assert.ok(k === "sub" || m.data.cortex?.[k], `cortexmap option ${k} has no data.cortex entry`);
       }
     });
     m.myths.forEach((x, i) => assert.ok(x.belief && x.evidence, `myth ${i}`));
+    if (m.scene?.view) {
+      const v = m.scene.view;
+      assert.ok(v.legend, "scene.view needs a legend");
+      for (const [k, c] of Object.entries(v.colors || {})) assert.match(c, /^#[0-9a-f]{6}$/i, `scene.view colour for ${k}`);
+    }
   });
 }
 

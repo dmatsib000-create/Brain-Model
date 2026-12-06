@@ -118,7 +118,9 @@ export async function createViewer(stage, { onPick, onProgress, glbUrl }) {
       m.material.transparent = mode === "faint"; m.material.opacity = mode === "faint" ? 0.35 : 1; m.material.depthWrite = mode !== "faint";
       m.material.emissive.setHex(hot ? 0xffffff : 0x000000); m.material.emissiveIntensity = hot ? 0.28 : 0;
     }
-    vta.visible = !!p.overlay;
+    /* the VTA is a marker, not a mesh: show it with the circuit overlay or when a scene colours or labels it */
+    vta.visible = !!p.overlay || colors.vta !== undefined || (p.labels || []).includes("vta");
+    vta.material.color.setHex(colors.vta ?? 0xe76624); vta.material.emissive.setHex(colors.vta ?? 0xe76624);
     overlay.visible = !!p.overlay;
     for (const k of Object.keys(labels)) labels[k].visible = false;
     const show = new Set([...(p.labels || []), ...(selected ? [selected] : [])]);
