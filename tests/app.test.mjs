@@ -53,7 +53,8 @@ for (const e of index) {
     assert.equal($$("#card .widget").length, nWidgets, "widget count");
     for (const q of [...new Set($$(".opt.qz").map(b => b.dataset.q))]) { $(`.opt.qz[data-q="${q}"][data-i="0"]`).click(); await sleep(2); }
     assert.equal($$(".opt.qz.right").length, m.quiz.length, "each answered question shows its right answer");
-    const plain = s => s.replace(/<[^>]+>/g, "").replace(/\s*\[@\w+\]/g, "").slice(0, 30);
+    /* citation buttons and [@key] tokens are dropped so a citation early in a sentence does not break the comparison */
+    const plain = s => s.replace(/\s*<button class="cite"[^>]*>.*?<\/button>/g, "").replace(/<[^>]+>/g, "").replace(/\s*\[@\w+\]/g, "").slice(0, 30);
     $("#mTrainee").click(); await sleep(5);
     assert.equal(plain($(".prose p").innerHTML), plain(m.sections[0].trainee[0]), "trainee text shows");
     $("#mParent").click(); await sleep(5);

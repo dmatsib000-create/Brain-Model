@@ -34,6 +34,20 @@
         "A whole-brain coordinate meta-analysis of 30 resting-state fMRI studies (1,978 participants) found no spatial convergence [@cortese2021].",
         "In ABCD (N = 5,543), a \"polyneuro\" score aggregating small connectivity effects across all networks related to symptoms [@mooney2024]. Koirala and colleagues argue for this global, dimensional view over localizationist models [@koirala2024]."
       ]
+    },
+    {
+      "h": "Lapses you can measure",
+      "parent": [
+        "On a simple computer task where a child presses a button as fast as possible, the clearest difference in children with ADHD is that their responses are more variable; once that variability is allowed for, their average speed is not slower. Most responses are ordinary, but every so often one is very slow, as if attention briefly went elsewhere [@kofler2013] [@karalunas2014].",
+        "This fits the default mode idea above. In ADHD the connections of the default mode network seem to mature later than usual [@sripada2014], and in small brain-scan studies stimulant medicine helped children quiet this network during a task [@peterson2009] [@liddle2011]. Stimulants also reduce the reaction-time variability itself [@kofler2013].",
+        "These are group averages, not a test. Children with other mental health conditions are nearly as variable, and adolescents and adults with ADHD do not differ from those with other conditions [@kofler2013]. The default mode explanation is one of several ideas, none with consensus support [@koirala2024]."
+      ],
+      "trainee": [
+        "Meta-analysis of 319 studies: reaction-time variability was greater in ADHD than in typically developing groups (Hedges g 0.76 in children and adolescents, 0.46 in adults), was attenuated by stimulants (g = -0.74) but not by non-stimulant or psychosocial treatments, and people with ADHD were not slower in mean RT once variability was accounted for [@kofler2013]. It is not specific: adolescents and adults with ADHD did not differ from clinical control groups, and children with ADHD were only slightly more variable than clinical controls (g = 0.25) [@kofler2013].",
+        "Ex-Gaussian decomposition places much of the excess in the slow tail: tau g = 0.99 (95% CI 0.64 to 1.34) versus sigma g = 0.39, from a small number of studies; diffusion models show slower drift rate (g = 0.63) [@karalunas2014]. Tau is often read as \"lapses\", an interpretation the reviewers call problematic [@karalunas2014]. Greater tau appeared across five tasks and in both combined and inattentive presentations [@epstein2011].",
+        "Default mode links, mostly from small samples: specific maturational lag within the default mode network and in its connections with frontoparietal and ventral attention networks (resting-state, ages about 7 to 22) [@sripada2014]; less ventromedial prefrontal deactivation tracking RT variability (12 children with ADHD, 13 controls) [@fassbender2009]; DMN suppression normalized on stimulants in on/off designs with 16 youths (known stimulant responders) and 18 children (methylphenidate responders), and in the second study also by high motivational incentives [@peterson2009] [@liddle2011]; faster thinning of medial and dorsolateral prefrontal cortex the more adult symptoms people had, especially inattentive ones (92 followed into adulthood; components of attention, control and default mode networks) [@shaw2013]."
+      ],
+      "widget": {"type": "rttrace", "lapseLabel": "Coral bars are the simulated lapse trials.", "title": "Two simulated children with similar average speed", "n": 60, "series": {"steady": {"label": "Steady responder", "mean": 500, "sd": 60, "lapseRate": 0, "lapseMs": 0}, "lapsing": {"label": "Occasional lapses", "mean": 440, "sd": 50, "lapseRate": 0.08, "lapseMs": 750}}, "note": "Schematic simulation, not real data. Both simulated children average about 500 ms, but the one with lapses is far more variable. The real finding: across meta-analyses, children with ADHD show more trial-to-trial variability (Hedges g about 0.76), much of it from occasional very slow responses (the ex-Gaussian tail, tau, g about 0.99), and stimulants reduce it [@kofler2013] [@karalunas2014]. It is not specific to ADHD: other clinical groups show it too [@kofler2013]."}
     }
   ],
   "myths": [
@@ -41,6 +55,7 @@
   ],
   "quiz": [
     {"q": "The default mode interference hypothesis proposes that:", "opts": ["The default mode network is absent in ADHD", "Mind-wandering network activity intrudes during tasks, causing lapses", "Attention networks are overactive at rest only"], "a": 1, "why": "DMN activity that fails to quiet during tasks may cause periodic lapses [@sonugabarke2007]."},
-    {"q": "A whole-brain meta-analysis of 30 resting-state fMRI studies in ADHD found:", "opts": ["A consistent hub in the right caudate", "No consistent location of differences", "Large effects in the thalamus"], "a": 1, "why": "No spatial convergence across studies [@cortese2021]."}
+    {"q": "A whole-brain meta-analysis of 30 resting-state fMRI studies in ADHD found:", "opts": ["A consistent hub in the right caudate", "No consistent location of differences", "Large effects in the thalamus"], "a": 1, "why": "No spatial convergence across studies [@cortese2021]."},
+    {"q": "Two children have similar average reaction times, but one has occasional very slow responses. Which measure best captures the difference?", "opts": ["Mean reaction time", "Trial-to-trial variability, especially the slow tail (tau)", "Number of correct responses only"], "a": 1, "why": "In ADHD the excess variability sits largely in the slow tail of the reaction-time distribution (tau), while mean speed differs little once variability is accounted for [@karalunas2014] [@kofler2013]."}
   ]
 }

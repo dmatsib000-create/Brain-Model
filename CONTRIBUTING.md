@@ -11,7 +11,7 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 | Brain networks used by several modules | `content/networks.json` |
 | Every reference | `content/references.json` |
 | Which atlas part is which structure | `js/atlas-rules.js` |
-| 3D scene for each module (camera, colours, legend) | `applyScene` in `js/app.js` |
+| 3D scene for each module (camera, colours, legend) | `scene.view` in the module JSON (modules 5, 6 and 8); older presets in `applyScene` in `js/app.js` |
 | How each figure is drawn | `js/widgets.js` (drawing only; its words and numbers come from the module JSON) |
 
 ## A module file
@@ -20,7 +20,7 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 {
   "id": "structure",            // must match index.json
   "num": 4, "level": "Regions and structure", "title": "Is the ADHD brain smaller?", "minutes": 10,
-  "scene": {"preset": "structure"},
+  "scene": {"view": {"camera": "oblique", "colors": {"accumbens": "#e76624"}, "labels": ["accumbens"], "dimOthers": true, "legend": "Plain-language legend"}},
   "data": { ... figure data, with a "_source" note ... },
   "predict": {"q": "...", "opts": ["...", "..."], "a": 0, "fb": "..."},
   "sections": [
@@ -34,7 +34,7 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 
 - `a` is the index of the right option, counting from 0.
 - Every section has both a `parent` and a `trainee` version. Parent text explains; trainee text gives the numbers, design and caveats.
-- Figures (`widget` or `widgets`): `overlap`, `subcortical`, `maturation`, `networks`, `cortexmap`, `synapse`, `dotci`. Look at an existing module for each one's fields. All words, ages, effect sizes and axis settings belong in the JSON, not in `widgets.js`.
+- Figures (`widget` or `widgets`): `overlap`, `subcortical`, `maturation`, `networks`, `cortexmap`, `synapse`, `dotci`, `bars`, `invertedu` (schematic curve with a slider), `rttrace` (simulated reaction times). Look at an existing module for each one's fields. All words, ages, effect sizes and axis settings belong in the JSON, not in `widgets.js`.
 
 ## Citations
 

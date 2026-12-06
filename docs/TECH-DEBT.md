@@ -15,7 +15,7 @@ The project is small (about 700 lines of JavaScript and 600 lines of content JSO
 | 5 | No real-browser check of the 3D view; jsdom cannot run WebGL | Test | 3 | 3 | 2 | 24 | Done in CI; first run to confirm |
 | 6 | three.js and fonts load from third-party servers: Google Fonts sees visitors' IP addresses on a site that promises no tracking; no integrity hashes; site breaks if the CDN does | Dependency | 2 | 3 | 2 | 20 | Planned, phase 2 |
 | 7 | Preview copy is patched by hand (the GLB as base64, one line of app.js changed) | Infrastructure | 2 | 2 | 1 | 20 | Retire once GitHub Pages is on |
-| 8 | 3D scene presets and legends are code in `applyScene` rather than module data | Code | 3 | 3 | 3 | 18 | Planned, phase 2, alongside modules 5, 6, 8 |
+| 8 | 3D scene presets and legends are code in `applyScene` rather than module data | Code | 3 | 3 | 3 | 18 | Partly done: modules 5, 6 and 8 use `scene.view` data; older modules still use code presets |
 | 9 | Workflow actions on the retired Node 20 runtime | Infrastructure | 1 | 2 | 1 | 15 | Done |
 | 10 | Stale `prototype/` folder still citing a source the review replaced | Code | 1 | 2 | 1 | 15 | Removed (kept in git history) |
 | 11 | 3D view needs a mouse or touch; no keyboard way to rotate or pick parts | Accessibility | 2 | 2 | 3 | 12 | Planned, phase 3 (figures already let keyboard users select structures) |

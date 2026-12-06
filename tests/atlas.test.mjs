@@ -47,6 +47,7 @@ test("everything the content and scenes refer to exists in the model", () => {
   for (const e of JSON.parse(read("content/modules/index.json")).modules.filter(e => e.file)) {
     const m = JSON.parse(read("content/modules/" + e.file));
     if (m.data?.names) Object.keys(m.data.names).forEach(k => want.add(k));
+    if (m.scene?.view) [...Object.keys(m.scene.view.colors || {}), ...(m.scene.view.labels || [])].forEach(k => want.add(k));
     for (const c of Object.values(m.data?.cortex || {})) if (c.regions) [...c.regions, ...c.labels].forEach(k => want.add(k));
   }
   /* keys used in the scene presets in app.js: colour maps and label lists */

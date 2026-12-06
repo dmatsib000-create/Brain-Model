@@ -16,11 +16,11 @@
       "h": "Three core skills",
       "parent": [
         "Executive functions are the mental skills we use to stay on purpose instead of running on autopilot. Three are core: <strong>inhibition</strong> (stopping an impulse or ignoring a distraction), <strong>working memory</strong> (holding and updating information in mind) and <strong>cognitive flexibility</strong> (switching between tasks or ways of thinking) [@diamond2013].",
-        "Planning, reasoning and problem solving are built from these three. They are related but distinct, so a child can be stronger in one than another [@miyake2000]."
+        "Planning, reasoning and problem solving are built from these three [@diamond2013]. In adults they are related but distinct, so a person can be stronger in one than another [@miyake2000]. In young children they behave more like one general skill, and they separate out as children grow [@fiske2019] [@braithwaite2026]."
       ],
       "trainee": [
-        "Miyake's latent-variable work separated inhibition, updating and shifting: moderately correlated factors (unity) that each predicted different complex \"frontal\" tasks (diversity) [@miyake2000].",
-        "Diamond's framework treats these as core EFs from which higher-order EFs (reasoning, planning) are built, and emphasises that EFs are trainable and sensitive to stress, sleep and exercise [@diamond2013]."
+        "Miyake's latent-variable study of 137 college students separated inhibition, updating and shifting: moderately correlated factors (unity) that each predicted different complex \"frontal\" tasks (diversity) [@miyake2000]. The structure changes with age: in preschoolers the same kinds of tasks fit a single factor, two factors emerge in school age and three by adolescence, so the adult three-way split should not be assumed in young children [@braithwaite2026] [@fiske2019].",
+        "Diamond's framework treats these as core EFs from which higher-order EFs (reasoning, planning) are built. She stresses that EFs are sensitive to stress, sadness, loneliness, poor sleep and low fitness, which can mimic ADHD, and that they can be improved, although transfer from training is often narrow [@diamond2013] [@braithwaite2026]."
       ]
     },
     {
@@ -50,16 +50,16 @@
       "h": "Executive function and ADHD",
       "parent": [
         "As a group, people with ADHD score lower on executive function tests, but not every person with ADHD does [@willcutt2005], and these weaknesses also appear in many other conditions [@braithwaite2026].",
-        "Effort matters too. Newer work treats executive control as a cost-benefit choice: the brain weighs whether a task is worth the effort [@braithwaite2026]. In ADHD, reward processing differs on average [@koirala2024], which may help explain why interest and immediate rewards change performance so much."
+        "Effort matters too. Newer work suggests executive control depends both on capacity and on a cost-benefit choice: the brain weighs whether a task is worth the effort. How much this explains ADHD is still being tested [@braithwaite2026]. In ADHD, reward processing differs on average [@koirala2024], which may help explain why the size and timing of rewards change performance so much. Module 5 looks at this in more depth."
       ],
       "trainee": [
         "A meta-analysis of 83 studies found EF deficits in ADHD at the group level (meta-analytic d about 0.5 to 0.7) but not in every individual, so EF weakness is neither necessary nor sufficient to explain all cases [@willcutt2005]. Braithwaite and colleagues frame EF as a transdiagnostic endophenotype rather than a specific marker of ADHD [@braithwaite2026].",
-        "They also cast EF performance as a cost-benefit computation shaped by reward and effort processing [@braithwaite2026], which connects this module to the fronto-striatal and mesolimbic reward circuits in Module 2 [@koirala2024]."
+        "They also cast EF performance as the joint product of capacity limits and a cost-benefit computation that weighs effort, reward and whether effort is likely to pay off. The theory is established in adults, but its application to child psychopathology is their proposal, and child evidence is scarce [@braithwaite2026]. This connects the module to the fronto-striatal and mesolimbic reward circuits in Module 2 [@koirala2024]."
       ]
     }
   ],
   "myths": [
-    {"belief": "Executive function is fixed by early childhood.", "evidence": "Executive functions keep developing into adolescence and early adulthood, and they are affected by sleep, stress and exercise [@diamond2013] [@fiske2019]. Practice improves the trained tasks, but gains from computer-based training transfer narrowly [@diamond2013], and executive function training has done little to reduce mental health symptoms [@braithwaite2026]."},
+    {"belief": "Executive function is fixed by early childhood.", "evidence": "Executive functions keep developing into adolescence and early adulthood [@fiske2019] [@diamond2013], and they are affected by stress, sadness, loneliness, poor sleep and low fitness [@diamond2013]. Training can improve them, but gains from computerised working-memory drills mostly stay close to the trained skill, while some broader programmes (task-switching training, some school curricula, martial arts) have shown wider gains [@diamond2013]. Executive function training has done little to reduce mental health symptoms [@braithwaite2026]."},
     {"belief": "Every child with ADHD has an executive function deficit.", "evidence": "EF weaknesses are common at the group level but not universal [@willcutt2005], and they also occur in other conditions [@braithwaite2026]."}
   ],
   "quiz": [

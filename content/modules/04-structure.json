@@ -89,14 +89,16 @@
       }
     },
     {
-      "h": "Delay, not deviation",
+      "h": "Delay, and more than delay",
       "parent": [
         "A landmark study scanned the same children repeatedly as they grew. In children with ADHD the cortex followed the usual pattern of thickening then thinning, but reached its peak about three years later, most of all in the front of the brain [@shaw2007].",
-        "That may fit the clinical picture of many children whose self-control improves with time. Group differences also look smaller in adults, though those studies compared different people at different ages rather than following the same ones [@hoogman2019]."
+        "That may fit the clinical picture of many children whose self-control improves with time. Group differences also look smaller in adults, though those studies compared different people at different ages rather than following the same ones [@hoogman2019].",
+        "But delay is not the whole story, and most children do not simply grow out of ADHD. In follow-up studies only about 15 in 100 still met full criteria at age 25, but about 65 in 100 still had either full ADHD or impairing symptoms below the full threshold [@faraone2006]. In a large US study, most young people went in and out of remission over the years, and only about 9 in 100 stayed in remission to the end [@sibley2022]."
       ],
       "trainee": [
         "Shaw 2007: 824 scans from 223 children with ADHD and 223 controls; median age at which half of cortical points reached peak thickness was 10.5 vs 7.5 years, most delayed in prefrontal regions [@shaw2007].",
-        "Caveats: the ENIGMA lifespan pattern is cross-sectional, and a coordinate meta-analysis of 96 studies found no consistent regional location [@samea2019]."
+        "Caveats: the ENIGMA lifespan pattern is cross-sectional, and a coordinate meta-analysis of 96 studies found no consistent regional location [@samea2019].",
+        "Course: a meta-analysis of follow-up studies found about 15% kept the full diagnosis by age 25, and about 65% when partial remission with impairing symptoms is counted (abstract) [@faraone2006]. In the MTA cohort (558 children followed to a mean age of 25), about 30% had full remission at some point, 60% of those later recurred, and 9.1% showed sustained remission [@sibley2022]. \"Delayed\" maturation therefore does not mean most children catch up completely."
       ],
       "widget": {
         "type": "maturation",
@@ -108,7 +110,7 @@
   ],
   "myths": [
     {"belief": "An MRI can show whether my child has ADHD.", "evidence": "No biological measure is accurate enough to diagnose ADHD in an individual [@cortese2023]. Group differences of d ≈ 0.1 to 0.2 overlap almost completely."},
-    {"belief": "Stimulant medication causes these brain differences.", "evidence": "In ENIGMA-ADHD, medication use did not explain the subcortical differences [@hoogman2017]."}
+    {"belief": "Stimulant medication causes these brain differences.", "evidence": "In ENIGMA-ADHD, medication use did not explain the subcortical differences [@hoogman2017]. Studies that scan the same people before and after treatment are still few, and some hint that methylphenidate may bring a few measures closer to typical [@faraone2024]."}
   ],
   "quiz": [
     {

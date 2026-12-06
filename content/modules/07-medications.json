@@ -180,7 +180,7 @@
   "myths": [
     {"belief": "Stimulants work by sedating children.", "evidence": "Stimulants increase dopamine and noradrenaline signalling, improving control in prefrontal and striatal circuits; they do not sedate [@faraone2018] [@arnsten2012]."},
     {"belief": "Medication only changes rating scales, not real life.", "evidence": "In national registry data, starting and staying on medication was associated with lower rates of suicidal behaviour, substance misuse, transport accidents and criminal convictions [@zhang2025]."},
-    {"belief": "Medication causes the brain differences seen in ADHD.", "evidence": "A large MRI mega-analysis of deep brain structures (ENIGMA-ADHD, 3,242 people) found that medication history did not explain the subcortical differences [@hoogman2017]."}
+    {"belief": "Medication causes the brain differences seen in ADHD.", "evidence": "A large MRI mega-analysis of deep brain structures (ENIGMA-ADHD, 3,242 people) found that medication history did not explain the subcortical differences [@hoogman2017]. Prospective imaging studies are still scarce, and some hint that methylphenidate may normalise a few measures rather than cause differences [@faraone2024]."}
   ],
   "quiz": [
     {

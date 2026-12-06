@@ -1,0 +1,182 @@
+{
+  "id": "arousal",
+  "num": 5,
+  "level": "Chemistry and motivation",
+  "title": "Why can a child focus on a game but not on homework?",
+  "minutes": 9,
+  "scene": {
+    "view": {
+      "camera": "oblique",
+      "colors": {
+        "accumbens": "#e76624",
+        "vta": "#e76624",
+        "ofc": "#e76624",
+        "mfg": "#d28e05",
+        "acc": "#d28e05"
+      },
+      "labels": [
+        "vta",
+        "accumbens",
+        "mfg",
+        "acc",
+        "ofc"
+      ],
+      "dimOthers": true,
+      "legend": "Orange: reward regions (ventral tegmental area, nucleus accumbens, orbitofrontal cortex). Gold: control regions that help decide how much effort to spend (dorsolateral prefrontal cortex, anterior cingulate). Positions are approximate."
+    }
+  },
+  "predict": {
+    "q": "A 9-year-old with ADHD builds in a video game for an hour, then stalls five minutes into a maths worksheet. Which explanation fits current research best?",
+    "opts": [
+      "The child does not really have ADHD",
+      "It is purely a matter of willpower",
+      "Focus depends on capacity and on how the brain weighs payoff, effort and whether trying will work, and a game and a worksheet differ on all three",
+      "Video games have damaged the child's attention"
+    ],
+    "a": 2,
+    "fb": "Current models treat sustained effort as capacity plus a cost-benefit decision. Games pay off fast and often and show clearly that effort works; worksheets usually do not. That makes uneven focus expected, not a sign that ADHD is absent or that the child is simply choosing not to try [@braithwaite2026]."
+  },
+  "sections": [
+    {
+      "h": "The arousal curve",
+      "parent": [
+        "Arousal is how awake and alert the brain is, on a scale that runs from coma at one end to panic at the other [@koirala2024]. A classic idea, the inverted U, says people perform best somewhere in the middle: too drowsy or too keyed up, and performance drops [@koirala2024].",
+        "One of the oldest theories of ADHD says the brain tends to sit too low on this curve, especially during slow, repetitive tasks [@koirala2024] [@geissler2014]. On this view, fidgeting, constant movement and thrill seeking may be attempts to turn arousal up, though they work poorly as strategies [@koirala2024] [@geissler2014]. The same theory links unsteady arousal with sleep problems and with the attention lapses described in Module 3 [@koirala2024].",
+        "Treat this as a theory, not a fact: the review that describes it says none of the leading theories linking ADHD behaviour to the brain has yet won general agreement [@koirala2024]."
+      ],
+      "trainee": [
+        "Hypo-arousal accounts (Zentall's optimal stimulation theory; the cognitive-energetic, or state regulation, model) propose a tonically under-aroused cortex, with arousal regulated partly by the vigilance system and ascending noradrenergic projections, and performance following the Yerkes-Dodson inverted U [@koirala2024]. Proposed signs of dysregulated arousal include emotional dysregulation, sleep disorders, HPA-axis and appetite dysregulation, EEG spectral findings, event-rate effects and reaction-time variability; Koirala and colleagues also suggest that default mode dysregulation may be how arousal problems show up at the network level [@koirala2024].",
+        "Event rate offers one behavioural test of the theory [@metin2012]. A meta-analysis of Go/No-Go studies published 2000 to 2011 found disproportionate reaction-time slowing in ADHD at slow event rates and larger commission-error differences at fast rates, as the state regulation model predicts [@metin2012]. Event rate did not change the ADHD difference in reaction-time variability, and general ADHD effects remained after event rate was taken into account [@metin2012].",
+        "The vigilance regulation model, built on EEG vigilance staging, recasts hyperactivity and sensation seeking as autoregulatory attempts to stabilise vigilance, and cites symptom worsening after sleep deprivation and improvement with stimulants in its support; it is a hypothesis paper, not a test [@geissler2014]. Koirala and colleagues conclude that none of these theories has reached consensus support [@koirala2024]."
+      ],
+      "widget": {
+        "type": "invertedu",
+        "title": "The arousal curve (schematic)",
+        "x": "Arousal, from drowsy to overwhelmed",
+        "y": "Performance on a task",
+        "start": 0.2,
+        "zones": [
+          {
+            "to": 0.33,
+            "label": "Under-aroused",
+            "text": "Drowsy or bored: attention drifts and responses slow. The under-arousal theory places many children with ADHD here during slow, dull tasks, and reads fidgeting and stimulation seeking as attempts to climb the curve."
+          },
+          {
+            "to": 0.67,
+            "label": "Just right",
+            "text": "Alert and engaged: on the inverted U, performance peaks in the middle range."
+          },
+          {
+            "to": 1,
+            "label": "Over-aroused",
+            "text": "Stressed or overwhelmed: past the peak, performance falls again."
+          }
+        ],
+        "note": "Schematic, not data: the curve's shape and zone boundaries are for illustration only. The inverted U between arousal and performance is a classic idea; under-arousal in ADHD is a theory without consensus [@koirala2024]. Module 7 shows a different inverted U, for dopamine and noradrenaline levels in the prefrontal cortex [@arnsten2011]."
+      }
+    },
+    {
+      "h": "Two messengers, not one switch",
+      "parent": [
+        "Dopamine and noradrenaline are chemical messengers that often work together but also act on their own [@faraone2024]. Dopamine is tied to movement, mood, attention, learning, memory, novelty and reward [@faraone2024]. Noradrenaline is tied to attention, arousal, mood, stress, and making important signals stand out from background noise [@faraone2024].",
+        "Many of the brain regions and networks that differ on average in ADHD are tuned by these two messengers, and they are what ADHD medicines act on [@faraone2024]. Module 7 shows where each medicine acts and why the front of the brain works best with a moderate amount, not the most [@arnsten2011].",
+        "That does not make ADHD a simple dopamine shortage [@koirala2024]. Scans that measure parts of the dopamine system have given mixed results, and a major review calls these messengers one contributor, unlikely to be the single cause [@fusarpoli2012] [@koirala2024]."
+      ],
+      "trainee": [
+        "Animal work suggests noradrenaline strengthens prefrontal \"signal\" while dopamine reduces \"noise\", and prefrontal catecholamine depletion in monkeys was as damaging as removing the tissue [@koirala2024].",
+        "PET in 53 never-medicated adults with ADHD and 44 controls found lower DAT and D2/D3 availability in left-hemisphere reward regions (accumbens, midbrain, caudate), and, across both groups together, lower markers correlated with worse attention ratings (r 0.31 to 0.37) [@volkow2009]. Strict exclusions (no psychiatric comorbidity) and an adult sample limit how far this generalises; the authors call the left-sided pattern preliminary and note that raclopride binding is also affected by the brain's own dopamine release [@volkow2009]. A meta-analysis of nine SPECT and PET studies (169 patients, 173 controls) instead found striatal DAT density 14% higher on average in ADHD, with large heterogeneity: higher in previously medicated patients and lower in drug-naive ones [@fusarpoli2012].",
+        "Koirala and colleagues conclude that dysregulated catecholamines probably account for some of the pathophysiology but are unlikely to be the sole or causal mechanism, and that a stimulant-centred research history may have created a self-fulfilling loop [@koirala2024]. Early dopamine candidate genes mostly failed to replicate, and genome-wide hits lie outside them (Module 2) [@koirala2024]."
+      ]
+    },
+    {
+      "h": "Capacity plus choice",
+      "parent": [
+        "Sticking with a hard mental task depends on two things: what the brain can do (its capacity) and whether the effort seems worth it [@braithwaite2026]. In adults, a leading theory says the brain weighs the expected payoff of a mental task against the cost of the effort it needs [@shenhav2013] [@braithwaite2026]. Braithwaite and colleagues add a third dial: whether trying is likely to work in this situation [@braithwaite2026].",
+        "A game and a worksheet differ on each of those dials: how soon and how often effort pays off, how much effort is needed, and how clearly trying makes a difference [@braithwaite2026]. In this model the weighing itself, not only capacity, can work differently, so poor focus on homework is not proof of laziness [@braithwaite2026].",
+        "Nor is it simply willpower: in one study of 8- to 12-year-olds, children with ADHD valued effort about as much as other children did, but seemed to judge how demanding each task was less precisely, a step the brain needs before deciding how hard to try [@yan2023]. Testing the cost-benefit view in children with ADHD and related conditions has only just begun, and its proponents say that evidence is still scarce [@braithwaite2026]."
+      ],
+      "trainee": [
+        "Expected Value of Control (EVC) proposes that control is allocated by integrating the expected payoff of a controlled process, the amount of control needed and its effort cost, with dorsal ACC proposed as the integrator; this is a theoretical model [@shenhav2013]. Braithwaite and colleagues model EF performance as capacity limits plus a decision that weighs effort cost, reward, contextual efficacy and their integration [@braithwaite2026]. They describe the adult evidence as abundant but tests in developmental psychopathology as scarce, partly for lack of validated child effort measures [@braithwaite2026].",
+        "Yan and Huang-Pollock gave a cognitive effort discounting task (harder N-back levels for more money) to 8- to 12-year-olds with (n = 49) and without (n = 36) ADHD; 46 and 32 were analysed [@yan2023]. All children discounted effort, with no group difference in subjective value and no bias toward easy options [@yan2023]. Drift-diffusion modelling instead pointed to a less differentiated representation of task demand, tied to poorer N-back performance, a group in which children with ADHD were over-represented [@yan2023]. Choices were not carried out, and the sample was small and community-recruited [@yan2023].",
+        "Dopamine may enter the weighing directly [@westbrook2020]. In 50 healthy adults aged 18 to 43, those with higher caudate dopamine synthesis capacity on [18F]DOPA PET were more willing to choose harder N-back levels [@westbrook2020]. Methylphenidate and sulpiride raised the subjective value of effort only in people with low synthesis capacity, with no average effect of either drug; in a second choice task, methylphenidate increased high-effort choices overall but sulpiride did not reliably do so [@westbrook2020]. The authors conclude that striatal dopamine increases the weight given to benefits relative to costs [@westbrook2020]. This was not an ADHD sample, so it shows a possible mechanism, not an ADHD finding [@westbrook2020]."
+      ]
+    },
+    {
+      "h": "Now or later",
+      "parent": [
+        "On average, people with ADHD more often pick a smaller reward now over a larger one later [@jackson2016]. Researchers call this steeper delay discounting: a reward loses value faster, the longer one has to wait for it [@jackson2016].",
+        "The difference is moderate and similar in children and adults, but it is a group average, and the two groups overlap a great deal [@jackson2016]. Use the figure to see how much [@jackson2016].",
+        "One model suggests that for some children waiting itself is unpleasant, so they try to escape or avoid delay, while for others the main problem lies in executive control; the two routes may run through different brain circuits [@sonugabarke2003]. Behaviour plans that reward a child straight away are consistent with steeper delay discounting [@yan2023]."
+      ],
+      "trainee": [
+        "Meta-analysis of monetary delay discounting (21 studies, 25 case-control comparisons, N = 3,913): d = 0.43, with low heterogeneity (I² about 8%) and no sign of small-study bias; d = 0.47 in child and adolescent samples and 0.40 in adult samples, a non-significant difference [@jackson2016]. Most comparisons used hypothetical rewards (20 of 25), and the share of participants with conduct or oppositional disorder did not moderate the effect [@jackson2016].",
+        "The dual pathway model ties delay aversion to fronto-ventral striatal reward circuits and mesolimbic dopamine, and executive dysfunction to fronto-dorsal striatal circuits and mesocortical dopamine, as complementary routes rather than one deficit [@sonugabarke2003]. Reward is not a single process: steeper discounting sits alongside a reduced ventral-striatal response while anticipating reward (meta-analytic d about 0.5; Module 2) [@plichta2014] [@jackson2016]."
+      ],
+      "widget": {
+        "type": "overlap",
+        "d": 0.43,
+        "groups": [
+          "Comparison group",
+          "ADHD group"
+        ],
+        "note": "Higher scores mean steeper discounting of delayed rewards. Meta-analytic d = 0.43, case-control studies [@jackson2016]. Each curve is a group; individuals vary widely."
+      }
+    }
+  ],
+  "myths": [
+    {
+      "belief": "If a child can focus on video games for hours, they cannot have ADHD.",
+      "evidence": "Focus depends on capacity and on a cost-benefit weighing of reward, effort and whether trying pays off, so it is expected to vary with the task [@braithwaite2026]. People with ADHD also discount delayed rewards more steeply on average (d = 0.43), which fits better focus when rewards come quickly [@jackson2016]."
+    },
+    {
+      "belief": "Brain scans show that ADHD is simply a shortage of dopamine.",
+      "evidence": "Scan results are mixed [@fusarpoli2012]. One PET study of never-medicated adults found lower dopamine markers in reward regions [@volkow2009], while a meta-analysis of nine studies found higher striatal transporter density on average, linked to prior stimulant treatment [@fusarpoli2012]. Dopamine and noradrenaline are likely one contributor, not the sole cause [@koirala2024]."
+    },
+    {
+      "belief": "If a stimulant helps, that proves the child has ADHD.",
+      "evidence": "In a double-blind study of 14 boys without ADHD, one dose of dextroamphetamine reduced motor activity and reaction time and improved cognitive test scores, much as reported in hyperactive children [@rapoport1978]. Stimulant effects are not specific to ADHD [@koirala2024]."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A child with ADHD works steadily for points given every few minutes but gives up when the only reward is a grade at the end of term. Which idea best explains this?",
+      "opts": [
+        "Steeper delay discounting: a distant reward counts for less, and on average this is stronger in ADHD",
+        "The child lacks the capacity to do the work at all",
+        "The child has too much dopamine"
+      ],
+      "a": 0,
+      "why": "Delayed rewards lose value faster for people with ADHD on average (d = 0.43 across case-control studies), so sooner rewards carry relatively more weight [@jackson2016]."
+    },
+    {
+      "q": "In the effort-discounting study of 8- to 12-year-olds, what seemed to differ in children with ADHD?",
+      "opts": [
+        "They valued effort far less than other children",
+        "They judged how demanding a task was less precisely",
+        "They did not respond to money at all"
+      ],
+      "a": 1,
+      "why": "Subjective value of effort did not differ by group; modelling pointed instead to a less differentiated sense of task demand, a step that comes before deciding how hard to try [@yan2023]."
+    },
+    {
+      "q": "Why is a good response to a stimulant not evidence that a child has ADHD?",
+      "opts": [
+        "Stimulants only work through placebo effects",
+        "Stimulants also change activity and attention in children without ADHD",
+        "Stimulants only work in adults"
+      ],
+      "a": 1,
+      "why": "Typically developing boys showed similar changes on dextroamphetamine, so the response is not specific to ADHD [@rapoport1978] [@koirala2024]."
+    },
+    {
+      "q": "How firm is the under-arousal theory of ADHD?",
+      "opts": [
+        "Established, and useful for diagnosis",
+        "A long-standing theory with some supporting findings but no consensus",
+        "Disproved"
+      ],
+      "a": 1,
+      "why": "Event-rate effects fit the theory [@metin2012], but the review that describes it says none of these theories has reached consensus support [@koirala2024]."
+    }
+  ]
+}

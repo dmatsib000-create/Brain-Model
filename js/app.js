@@ -83,12 +83,15 @@ function renderCard(focusSel) {
   const c = x => x ? cites(x) : "";
   const widget = spec => {
     let w = null;
-    if (spec.type === "overlap") w = W.overlap({ d: spec.d, note: c(spec.note) });
+    if (spec.type === "overlap") w = W.overlap({ ...spec, note: c(spec.note) });
     if (spec.type === "subcortical") w = W.subcortical({ ...m.data, note: c(m.data.note) }, wctx);
     if (spec.type === "maturation") w = W.maturation({ ...spec, note: c(spec.note) });
     if (spec.type === "networks") w = W.networks({ nets: NETS, note: c(NETNOTE) }, wctx);
     if (spec.type === "cortexmap") w = W.cortexmap({ ...spec, note: c(spec.note) }, wctx);
     if (spec.type === "synapse") w = W.synapse({ ...spec, note: c(spec.note) }, wctx);
+    if (spec.type === "invertedu") w = W.invertedu({ ...spec, note: c(spec.note) });
+    if (spec.type === "rttrace") w = W.rttrace({ ...spec, note: c(spec.note) });
+    if (spec.type === "bars") { const d = m.data[spec.data]; w = W.bars({ ...d, note: c(d.note) }); }
     if (spec.type === "dotci") {
       const d = m.data[spec.data];
       w = W.dotci({ title: d.title, rows: d.rows, note: c(d.note), axis: m.data.axes[d.axis] });
@@ -133,6 +136,13 @@ function applyScene() {
   const p = sceneState.preset;
   let preset = { camera: "oblique", labels: [], colors: {} };
   let legend = "";
+  /* Newer modules describe their scene as data: scene.view = { camera, colors: {region: "#hex"}, labels, legend, dimOthers, overlay } */
+  const v = m.scene && m.scene.view;
+  if (v) {
+    const colors = Object.fromEntries(Object.entries(v.colors || {}).map(([k, hex]) => [k, parseInt(hex.slice(1), 16)]));
+    preset = { camera: v.camera || "oblique", colors, labels: v.labels || [], dimOthers: !!v.dimOthers, overlay: !!v.overlay, cortex: v.cortex, hindbrain: v.hindbrain };
+    legend = v.legend || "";
+  }
   if (p === "overview") {
     preset = { camera: "oblique", colors: { caudate: 0xb9c9cc, putamen: 0xb9c9cc, thalamus: 0xb9c9cc, amygdala: 0xe4572e }, labels: ["amygdala", "thalamus", "caudate"] };
     legend = "Grey: deep structures inside a see-through cortex · Coral: amygdala, the example in this module";
