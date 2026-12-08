@@ -2,6 +2,8 @@
 
 An interactive, well-cited teaching model of the brain in ADHD for two audiences: advanced parents (for example, physicians whose children have ADHD) and medical students and residents.
 
+**Live site:** [dmatsib000-create.github.io/Brain-Model](https://dmatsib000-create.github.io/Brain-Model/)
+
 ## What is here
 
 - `index.html`, `css/`, `js/`: the app. `js/viewer.js` is the 3D viewer, `js/atlas-rules.js` maps atlas part names to structures and regions, `js/widgets.js` draws the 2D teaching figures, `js/app.js` is the page logic.
