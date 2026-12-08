@@ -141,3 +141,12 @@ dialog .q{font-weight:500;font-size:17px}
 dialog p{font-size:15px}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}nav.levels{border-right:0;border-bottom:1px solid var(--line)}nav.levels ol{display:flex;overflow-x:auto;gap:6px}nav.levels li{flex:none}nav.levels small{display:none}.viewer{height:42vh;min-height:300px}.card{border-left:0}.row{grid-template-columns:110px minmax(0,1fr) 58px}.drow{grid-template-columns:110px minmax(0,1fr) 40px}.netlist div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* bars, inverted U and reaction-time widgets */
+.hbars{display:grid;gap:8px;margin:8px 0}
+.hb{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:4px 10px;align-items:center;font-size:14px}
+.hb small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.hb .bar{height:12px}.hb.alt .bar b{background:var(--c2)}
+.hb .rg{position:absolute;top:-3px;bottom:-3px;border:2px solid var(--ink);border-radius:3px;opacity:.55}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.fig .rtb{fill:var(--c2);fill-opacity:.7}.fig .rtl{fill:var(--c1)}
+@media(max-width:600px){.hb{grid-template-columns:110px minmax(0,1fr) 40px}}
