@@ -3,7 +3,7 @@
   "title": "ADHD and the brain: what is different, and what can help",
   "audience": "Families",
   "minutes": 30,
-  "_source": "Numbers checked against the primary papers on 6 December 2026; quotes and locations in docs/sources/talk-family.md.",
+  "_source": "Numbers checked against the primary papers on 6 December 2026 (treatment screens) and 10 December 2026 (brain screens); quotes and locations in docs/sources/talk-family.md.",
   "levels": {
     "short": "Short version",
     "parent": "Details",
@@ -49,15 +49,15 @@
       },
       "short": [
         "A very large study scanned the brains of thousands of people. Some deep parts of the brain were a little smaller, on average, in the group with ADHD [@hoogman2017]. One is the amygdala, which helps with feelings.",
-        "The key word is little. The two groups overlap by more than 90 out of 100. Medicine did not cause the gap [@hoogman2017]. So a scan cannot pick out one child with ADHD [@cortese2023]."
+        "The key word is little. The two groups overlap almost completely. Medicine did not explain the gap [@hoogman2017]. So a scan cannot pick out one child with ADHD [@cortese2023]."
       ],
       "parent": [
         "In the largest study of deep brain structures, the amygdala, nucleus accumbens, putamen, caudate and hippocampus were slightly smaller on average in people with ADHD [@hoogman2017].",
-        "\"Slightly\" matters. The biggest difference was about a fifth of a standard deviation, so the two groups overlap by more than 90%. Differences were clearer in children than in adults, and medication did not explain them [@hoogman2017]. Overlap this large is why no scan can diagnose ADHD in one child [@cortese2023]."
+        "\"Slightly\" matters. The biggest difference was about a fifth of a standard deviation, and differences were clearer in children than in adults. Medication did not explain them [@hoogman2017]. By our own calculation from that figure, the two groups' ranges overlap by more than 90%. Overlap this large is why no scan can diagnose ADHD in one child [@cortese2023]."
       ],
       "trainee": [
         "ENIGMA-ADHD mega-analysis: 1,713 cases and 1,529 controls from 23 sites, ages 4 to 63 [@hoogman2017]. Smaller accumbens (d −0.15), amygdala (−0.19), caudate (−0.11), hippocampus (−0.11), putamen (−0.14) and intracranial volume (−0.10); no difference for pallidum or thalamus.",
-        "Effects were larger under age 15 and not significant in adults. Effect sizes were similar after excluding participants currently on stimulants, and never-treated and ever-treated patients did not differ [@hoogman2017]. At d = 0.19 the two distributions overlap by about 92% [@hoogman2017]; no imaging marker reaches diagnostic accuracy [@cortese2023]."
+        "Effects were larger under age 15 and not significant in adults. Effect sizes were similar after excluding participants currently on stimulants, and never-treated and ever-treated patients did not differ [@hoogman2017]. At d = 0.19 the two distributions overlap by about 92% (our own calculation, OVL = 2Φ(−|d|/2), as in module 0; the paper does not report it); no imaging marker reaches diagnostic accuracy [@cortese2023]."
       ],
       "ask": "What did you picture when you heard that ADHD is a brain difference?",
       "notes": [
@@ -70,24 +70,8 @@
       "id": "cortex",
       "h": "The brain's outer layer, and a range everyone is on",
       "scene": {
-        "view": {
-          "camera": "left",
-          "colors": {
-            "sfg": "#e4572e",
-            "mfg": "#e4572e",
-            "ofc": "#e4572e",
-            "acc": "#e4572e",
-            "pcc": "#e4572e",
-            "mtg": "#e4572e"
-          },
-          "labels": [
-            "sfg",
-            "mfg",
-            "ofc",
-            "mtg"
-          ],
-          "legend": "Coral (approximate): frontal, cingulate and temporal regions where children with ADHD had slightly less surface area on average in one large study"
-        }
+        "from": "structure",
+        "cx": "sa"
       },
       "figure": {
         "from": "structure",
@@ -173,7 +157,7 @@
       ],
       "trainee": [
         "The frontoparietal network (lateral prefrontal and posterior parietal cortex) supports flexible, trial-by-trial control; the cingulo-opercular network (dorsal anterior cingulate, anterior insula and frontal operculum) supports sustained task-set maintenance [@dosenbach2007].",
-        "A meta-analysis of 83 studies found executive deficits in ADHD at the group level (d about 0.5 to 0.7) but not in every individual, so they are neither necessary nor sufficient to explain all cases [@willcutt2005]. Braithwaite and colleagues frame executive function as transdiagnostic rather than specific to ADHD [@braithwaite2026]."
+        "A meta-analysis of 83 studies found executive deficits in ADHD at the group level (effect sizes 0.46 to 0.69) but not in every individual, so they are neither necessary nor sufficient to explain all cases [@willcutt2005]. Braithwaite and colleagues frame executive function as transdiagnostic rather than specific to ADHD [@braithwaite2026]."
       ],
       "ask": "Which is hardest at home: stopping, remembering or switching?",
       "notes": [
@@ -277,7 +261,19 @@
       "id": "feelings",
       "h": "When feelings run hot",
       "scene": {
-        "from": "circuits"
+        "view": {
+          "camera": "oblique",
+          "colors": {
+            "amygdala": "#e4572e",
+            "acc": "#e4572e"
+          },
+          "labels": [
+            "amygdala",
+            "acc"
+          ],
+          "dimOthers": true,
+          "legend": "Coral (approximate): the amygdala and the lower front part of the anterior cingulate, emotion hubs proposed in ADHD. This map is still tentative."
+        }
       },
       "short": [
         "For many families, the hardest part is not focus but feelings. Quick anger, big outbursts and trouble calming down are common in ADHD [@faraone2024] [@shaw2014]. They are not on the official checklist, but they cause real problems [@shaw2014].",
@@ -344,7 +340,7 @@
       "short": [
         "The brain differences in ADHD are real. They are also small. They show up as averages across large groups, spread over many parts of the brain [@hoogman2017] [@koirala2024].",
         "That is why no brain scan, blood test or brain wave test can tell if one child has ADHD [@cortese2023]. A diagnosis comes from a careful check of how your child is doing at home and at school [@faraone2024].",
-        "Many of the same traits show up, more mildly, in people without ADHD [@hoogman2019]. A brain that works in its own way is not a broken brain."
+        "Some of the same brain patterns show up, more weakly, in brothers and sisters and in children without a diagnosis. So ADHD looks like the far end of a range, not a separate kind of brain [@hoogman2019]."
       ],
       "parent": [
         "Across these studies, ADHD shows up as small differences in group averages, spread across many parts of the brain rather than one faulty part [@hoogman2017] [@koirala2024].",
@@ -357,7 +353,7 @@
       ],
       "ask": "Of everything about the brain today, what stood out most?",
       "notes": [
-        "Go back to the ideas the family tapped at the start: several are answered on the screens just shown.",
+        "Ideas the family tapped that these screens answer are marked on the screen that answers them; the rest come after the treatment screens.",
         "Bridge to treatment: a brain difference is not destiny, and support can change daily life."
       ],
       "takeaway": "ADHD brain differences are real but small and on average, and no scan or test can diagnose one child."
@@ -692,43 +688,12 @@
     {
       "id": "scan",
       "label": "A brain scan would show it",
-      "h": "Could a brain scan show ADHD?",
-      "scene": {
-        "view": {
-          "camera": "oblique",
-          "colors": {},
-          "labels": [],
-          "legend": "This screen is about the brain as a whole, so the model shows the whole brain."
-        }
-      },
-      "short": [
-        "No. The brain differences in ADHD are small averages across large groups. No scan, blood test or brain wave test can tell if one child has ADHD [@cortese2023]."
-      ],
-      "parent": [
-        "No. Brain differences in ADHD are small group averages with heavy overlap, so no scan, blood test or EEG can diagnose ADHD in one child [@cortese2023]."
-      ],
-      "trainee": [
-        "A systematic review of 780 studies found no candidate biomarker for ADHD with sensitivity and specificity of at least 80% in two or more independent studies [@cortese2023]."
-      ],
-      "takeaway": "No scan or blood test can diagnose ADHD in one child."
+      "answeredOn": "meaning"
     },
     {
       "id": "dopamine",
       "label": "It's a lack of dopamine",
-      "h": "Is ADHD a lack of dopamine?",
-      "scene": {
-        "from": "arousal"
-      },
-      "short": [
-        "Not simply. Dopamine is one of the brain's chemical messengers, and ADHD medicines act on it [@faraone2024]. But scans of the dopamine system give mixed results. It is likely one part of the story, not the single cause [@fusarpoli2012] [@koirala2024]."
-      ],
-      "parent": [
-        "Not simply. Dopamine and noradrenaline tune attention and reward, and ADHD medicines act on them [@faraone2024]. But scans of the dopamine system have given mixed results, and a major review calls these messengers one contributor, unlikely to be the single cause [@fusarpoli2012] [@koirala2024]."
-      ],
-      "trainee": [
-        "A meta-analysis of nine SPECT and PET studies found striatal DAT density 14% higher on average in ADHD, with large heterogeneity by medication history [@fusarpoli2012]; Koirala and colleagues judge catecholamines a contributor but unlikely to be the sole or causal mechanism [@koirala2024]."
-      ],
-      "takeaway": "Dopamine plays a part, but ADHD is not simply a dopamine shortage."
+      "answeredOn": "messengers"
     },
     {
       "id": "sugar",

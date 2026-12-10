@@ -112,12 +112,12 @@ function buildFigure(fig, talkData) {
   }
   return html ? { html, mounts } : null;
 }
-/* Talk screens borrow a module's scene ({ from }) or describe their own ({ view }). */
+/* Talk screens borrow a module's scene ({ from }, with cx to open module 4's cortex view on a finding) or describe their own ({ view }). */
 function showTalkScene(scene = {}, title = "") {
   const src = scene.from ? MODS[scene.from] : null;
   if (!beforeTalk) beforeTalk = { scene: { ...sceneState }, nets: { ...netOn }, y: card.scrollTop, sel: viewer ? viewer.selected : null };
   talkMod = { id: "talk", title, scene: src ? src.scene : { view: scene.view }, data: src ? src.data : {} };
-  sceneState = { ...(talkMod.scene || {}), mod: "talk", cx: "sub", dset: "all", drug: "none" };
+  sceneState = { ...(talkMod.scene || {}), mod: "talk", cx: scene.cx || "sub", dset: "all", drug: "none" };
   if (talkMod.scene && talkMod.scene.nets) Object.assign(netOn, talkMod.scene.nets);
   if (viewer) viewer.select(null);
   applyScene();
@@ -294,7 +294,7 @@ async function boot() {
   const [refs, idx, nets] = await Promise.all([getJSON("content/references.json"), getJSON("content/modules/index.json"), getJSON("content/networks.json")]);
   getJSON("content/talks/family.json").then(t => {
     TALK = t;
-    talk = createTalk(TALK, { $, store, cites, refItem, refsIn, buildFigure, showScene: showTalkScene, onExit: endTalk, announce: msg => { $("#announce").textContent = msg; } });
+    talk = createTalk(TALK, { $, store, cites, refItem, refsIn, buildFigure, showScene: showTalkScene, select: selectKey, onExit: endTalk, announce: msg => { $("#announce").textContent = msg; } });
     $("#presentBtn").hidden = false;
   }).catch(err => console.warn("Talk mode unavailable:", err.message));
   for (const r of refs.refs) REFS[r.id] = r;
