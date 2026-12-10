@@ -1,8 +1,8 @@
 {
   "id": "family",
-  "title": "ADHD: what it is and what treatment can do",
+  "title": "ADHD and the brain: what is different, and what can help",
   "audience": "Families",
-  "minutes": 20,
+  "minutes": 30,
   "_source": "Numbers checked against the primary papers on 6 December 2026; quotes and locations in docs/sources/talk-family.md.",
   "levels": {
     "short": "Short version",
@@ -13,7 +13,7 @@
     {
       "id": "beliefs",
       "kind": "beliefs",
-      "h": "What have you heard about ADHD?",
+      "h": "What have you heard about ADHD and the brain?",
       "noClaims": true,
       "scene": {
         "view": {
@@ -24,18 +24,93 @@
         }
       },
       "short": [
-        "People hear many things about ADHD. Tap any you have heard or wondered about. There are no wrong answers. We will look at each one later."
+        "People hear many things about ADHD and the brain. Tap any you have heard or wondered about. There are no wrong answers. We will look at each one later."
       ],
       "parent": [
-        "Families hear many ideas about ADHD, from friends, school, the news and online. Tap any you have heard or wondered about, and later we will look at what the research says about each one. There are no wrong answers."
+        "Families hear many ideas about ADHD and the brain, from friends, school, the news and online. Tap any you have heard or wondered about, and later we will look at what the research says about each one. There are no wrong answers."
       ],
       "trainee": [
         "Start by finding out what the family already believes. Each idea tapped here adds a short evidence screen later, so the talk answers this family's questions rather than a script."
       ],
-      "ask": "What have you heard about ADHD, from anyone at all?",
+      "ask": "What have you heard about ADHD or the brain, from anyone at all?",
       "notes": [
         "Let the family do the choosing. Nothing tapped here is saved or sent anywhere."
       ]
+    },
+    {
+      "id": "deep",
+      "h": "Some deep brain parts are a little smaller, on average",
+      "scene": {
+        "from": "structure"
+      },
+      "figure": {
+        "from": "structure",
+        "type": "subcortical"
+      },
+      "short": [
+        "A very large study scanned the brains of thousands of people. Some deep parts of the brain were a little smaller, on average, in the group with ADHD [@hoogman2017]. One is the amygdala, which helps with feelings.",
+        "The key word is little. The two groups overlap by more than 90 out of 100. Medicine did not cause the gap [@hoogman2017]. So a scan cannot pick out one child with ADHD [@cortese2023]."
+      ],
+      "parent": [
+        "In the largest study of deep brain structures, the amygdala, nucleus accumbens, putamen, caudate and hippocampus were slightly smaller on average in people with ADHD [@hoogman2017].",
+        "\"Slightly\" matters. The biggest difference was about a fifth of a standard deviation, so the two groups overlap by more than 90%. Differences were clearer in children than in adults, and medication did not explain them [@hoogman2017]. Overlap this large is why no scan can diagnose ADHD in one child [@cortese2023]."
+      ],
+      "trainee": [
+        "ENIGMA-ADHD mega-analysis: 1,713 cases and 1,529 controls from 23 sites, ages 4 to 63 [@hoogman2017]. Smaller accumbens (d −0.15), amygdala (−0.19), caudate (−0.11), hippocampus (−0.11), putamen (−0.14) and intracranial volume (−0.10); no difference for pallidum or thalamus.",
+        "Effects were larger under age 15 and not significant in adults. Effect sizes were similar after excluding participants currently on stimulants, and never-treated and ever-treated patients did not differ [@hoogman2017]. At d = 0.19 the two distributions overlap by about 92% [@hoogman2017]; no imaging marker reaches diagnostic accuracy [@cortese2023]."
+      ],
+      "ask": "What did you picture when you heard that ADHD is a brain difference?",
+      "notes": [
+        "Tap a bar to find that structure on the model.",
+        "This screen carries the main message of the brain section: differences are slight, on average, and the groups overlap almost completely."
+      ],
+      "takeaway": "Some deep brain parts are slightly smaller on average in ADHD, but the groups overlap almost completely."
+    },
+    {
+      "id": "cortex",
+      "h": "The brain's outer layer, and a range everyone is on",
+      "scene": {
+        "view": {
+          "camera": "left",
+          "colors": {
+            "sfg": "#e4572e",
+            "mfg": "#e4572e",
+            "ofc": "#e4572e",
+            "acc": "#e4572e",
+            "pcc": "#e4572e",
+            "mtg": "#e4572e"
+          },
+          "labels": [
+            "sfg",
+            "mfg",
+            "ofc",
+            "mtg"
+          ],
+          "legend": "Coral (approximate): frontal, cingulate and temporal regions where children with ADHD had slightly less surface area on average in one large study"
+        }
+      },
+      "figure": {
+        "from": "structure",
+        "type": "cortexmap"
+      },
+      "short": [
+        "The outer layer of the brain is called the cortex. In children with ADHD, it covered a little less area on average. This was mostly near the front and sides of the brain [@hoogman2019]. Teens and adults with ADHD did not show this gap [@hoogman2019].",
+        "Brothers and sisters without ADHD had part of the same pattern. In a big study of all children, it went along with attention problems, even with no diagnosis [@hoogman2019]. So ADHD looks like the far end of a range that everyone is on [@hoogman2019]."
+      ],
+      "parent": [
+        "The outer layer of the brain shows a similar story. Children with ADHD had slightly less cortical surface area on average, mainly in frontal, cingulate and temporal regions, and slightly thinner cortex in two temporal areas. Teenagers and adults with ADHD showed no difference [@hoogman2019].",
+        "Part of the same surface-area pattern appeared in unaffected brothers and sisters. In a large population study it tracked attention problems across all children, not just those with a diagnosis. ADHD behaves like the far end of a continuum [@hoogman2019]."
+      ],
+      "trainee": [
+        "ENIGMA cortex: 2,246 cases and 1,934 controls across 36 centres [@hoogman2019]. In children, lower surface area, largest for total surface area (d −0.21), mainly frontal, cingulate and temporal; lower thickness in fusiform gyrus and temporal pole. No differences in adolescents or adults.",
+        "Familial effects on surface area in NeuroIMAGE siblings, and association with CBCL attention scores in Generation R (N = 2,707), support a dimensional, endophenotype-like pattern [@hoogman2019]."
+      ],
+      "ask": "Do others in the family have some of the same traits, even without a diagnosis?",
+      "notes": [
+        "Use the switch under the figure to show surface area or thickness.",
+        "Colours mark regions only roughly; they are not a map of effect sizes."
+      ],
+      "takeaway": "ADHD looks like the far end of a range of attention traits that everyone has to some degree."
     },
     {
       "id": "schedule",
@@ -79,8 +154,68 @@
       "takeaway": "ADHD brains tend to mature on a later schedule, and many children still have symptoms as adults."
     },
     {
-      "id": "focus",
-      "h": "Why can my child focus on games but not homework?",
+      "id": "networks",
+      "h": "Teams of brain areas that steer self-control",
+      "scene": {
+        "from": "ef"
+      },
+      "figure": {
+        "from": "ef",
+        "type": "networks"
+      },
+      "short": [
+        "Self-control uses three main skills. One is stopping an urge. One is keeping things in mind. One is switching from one task to another [@diamond2013].",
+        "These skills do not live in one spot. They use teams of brain areas that work together, called networks [@dosenbach2007]. As a group, people with ADHD do less well on tests of these skills. But not everyone with ADHD does [@willcutt2005]."
+      ],
+      "parent": [
+        "Executive functions are the skills we use to stay on purpose instead of running on autopilot. Three are core: stopping an impulse, holding and updating information in mind, and switching between tasks or ways of thinking [@diamond2013].",
+        "They depend on brain-wide networks, chiefly a frontoparietal network that adjusts control from moment to moment and a cingulo-opercular network that keeps us on task [@dosenbach2007]. As a group, people with ADHD score lower on executive function tests, but not every person with ADHD does [@willcutt2005]."
+      ],
+      "trainee": [
+        "The frontoparietal network (lateral prefrontal and posterior parietal cortex) supports flexible, trial-by-trial control; the cingulo-opercular network (dorsal anterior cingulate, anterior insula and frontal operculum) supports sustained task-set maintenance [@dosenbach2007].",
+        "A meta-analysis of 83 studies found executive deficits in ADHD at the group level (d about 0.5 to 0.7) but not in every individual, so they are neither necessary nor sufficient to explain all cases [@willcutt2005]. Braithwaite and colleagues frame executive function as transdiagnostic rather than specific to ADHD [@braithwaite2026]."
+      ],
+      "ask": "Which is hardest at home: stopping, remembering or switching?",
+      "notes": [
+        "Network colours cover whole folds of the cortex, a simplification: real network borders do not follow the folds.",
+        "Executive weaknesses also appear in many other conditions, so they do not point to ADHD alone."
+      ],
+      "takeaway": "Self-control relies on networks across the brain; these skills are weaker on average in ADHD, though not in everyone."
+    },
+    {
+      "id": "drift",
+      "h": "Why attention drifts",
+      "scene": {
+        "from": "lapses"
+      },
+      "figure": {
+        "from": "lapses",
+        "type": "rttrace"
+      },
+      "short": [
+        "Some brain networks help us focus. Another one, called the default mode network, is busy when the mind wanders. The two tend to take turns [@castellanos2012].",
+        "One idea is that in ADHD the wandering network does not quiet down as much during a task. So attention slips now and then [@sonugabarke2007]. On a simple button test, most answers from children with ADHD are quick. Every so often, one is very slow [@kofler2013].",
+        "Big studies did not find one broken spot. They found small differences spread across many networks [@cortese2021] [@mooney2024]."
+      ],
+      "parent": [
+        "Large brain networks tend to work in opposition: attention networks rise when we focus, and the default mode network rises when the mind wanders [@castellanos2012].",
+        "One leading idea is that in ADHD the default mode network does not quiet down as fully during tasks, so lapses intrude [@sonugabarke2007]. On a simple button-pressing task, the clearest difference in children with ADHD is that their responses are more variable: most are ordinary, but every so often one is very slow [@kofler2013].",
+        "Larger studies have made the picture less tidy. A review of 30 brain-connection studies found no single location that consistently differed, and a very large study found that small differences across many networks, added together, related to ADHD symptoms [@cortese2021] [@mooney2024]."
+      ],
+      "trainee": [
+        "Default mode interference hypothesis: low-frequency default mode activity persists into task states and intrudes on task-positive networks, producing periodic lapses [@sonugabarke2007]; the supporting effects are small (d about 0.14 to 0.17 in a 2,602-child mega-analysis) [@norman2023].",
+        "Reaction-time variability is greater in ADHD (Hedges g 0.76 in children) and falls with stimulants, but children with ADHD are only slightly more variable than clinical controls (g = 0.25) [@kofler2013]. Resting-state meta-analysis finds no spatial convergence [@cortese2021]; in ABCD a score summing small effects across all networks related to symptoms [@mooney2024]."
+      ],
+      "ask": "Does your child's attention come and go, even on the same task?",
+      "notes": [
+        "The reaction-time figure is a simulation, not real data.",
+        "Children with other conditions are nearly as variable, so this is not a test for ADHD."
+      ],
+      "takeaway": "Attention in ADHD tends to come and go, and the brain differences behind it are small and spread out."
+    },
+    {
+      "id": "messengers",
+      "h": "Alertness and the brain's chemical messengers",
       "scene": {
         "from": "arousal"
       },
@@ -89,25 +224,79 @@
         "type": "invertedu"
       },
       "short": [
+        "We do our best when we are alert but not stressed. One old idea says the ADHD brain may be too low on alertness during slow, dull tasks [@koirala2024] [@geissler2014]. This is a theory, not a fact [@koirala2024].",
+        "Two brain chemicals, dopamine and noradrenaline, help tune alertness, attention and reward. ADHD medicines act on them [@faraone2024]. But ADHD is not just a lack of dopamine. Scans of the dopamine system give mixed results [@fusarpoli2012] [@koirala2024]."
+      ],
+      "parent": [
+        "Arousal is how awake and alert the brain is, and people tend to perform best in the middle: too drowsy or too keyed up, and performance drops. One of the oldest theories of ADHD says the brain tends to sit too low on this curve during slow, repetitive tasks, and reads fidgeting as an attempt to turn arousal up [@koirala2024] [@geissler2014]. It is a theory without general agreement [@koirala2024].",
+        "Dopamine and noradrenaline are chemical messengers that tune attention, arousal and reward, and they are what ADHD medicines act on [@faraone2024]. That does not make ADHD a simple dopamine shortage: scans of the dopamine system have given mixed results, and a major review calls these messengers one contributor, unlikely to be the single cause [@fusarpoli2012] [@koirala2024]."
+      ],
+      "trainee": [
+        "Hypo-arousal accounts (optimal stimulation theory; the state regulation model) propose an under-aroused cortex with performance following the Yerkes-Dodson inverted U [@koirala2024]; the vigilance regulation model recasts hyperactivity and sensation seeking as attempts to stabilise vigilance, and is a hypothesis paper, not a test [@geissler2014].",
+        "PET in never-medicated adults found lower DAT and D2/D3 availability in left-hemisphere reward regions [@volkow2009], while a meta-analysis of nine SPECT and PET studies found striatal DAT density 14% higher on average, higher in previously medicated and lower in drug-naive patients [@fusarpoli2012]. Koirala and colleagues judge catecholamines a contributor but unlikely to be the sole cause [@koirala2024]."
+      ],
+      "ask": "When is your child most alert, and when do they seem to switch off?",
+      "notes": [
+        "The curve is schematic: no point on it is data.",
+        "If the family has heard that ADHD is a dopamine shortage, this is the screen that answers it."
+      ],
+      "takeaway": "Alertness and two brain messengers play a part in ADHD, but it is not simply a lack of dopamine."
+    },
+    {
+      "id": "focus",
+      "h": "Why can my child focus on games but not homework?",
+      "scene": {
+        "from": "arousal"
+      },
+      "figure": {
+        "from": "arousal",
+        "type": "overlap"
+      },
+      "short": [
         "Focus depends on two things. One is what the brain can do. The other is whether the effort seems worth it [@braithwaite2026].",
         "A game pays off fast and often, and it is clear that trying works. A worksheet pays off slowly, takes more effort, and it is less clear that trying will help [@braithwaite2026]. So good focus on games does not rule out ADHD. Poor focus on homework is not proof of being lazy [@braithwaite2026].",
-        "Some scientists also think the ADHD brain may sit too low on an alertness curve during slow, dull tasks [@koirala2024] [@geissler2014]. These are ideas still being tested, not proven facts [@koirala2024] [@braithwaite2026]."
+        "On average, people with ADHD also more often pick a small reward now over a bigger one later [@jackson2016]. This may be one reason a good grade at the end of term feels far away [@sonugabarke2003]. The two groups overlap a lot [@jackson2016]."
       ],
       "parent": [
         "Sticking with a hard mental task depends on what the brain can do, its capacity, and on whether the effort seems worth it [@braithwaite2026].",
         "A game and a worksheet differ on each of those dials: how soon and how often effort pays off, how much effort is needed, and how clearly trying makes a difference [@braithwaite2026]. So focus on games does not rule out ADHD, and poor focus on homework is not proof of laziness [@braithwaite2026].",
-        "An older theory adds an alertness curve: people work best when alert but not overwhelmed, and the ADHD brain may sit too low on it during slow, repetitive tasks [@koirala2024] [@geissler2014]. Both are theories still being tested, not settled facts [@koirala2024] [@braithwaite2026]."
+        "On average, people with ADHD also more often pick a smaller reward now over a larger one later, which may help explain why distant rewards, like a good grade at the end of term, often motivate less [@jackson2016] [@sonugabarke2003]. The difference is moderate, and the two groups overlap a great deal [@jackson2016]."
       ],
       "trainee": [
         "Braithwaite and colleagues frame sustained effort as capacity plus a cost-benefit weighing of reward, effort cost and efficacy, meaning whether trying is likely to work [@braithwaite2026], building on the expected value of control model [@shenhav2013].",
-        "The under-arousal account predicts worse performance on slow, repetitive tasks and reads stimulation seeking as an attempt to raise arousal [@koirala2024] [@geissler2014]. Neither account has won general agreement, and the cost-benefit view has barely been tested in children [@koirala2024] [@braithwaite2026]."
+        "Meta-analysis of monetary delay discounting (21 studies, 25 case-control comparisons, N = 3,913): d = 0.43, similar in children (0.47) and adults (0.40), with no sign of small-study bias [@jackson2016]. The dual pathway model ties delay aversion and executive dysfunction to different fronto-striatal circuits [@sonugabarke2003]. The cost-benefit view of effort has barely been tested in children [@braithwaite2026]."
       ],
       "ask": "Which tasks go well for your child, and which ones fall apart?",
       "notes": [
-        "Drag the curve slowly and ask where the child sits during homework and during a game.",
-        "The curve is schematic: no point on it is data."
+        "Point out how much the two curves overlap: this is a group average, not a rule for one child.",
+        "Behaviour plans that reward a child straight away fit this finding."
       ],
       "takeaway": "Focus depends on what the brain can do and on whether effort seems worth it, so it can change a lot from task to task."
+    },
+    {
+      "id": "feelings",
+      "h": "When feelings run hot",
+      "scene": {
+        "from": "circuits"
+      },
+      "short": [
+        "For many families, the hardest part is not focus but feelings. Quick anger, big outbursts and trouble calming down are common in ADHD [@faraone2024] [@shaw2014]. They are not on the official checklist, but they cause real problems [@shaw2014].",
+        "Scientists think brain parts that handle feelings, like the amygdala, may be involved [@faraone2024]. This map is still unsure [@shaw2014]. Treating ADHD often helps these feelings too [@shaw2014]."
+      ],
+      "parent": [
+        "Many families say the hardest part is not focus but feelings: quick frustration, big outbursts, trouble calming down. This is called emotional dysregulation. It is not one of the official diagnostic criteria for ADHD, but it is common and causes real problems at home, at school and with friends [@faraone2024] [@shaw2014].",
+        "One review estimates that roughly a quarter to nearly half of children with ADHD have marked emotional dysregulation [@shaw2014]. The brain areas proposed are emotion hubs such as the amygdala and the lower front part of the anterior cingulate [@faraone2024], but this map is still tentative [@shaw2014]. Treating ADHD often eases emotional symptoms too [@shaw2014]."
+      ],
+      "trainee": [
+        "Emotional symptoms became an associated feature rather than a criterion by DSM-III; they add impairment in peer, family, academic and work functioning [@shaw2014], and the Primer calls them common and clinically impairing though not core [@faraone2024].",
+        "Prevalence is about 25 to 45% of children and 30 to 70% of adults; proposed circuitry is a striato-amygdalo-medial prefrontal network, where imaging findings are disparate and many studies are small [@shaw2014]."
+      ],
+      "ask": "How do big feelings show up at home, and how long do they last?",
+      "notes": [
+        "Emotional dysregulation is an associated feature, not a diagnostic criterion.",
+        "The emotion-circuit map is tentative: imaging studies disagree."
+      ],
+      "takeaway": "Big feelings are common in ADHD and often ease with treatment."
     },
     {
       "id": "real",
@@ -123,12 +312,12 @@
       "short": [
         "ADHD runs in families. Twin studies find that about three quarters of the differences between people in ADHD traits go along with differences in their genes [@faraone2019]. That is about groups, not one child [@faraone2019].",
         "Adopted children's ADHD risk follows their birth family, not the family that raises them [@faraone2019]. That points away from parenting as the cause.",
-        "No brain scan, blood test or brain wave test can diagnose ADHD in one child [@cortese2023]. No gene test can either. A diagnosis comes from a careful check by a doctor [@faraone2024]."
+        "No gene test can diagnose ADHD in one child. A diagnosis comes from a careful check by a doctor [@faraone2024]."
       ],
       "parent": [
         "ADHD runs in families [@faraone2019]. Across 37 twin studies, the average heritability was 74%: in the groups studied, about three quarters of the differences between people in ADHD traits lined up with genetic differences [@faraone2019]. That does not mean 74% of one child's ADHD is genetic, and because it is below 100%, the environment plays a part too [@faraone2019].",
         "Adoption studies find that the risk follows biological relatives, not adoptive ones, which points away from parenting as the cause [@faraone2019].",
-        "No scan, blood test or EEG can diagnose ADHD in one child [@cortese2023], and no gene test can either; diagnosis rests on careful clinical assessment [@faraone2024]."
+        "No gene test can diagnose ADHD in one child; diagnosis rests on careful clinical assessment [@faraone2024]."
       ],
       "trainee": [
         "Mean twin heritability across 37 studies is 74% [@faraone2019]; measured common variants capture far less, about 14 to 22% [@demontis2019] [@demontis2023]. Twin designs attribute the environmental share mostly to factors specific to each child rather than to the shared family [@faraone2024].",
@@ -139,7 +328,39 @@
         "For parents who blame themselves: adoption studies point to biology, not parenting.",
         "Heritability describes differences in a population, not a share of one child."
       ],
-      "takeaway": "ADHD is real and largely inherited. It is not caused by bad parenting, and no scan or blood test can diagnose it."
+      "takeaway": "ADHD is real and largely inherited. It is not caused by bad parenting, and no gene test can diagnose it."
+    },
+    {
+      "id": "meaning",
+      "h": "What this means for your child",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen pulls the brain findings together, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "The brain differences in ADHD are real. They are also small. They show up as averages across large groups, spread over many parts of the brain [@hoogman2017] [@koirala2024].",
+        "That is why no brain scan, blood test or brain wave test can tell if one child has ADHD [@cortese2023]. A diagnosis comes from a careful check of how your child is doing at home and at school [@faraone2024].",
+        "Many of the same traits show up, more mildly, in people without ADHD [@hoogman2019]. A brain that works in its own way is not a broken brain."
+      ],
+      "parent": [
+        "Across these studies, ADHD shows up as small differences in group averages, spread across many parts of the brain rather than one faulty part [@hoogman2017] [@koirala2024].",
+        "The groups overlap so much that no scan, blood test or EEG can diagnose ADHD in one child [@cortese2023]. Diagnosis rests on careful clinical assessment of how a child functions at home and at school [@faraone2024].",
+        "Some of the same patterns appear, more weakly, in brothers and sisters and in children without a diagnosis, which fits ADHD being the far end of a range rather than a separate kind of brain [@hoogman2019]."
+      ],
+      "trainee": [
+        "A systematic review of 780 studies found no candidate biomarker for ADHD with sensitivity and specificity of at least 80% in two or more independent studies [@cortese2023].",
+        "Koirala and colleagues argue for a global, dimensional view over localizationist models, and note that none of the leading brain theories of ADHD has reached consensus support [@koirala2024]."
+      ],
+      "ask": "Of everything about the brain today, what stood out most?",
+      "notes": [
+        "Go back to the ideas the family tapped at the start: several are answered on the screens just shown.",
+        "Bridge to treatment: a brain difference is not destiny, and support can change daily life."
+      ],
+      "takeaway": "ADHD brain differences are real but small and on average, and no scan or test can diagnose one child."
     },
     {
       "id": "daily",
@@ -468,6 +689,47 @@
     }
   ],
   "topics": [
+    {
+      "id": "scan",
+      "label": "A brain scan would show it",
+      "h": "Could a brain scan show ADHD?",
+      "scene": {
+        "view": {
+          "camera": "oblique",
+          "colors": {},
+          "labels": [],
+          "legend": "This screen is about the brain as a whole, so the model shows the whole brain."
+        }
+      },
+      "short": [
+        "No. The brain differences in ADHD are small averages across large groups. No scan, blood test or brain wave test can tell if one child has ADHD [@cortese2023]."
+      ],
+      "parent": [
+        "No. Brain differences in ADHD are small group averages with heavy overlap, so no scan, blood test or EEG can diagnose ADHD in one child [@cortese2023]."
+      ],
+      "trainee": [
+        "A systematic review of 780 studies found no candidate biomarker for ADHD with sensitivity and specificity of at least 80% in two or more independent studies [@cortese2023]."
+      ],
+      "takeaway": "No scan or blood test can diagnose ADHD in one child."
+    },
+    {
+      "id": "dopamine",
+      "label": "It's a lack of dopamine",
+      "h": "Is ADHD a lack of dopamine?",
+      "scene": {
+        "from": "arousal"
+      },
+      "short": [
+        "Not simply. Dopamine is one of the brain's chemical messengers, and ADHD medicines act on it [@faraone2024]. But scans of the dopamine system give mixed results. It is likely one part of the story, not the single cause [@fusarpoli2012] [@koirala2024]."
+      ],
+      "parent": [
+        "Not simply. Dopamine and noradrenaline tune attention and reward, and ADHD medicines act on them [@faraone2024]. But scans of the dopamine system have given mixed results, and a major review calls these messengers one contributor, unlikely to be the single cause [@fusarpoli2012] [@koirala2024]."
+      ],
+      "trainee": [
+        "A meta-analysis of nine SPECT and PET studies found striatal DAT density 14% higher on average in ADHD, with large heterogeneity by medication history [@fusarpoli2012]; Koirala and colleagues judge catecholamines a contributor but unlikely to be the sole or causal mechanism [@koirala2024]."
+      ],
+      "takeaway": "Dopamine plays a part, but ADHD is not simply a dopamine shortage."
+    },
     {
       "id": "sugar",
       "label": "Sugar causes it",
