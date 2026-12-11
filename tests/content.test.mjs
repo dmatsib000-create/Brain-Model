@@ -146,7 +146,13 @@ for (const { f, t } of talks) {
     const ids = [...t.screens, ...t.topics].map(s => s.id);
     assert.equal(new Set(ids).size, ids.length, "duplicate screen or topic id");
     assert.equal(t.screens.filter(s => s.kind === "topics").length, 1, "exactly one topics placeholder");
-    for (const s of [...t.screens, ...t.topics.map(x => ({ ...x, kind: "topic" }))]) {
+    /* a topic answered on an existing screen has no screen of its own: that screen marks it instead */
+    const plain = t.screens.filter(s => !s.kind).map(s => s.id);
+    for (const x of t.topics.filter(x => x.answeredOn)) {
+      assert.ok(x.label, `${f} ${x.id}: a topic needs a label`);
+      assert.ok(plain.includes(x.answeredOn), `${f} ${x.id}: answeredOn names no ordinary screen (${x.answeredOn})`);
+    }
+    for (const s of [...t.screens, ...t.topics.filter(x => !x.answeredOn).map(x => ({ ...x, kind: "topic" }))]) {
       const where = `${f} ${s.id}`;
       assert.ok(s.h, `${where}: no heading`);
       if (s.kind === "topics") continue;
@@ -161,6 +167,7 @@ for (const { f, t } of talks) {
       assert.ok(grade(s.short.join(" ")) <= 6.5, `${where}: short version reads at grade ${grade(s.short.join(" ")).toFixed(1)}, above 6.5`);
       const sc = s.scene;
       if (sc?.from) assert.ok(mods.some(x => x.m.id === sc.from), `${where}: scene from unknown module ${sc.from}`);
+      if (sc?.cx) assert.ok(sc.cx === "sub" || mods.find(x => x.m.id === sc.from)?.m.data?.cortex?.[sc.cx], `${where}: module ${sc.from} has no cortex view ${sc.cx}`);
       if (sc?.view) { assert.ok(sc.view.legend, `${where}: scene.view needs a legend`); for (const [k, c] of Object.entries(sc.view.colors || {})) assert.match(c, /^#[0-9a-f]{6}$/i, `${where}: colour for ${k}`); }
       const fig = s.figure;
       if (fig?.from) {

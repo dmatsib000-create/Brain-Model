@@ -233,6 +233,37 @@ Verdicts: CONFIRMED (claim matches the source), CORRECTED (claim needs changed w
 
 ---
 
+# Brain-differences screens (added 10 December 2026)
+
+The talk now opens with eight brain screens (deep, cortex, networks, drift, messengers, focus, feelings, meaning) and the "A brain scan would show it" and "It's a lack of dopamine" chips. Their text reuses wording already checked for the modules, so each source below points to that check. On 10 December 2026 the PubMed abstract of every source marked "abstract re-read" was read again against the talk's wording.
+
+Access: FT = full text read for the module check; AB = abstract only.
+
+| Source | Talk claim | Where checked | Access |
+|---|---|---|---|
+| hoogman2017 | 1,713 cases, 1,529 controls, 23 sites, ages 4 to 63; smaller accumbens (d −0.15), amygdala (−0.19), caudate (−0.11), hippocampus (−0.11), putamen (−0.14), intracranial volume (−0.10); no difference for pallidum or thalamus; larger under 15, not significant in adults; stimulant use did not change results | Tables 3 and 4 (docs/REVIEW-2026-12.md); abstract re-read | FT |
+| hoogman2019 | 2,246 cases, 1,934 controls, 36 centres; lower surface area in children, mainly frontal, cingulate and temporal, total surface area d −0.21; thinner fusiform gyrus and temporal pole; none in adolescents or adults; familial effects in NeuroIMAGE siblings; surface area tracks CBCL attention in Generation R (N = 2,707) | Tables 1 and 2 (docs/REVIEW-2026-12.md); abstract re-read | FT |
+| diamond2013 | Three core executive functions: inhibition, working memory, cognitive flexibility | Abstract re-read | AB |
+| dosenbach2007 | Frontoparietal network (dorsolateral prefrontal cortex, intraparietal sulcus) adjusts control trial by trial; cingulo-opercular network (dorsal anterior cingulate, anterior insula and frontal operculum) keeps task sets stable | Abstract re-read; re-citation noted in docs/REVIEW-2026-12.md | AB |
+| willcutt2005 | 83 studies; group deficits on all executive tasks, effect sizes 0.46 to 0.69; not universal, "neither necessary nor sufficient" | Abstract re-read. The talk previously said "d about 0.5 to 0.7"; now gives the paper's range | AB |
+| castellanos2012 | Attention networks and the default mode network tend to work in opposition | Module 3 text; the abstract relates frontoparietal, dorsal attention and default networks to ADHD but does not state the opposition itself, so this rests on the review's body | AB (body not re-read) |
+| sonugabarke2007 | Default mode interference: low-frequency default mode activity intrudes into tasks and causes periodic lapses; offered as a hypothesis | Abstract re-read | AB |
+| norman2023 | 1,301 cases and 1,301 matched controls (N = 2,602, mean age about 11); less default mode anticorrelation, d 0.14 to 0.17 | Abstract re-read | AB |
+| kofler2013 | Greater reaction-time variability, g 0.76 in children; reduced by stimulants; children vs clinical controls g = 0.25 | docs/sources/sources-additions-2-3.md, items 3.2 and 3.3 | AB |
+| cortese2021 | 30 resting-state studies (1,978 participants), no spatial convergence | Abstract re-read | AB |
+| mooney2024 | ABCD (N = 5,543): a score summing connectivity across all networks related to symptoms | Abstract re-read | AB |
+| koirala2024 | Under-arousal is a theory without consensus; catecholamines a contributor, unlikely the sole cause; global rather than local view; no leading theory has consensus support | docs/sources/sources-05-arousal.md (p.762 to 768) and sources-additions-2-3.md item 3.12 | FT (notes) |
+| geissler2014 | Vigilance regulation model; hyperactivity and sensation seeking as attempts to stabilise vigilance; a hypothesis paper | docs/sources/sources-05-arousal.md | AB |
+| fusarpoli2012 | Nine SPECT and PET studies; striatal DAT 14% higher on average; higher with prior medication, lower in drug-naive patients | docs/sources/sources-05-arousal.md | AB |
+| volkow2009 | Never-medicated adults: lower DAT and D2/D3 availability in left reward regions | docs/sources/sources-05-arousal.md | FT |
+| jackson2016 | 21 studies, 25 comparisons, N = 3,913; d = 0.43, children 0.47, adults 0.40; no small-study bias | docs/sources/sources-05-arousal.md | FT |
+| sonugabarke2003 | Dual pathway model: delay aversion and executive dysfunction tied to different fronto-striatal circuits | docs/sources/sources-05-arousal.md | AB |
+| shaw2014 | Emotional dysregulation an associated feature, not a criterion, since DSM-III; about 25 to 45% of children and 30 to 70% of adults; striato-amygdalo-medial prefrontal network, imaging findings disparate; treatment often eases it | docs/sources/sources-additions-2-3.md, items 2.2 to 2.6 | FT |
+
+Our own figures, not the papers': "overlap by more than 90%" and "about 92%" on the deep-structures screen are calculated from d = 0.19 with OVL = 2Φ(−|d|/2), as in module 0. The talk labels them as our calculation and does not cite Hoogman 2017 for them. The overlap curve on the games and homework screen is drawn from Jackson 2016's d = 0.43 in the same way.
+
+---
+
 ## Sources not added to talk-refs.jsonl
 
 - Zhang 2025 correction: BMJ 2025;390:r1827, PMID 40889975, DOI 10.1136/bmj.r1827 (figure 2 labels only).

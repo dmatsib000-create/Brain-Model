@@ -86,17 +86,20 @@ test("talk mode presents every screen in every wording, then prints a take-home 
   assert.ok(!$("#presentBtn").hidden, "Present button shows once the talk loads");
   $("#presentBtn").click(); await sleep(10);
   assert.ok(document.body.classList.contains("talking") && !$("#talk").hidden, "talk mode opens");
-  /* pick two beliefs: their topic screens join the flow */
-  const picks = talk.topics.slice(0, 2).map(t => t.id);
-  for (const id of picks) { $(`[data-topic="${id}"]`).click(); await sleep(2); }
-  assert.deepEqual($$("[data-topic][aria-pressed=true]").map(b => b.dataset.topic), picks, "chosen beliefs stay pressed");
+  /* pick two beliefs: their topic screens join the flow. Also pick one answered on a brain screen: it adds no screen, and that screen marks it. */
+  const picks = talk.topics.filter(t => !t.answeredOn).slice(0, 2).map(t => t.id);
+  const answered = talk.topics.find(t => t.answeredOn);
+  const tapped = [...picks, ...(answered ? [answered.id] : [])];
+  for (const id of tapped) { $(`[data-topic="${id}"]`).click(); await sleep(2); }
+  assert.deepEqual($$("[data-topic][aria-pressed=true]").map(b => b.dataset.topic).sort(), [...tapped].sort(), "chosen beliefs stay pressed");
   const total = talk.screens.length - 1 + picks.length;
   for (const level of ["short", "parent", "trainee"]) {
     $(`#talk [data-level="${level}"]`).click(); await sleep(2);
     $("#talk").dispatchEvent(new window.KeyboardEvent("keydown", { key: "Home", bubbles: true })); await sleep(2);
-    const seen = [];
+    const seen = [], marked = [];
     for (let i = 0; i < total; i++) {
       seen.push($("#tScreen h2").textContent);
+      if ($("#tScreen .asked")) marked.push(seen.at(-1));
       assert.equal($$("#tScreen .cite.missing").length, 0, `unresolved citation on ${seen.at(-1)}`);
       assert.ok($("#tScreen .prose p"), `no text on ${seen.at(-1)} (${level})`);
       if (i < total - 1) { document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight" })); await sleep(2); }
@@ -104,12 +107,21 @@ test("talk mode presents every screen in every wording, then prints a take-home 
     assert.match($("#tProg").textContent, new RegExp(`${total} / ${total}$`), "reached the last screen");
     assert.ok($("#tNext").disabled, "Next is disabled on the last screen");
     for (const id of picks) assert.ok(seen.includes(talk.topics.find(t => t.id === id).h), `topic ${id} shown`);
+    if (answered) assert.ok(marked.includes(talk.screens.find(s => s.id === answered.answeredOn).h), `topic ${answered.id} marked on its screen`);
   }
   /* the short version shows the short text */
   $(`#talk [data-level="short"]`).click(); await sleep(2);
   document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Home" })); await sleep(2);
   const first = talk.screens[0];
   assert.equal($("#tScreen .prose p").textContent.slice(0, 30), first.short[0].slice(0, 30), "short text shows");
+  /* a screen that opens a module scene on a finding shows that finding as chosen in its figure */
+  const cxAt = talk.screens.findIndex(s => s.scene?.cx);
+  if (cxAt > 0) {
+    for (let i = 0; i < cxAt; i++) { document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight" })); await sleep(2); }
+    const cx = talk.screens[cxAt].scene.cx;
+    assert.ok($(`#tScreen [data-cx="${cx}"][aria-pressed=true]`), `cortex switch starts on ${cx}`);
+    document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Home" })); await sleep(2);
+  }
   /* icon arrays and the options table render */
   const iconScreens = talk.screens.filter(s => s.figure?.type === "icons").length;
   let icons = 0, table = false;

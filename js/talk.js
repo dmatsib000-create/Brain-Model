@@ -7,7 +7,7 @@ const LEVELS = ["short", "parent", "trainee"];
 const TYPING = el => !!(el && (el.matches?.("input, textarea, select, [contenteditable=true]") || el.isContentEditable));
 
 export function createTalk(talk, deps) {
-  const { $, store, cites, refItem, refsIn, buildFigure, showScene, onExit, announce } = deps;
+  const { $, store, cites, refItem, refsIn, buildFigure, showScene, select, onExit, announce } = deps;
   const root = $("#talk"), scr = $("#tScreen"), notes = $("#tNotes"), prog = $("#tProg");
   let level = LEVELS.includes(store.get("talkLevel", "parent")) ? store.get("talkLevel", "parent") : "parent";
   let at = 0, open = false;
@@ -15,8 +15,10 @@ export function createTalk(talk, deps) {
   const plan = { goals: ["", "", ""], success: "", review: "" };
 
   const topicById = Object.fromEntries(talk.topics.map(t => [t.id, t]));
-  /* The flow: the "topics" placeholder expands into the topics the family chose, in the order listed. */
-  const flow = () => talk.screens.flatMap(s => s.kind === "topics" ? talk.topics.filter(t => chosen.has(t.id)).map(t => ({ ...t, kind: "topic" })) : [s]);
+  /* The flow: the "topics" placeholder expands into the topics the family chose, in the order listed.
+     A topic with answeredOn gets no screen of its own: the screen that answers it says so instead. */
+  const flow = () => talk.screens.flatMap(s => s.kind === "topics" ? talk.topics.filter(t => chosen.has(t.id) && !t.answeredOn).map(t => ({ ...t, kind: "topic" })) : [s]);
+  const askedHere = s => talk.topics.filter(t => t.answeredOn === s.id && chosen.has(t.id));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const para = s => (s[level] || s.parent || []).map(p => `<p>${cites(p)}</p>`).join("");
 
@@ -25,11 +27,15 @@ export function createTalk(talk, deps) {
     at = Math.max(0, Math.min(at, F.length - 1));
     const s = F[at];
     const mounts = [];
-    let h = `<p class="kicker">${s.kind === "topic" ? "Your question" : talk.title}</p><h2 tabindex="-1">${esc(s.h)}</h2><div class="prose">${para(s)}</div>`;
+    const asked = askedHere(s);
+    let h = `<p class="kicker">${s.kind === "topic" ? "Your question" : talk.title}</p><h2 tabindex="-1">${esc(s.h)}</h2>`;
+    if (asked.length) h += `<p class="asked"><span class="tag">Your question</span> ${asked.map(t => `“${esc(t.label)}”`).join(", ")}</p>`;
+    h += `<div class="prose">${para(s)}</div>`;
     if (s.kind === "beliefs") {
       h += `<div class="beliefs" role="group" aria-label="Ideas you have heard">${talk.topics.map(t => `<button class="chipb big" data-topic="${t.id}" aria-pressed="${chosen.has(t.id)}">${esc(t.label)}</button>`).join("")}</div>
         <p class="fb">${chosen.size ? `${chosen.size} picked. We will come back to ${chosen.size === 1 ? "it" : "each one"} later.` : "Pick none, one or several."}</p>`;
     }
+    showScene(s.scene, s.h);
     if (s.figure) { const f = buildFigure(s.figure, talk); if (f) { h += f.html; mounts.push(...f.mounts); } }
     if (s.kind === "plan") {
       h += `<form class="plan" autocomplete="off" onsubmit="return false">
@@ -44,7 +50,6 @@ export function createTalk(talk, deps) {
     prog.innerHTML = `<span class="sr">Screen </span>${at + 1} / ${F.length}`;
     $("#tPrev").disabled = at === 0; $("#tNext").disabled = at === F.length - 1;
     renderNotes(s);
-    showScene(s.scene, s.h);
     scr.scrollTop = 0;
     if (focus) {
       scr.querySelector("h2").focus({ preventScroll: true });
@@ -108,6 +113,7 @@ export function createTalk(talk, deps) {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.topic) { chosen.has(b.dataset.topic) ? chosen.delete(b.dataset.topic) : chosen.add(b.dataset.topic); render(false); root.querySelector(`[data-topic="${b.dataset.topic}"]`)?.focus(); return; }
     if (b.dataset.level) { setLevel(b.dataset.level); return; }
+    if (b.dataset.select) { select?.(b.dataset.select); return; }
     if (b.dataset.ref) { toggleNotes(true); const li = notes.querySelector("#r-" + b.dataset.ref); if (li) { li.scrollIntoView({ block: "nearest" }); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1600); } return; }
     if (b.id === "tNext") go(at + 1);
     if (b.id === "tPrev") go(at - 1);
