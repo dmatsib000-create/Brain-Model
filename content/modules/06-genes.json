@@ -1,0 +1,227 @@
+{
+  "id": "genes",
+  "num": 6,
+  "level": "Genes and environment",
+  "title": "If ADHD is so heritable, why is there no gene test?",
+  "minutes": 9,
+  "scene": {
+    "view": {
+      "camera": "oblique",
+      "colors": {},
+      "labels": [],
+      "legend": "Genes and environment act across the whole brain, so no region is highlighted in this module."
+    }
+  },
+  "data": {
+    "_source": "herit: Faraone & Larsson 2019 (twin mean, text and Fig. 1); Demontis 2019 and 2023 (LD score regression SNP heritability, liability scale). smoking: Skoglund 2014, Table 2 (high SDP, 10 or more cigarettes a day).",
+    "herit": {
+      "title": "How much of the variation in ADHD do genes account for? Twin studies versus measured common variants",
+      "unit": "%", "shortUnit": "%",
+      "max": 100,
+      "rows": [
+        {
+          "label": "Twin studies (mean of 37)",
+          "value": 74,
+          "text": "The few twin studies that used a diagnosis rather than symptom counts gave 77 to 88%."
+        },
+        {
+          "label": "Common variants, 2019 genome-wide study",
+          "value": 22,
+          "text": "About 20,000 people with ADHD and 35,000 without."
+        },
+        {
+          "label": "Common variants, 2023 genome-wide study",
+          "value": 14,
+          "lo": 8,
+          "hi": 23,
+          "text": "Pooled estimate. The range is the spread between the three contributing groups of cohorts (Iceland 8%, international consortium 12%, Denmark 23%), not a confidence interval."
+        }
+      ],
+      "note": "Twin heritability is the mean across 37 twin studies [@faraone2019]; SNP heritability is from the two largest genome-wide studies [@demontis2019] [@demontis2023]. Both describe how much of the variation between people in the samples studied tracks genetic differences. Neither is the share of one child's ADHD that is genetic. The gap between the twin bar and the common-variant bars is called missing heritability."
+    },
+    "smoking": {
+      "title": "Heavy smoking in pregnancy (10 or more cigarettes a day) and later ADHD diagnosis: the link shrinks as more of the family is held constant",
+      "rows": [
+        {
+          "label": "Whole population, crude",
+          "est": 2.5,
+          "lo": 2.4,
+          "hi": 2.61
+        },
+        {
+          "label": "Adjusted for measured factors",
+          "est": 2.04,
+          "lo": 1.95,
+          "hi": 2.13
+        },
+        {
+          "label": "Cousins compared",
+          "est": 1.69,
+          "lo": 1.4,
+          "hi": 2.04
+        },
+        {
+          "label": "Brothers and sisters compared",
+          "est": 0.84,
+          "lo": 0.65,
+          "hi": 1.06,
+          "ns": true
+        }
+      ],
+      "axis": "hr",
+      "note": "Hazard ratios with 95% confidence intervals from Swedish national registers, children born 1992 to 2000 [@skoglund2014]. Each row holds more shared family factors constant: first measured factors such as maternal age and education, then everything cousins share, then everything siblings share. The sibling estimate does not differ from no effect. Moderate smoking (1 to 9 a day) followed the same pattern, from 1.89 to 0.88."
+    },
+    "axes": {
+      "hr": {
+        "min": 0.6,
+        "max": 3,
+        "log": true,
+        "ticks": [
+          0.8,
+          1.5,
+          2,
+          2.5
+        ],
+        "ref": 1,
+        "refLabel": "no difference",
+        "label": "Hazard ratio for an ADHD diagnosis, exposed vs unexposed"
+      }
+    }
+  },
+  "predict": {
+    "q": "Twin studies put the heritability of ADHD at about 74%. What does that number mean?",
+    "opts": [
+      "74% of any one child's ADHD comes from their genes",
+      "In the populations studied, about three-quarters of the differences in ADHD traits between people tracked genetic differences",
+      "A child of a parent with ADHD has a 74% chance of having it",
+      "A gene test would detect ADHD 74% of the time"
+    ],
+    "a": 1,
+    "fb": "Heritability is a population statistic: it describes how much of the variation between people in a group lines up with genetic differences. It says nothing about the percentage of one child's ADHD that is genetic, it is not a chance of inheriting ADHD, and it does not mean a gene test exists. Because it is below 100%, the environment matters too."
+  },
+  "sections": [
+    {
+      "h": "Strongly heritable, yet no gene test",
+      "parent": [
+        "ADHD runs in families [@faraone2019]. In one large family study, brothers and sisters of children with ADHD were about nine times as likely to have it as siblings of children without ADHD [@faraone2019]. Adoption studies suggest the risk follows biological relatives, not adoptive ones, which points to genes rather than the shared home [@faraone2019].",
+        "Twin studies compare identical twins, who share all their genes, with non-identical twins, who share about half [@faraone2019]. Across 37 twin studies of ADHD or its symptoms, the average heritability was 74% [@faraone2019]. That number describes a group: in the populations studied, about three-quarters of the differences between people in ADHD traits lined up with genetic differences [@faraone2019]. It does not mean that 74% of one child's ADHD is genetic, and because it is below 100%, the environment must play a part too [@faraone2019].",
+        "When researchers add up the common DNA variants they can actually measure, those variants account for much less: about 14 to 22% [@demontis2019] [@demontis2023]. Measured common variants capture only between about a fifth and a third of what twin studies attribute to genes; this gap is often called <strong>missing heritability</strong> [@faraone2019]. Together with the tiny effect of each variant, it is one reason no gene test can diagnose ADHD [@faraone2024]."
+      ],
+      "trainee": [
+        "Twin heritability: mean 74% across 37 twin studies of ADHD diagnoses or symptom counts; the few categorical-diagnosis twin studies gave 77 to 88%; about 80% in a design adding full and half siblings [@faraone2019]. Same-rater parent or teacher reports give 70 to 80%, self-report and different-rater designs about 30 to 40%, which the authors attribute to rater effects and the low reliability of self-report [@faraone2019]. Heritability was similar in males and females and for inattentive and hyperactive-impulsive dimensions [@faraone2019].",
+        "SNP heritability (LD score regression, liability scale) was 0.22 in the 2019 GWAS of 20,183 cases and 35,191 controls [@demontis2019] and 0.14 (SE 0.01) in the 2023 GWAS of 38,691 cases and 186,843 controls, with cohort estimates from 0.08 (deCODE) to 0.23 (iPSYCH); the authors attribute the difference partly to ascertainment, diagnostic and design differences among the consortium cohorts and to Iceland's smaller effective population size [@demontis2023]. Faraone and Larsson suggest that heritability not explained by main effects of common or rare variants likely reflects gene-gene interaction, gene-environment interaction or gene-environment correlation [@faraone2019]."
+      ],
+      "widget": {
+        "type": "bars",
+        "data": "herit"
+      }
+    },
+    {
+      "h": "What the genes point to",
+      "parent": [
+        "The largest genetic study so far compared about 38,700 people with ADHD and 187,000 without [@demontis2023]. It found 27 regions of DNA linked to ADHD and pointed to 76 genes that may be involved, enriched among genes that are switched on as the brain is first built before birth [@demontis2023]. Several help nerve cells build and run their connections, called synapses [@demontis2023] [@koirala2024]. The dopamine genes that early studies focused on were not among the genome-wide findings of the 2019 study [@demontis2019] [@koirala2024].",
+        "Each common variant nudges risk only slightly, and thousands are involved [@demontis2023]. Rarer DNA changes, such as missing or duplicated stretches of DNA, can have larger effects but affect few people [@faraone2019]. Most variants that influence ADHD also seem to influence other conditions such as autism and depression [@demontis2023]. Shared genes partly explain why these conditions often occur together [@faraone2024].",
+        "Adding up a person's common variants gives a <strong>polygenic score</strong> [@demontis2019]. In the 2019 study, the odds of ADHD rose step by step from the lowest to the highest scores, yet the score explained only about 5% of the differences between people [@demontis2019]. It is far too imprecise to diagnose ADHD, and neither it nor any single gene helps choose a medicine [@faraone2024]."
+      ],
+      "trainee": [
+        "Demontis 2023: 27 genome-wide significant loci (32 lead variants); 6 of the 12 loci from 2019 were again significant [@demontis2023]. The 76 prioritized genes were enriched among genes upregulated in early embryonic brain development; postsynaptic density genes (PTPRF, SORCS3, DCC) were borderline enriched; FOXP1 and FOXP2 encode transcription factors implicated in speech disorders and intellectual disability [@demontis2023]. ADHD-associated genes were also enriched among genes expressed in midbrain dopaminergic neurons, so dopamine is not excluded [@demontis2023]. The 2019 loci did not coincide with the classic candidate genes, and of nine expert-proposed candidates only SLC9A9 showed weak association [@demontis2019] [@koirala2024].",
+        "Architecture: about 7,300 common variants explain 90% of SNP heritability [@demontis2023]; 2019 index-SNP odds ratios were 1.08 to 1.20 [@demontis2019]. Rare protein-truncating variants were enriched in an 18-gene credible-variant set (OR 2.19) [@demontis2023], and most CNV studies found a raised burden of large rare CNVs in ADHD [@faraone2019]. Genetic correlations: autism 0.42, major depression 0.31, cannabis use disorder 0.61, schizophrenia 0.17, educational attainment −0.55; mixture modelling estimated that 84 to 98% of ADHD-influencing variants are shared with other psychiatric disorders, with concordant or discordant effects [@demontis2023].",
+        "Odds of ADHD rose with each polygenic score decile (shown in a figure, PGC sample), but scores explained a mean of 5.5% of variance (Nagelkerke R²) across iPSYCH subsets, OR 1.56 per standard deviation [@demontis2019]. Faraone and colleagues state that scores are not precise enough for diagnosis and that neither scores nor single variants guide medication choice [@faraone2024]. All 2023 samples were from Denmark, Iceland or European-ancestry cohorts [@demontis2023]."
+      ]
+    },
+    {
+      "h": "The smoking lesson: when a link is not a cause",
+      "parent": [
+        "For years, smoking in pregnancy was listed as a cause of ADHD, because children of mothers who smoked were diagnosed more often [@skoglund2014]. In a Swedish study of about 770,000 children, those whose mothers smoked 10 or more cigarettes a day were diagnosed at about 2.5 times the rate of unexposed children [@skoglund2014].",
+        "But mothers who smoke differ in other ways, including genes they pass on [@skoglund2014]. When the same study compared brothers and sisters, one exposed and one not, the link disappeared [@skoglund2014]. A study of children conceived with fertility treatment found the link with ADHD symptoms only when the woman who carried the pregnancy was also the genetic mother; when she was not, as with a donated egg, there was no link [@thapar2009]. Smoking still clearly lowers birth weight, in both kinds of family, so the advice not to smoke stands [@thapar2009] [@skoglund2014]."
+      ],
+      "trainee": [
+        "Skoglund 2014 (Swedish registers, 768,227 children born 1992 to 2000, followed from age 3 to 2009; HR, 95% CI): for 10 or more cigarettes a day, 2.50 crude, 2.04 adjusted for measured covariates, 1.69 within cousins and 0.84 (0.65 to 1.06) within siblings; for 1 to 9 a day, 1.89, 1.62, 1.45 and 0.88 [@skoglund2014]. Stepwise attenuation as more of the family is held constant is the signature of familial confounding [@skoglund2014]. The authors note that sibling comparisons are more sensitive to non-shared confounders and that exposure was self-reported once in early pregnancy [@skoglund2014].",
+        "Thapar 2009 (assisted reproduction, 815 families from 19 UK clinics and 1 US clinic; unrelated pairs from egg or embryo donation or gestational surrogacy): smoking in pregnancy was associated with maternally rated ADHD symptoms in genetically related pairs (β 0.102) but not unrelated pairs (β −0.052), a significant difference, while the birth-weight association held in both [@thapar2009]. Only 9 exposed children were in the unrelated group, so power to detect a true prenatal effect was low [@thapar2009]. Faraone and colleagues add that a mother's own ADHD polygenic score predicts smoking in pregnancy [@faraone2024]."
+      ],
+      "widget": {
+        "type": "dotci",
+        "data": "smoking"
+      }
+    },
+    {
+      "h": "Other environmental links, rare causes and open questions",
+      "parent": [
+        "Children in lower-income families, or whose mothers had less education, are diagnosed more often: about twice as often across seven birth cohorts in six countries [@spencer2022]. That link probably runs both ways and is partly genetic [@faraone2024]. A parent's own ADHD may lower family income, and genetic risk for ADHD tracks lower education and income [@spencer2022] [@koirala2024].",
+        "A few exposures do seem able to cause ADHD-like problems, but they are rare: severe early deprivation, as in children who spent their first years in depriving Romanian institutions, and brain injury [@faraone2024] [@stevens2008]. Iron is an open question [@koirala2024]. The brain needs iron for its dopamine system, and children with iron-deficiency anemia are diagnosed with ADHD more often, but whether iron deficiency causes ADHD or only makes it worse is unknown [@koirala2024] [@chen2013]."
+      ],
+      "trainee": [
+        "Spencer 2022 pooled 44,925 children in seven cohorts: pooled risk ratios for ADHD at 9 to 11 years (mostly parent-reported diagnosis) were 1.83 (1.38 to 2.41) for low versus high household income and 2.13 (1.39 to 3.25) for low maternal education, with moderate to high heterogeneity; the authors say the design limits causal inference, discuss parental ADHD as an alternative explanation, and still read the gradient as support for a possible causal role [@spencer2022]. ADHD's genetic correlation with educational attainment is −0.55 [@demontis2023], and twin studies attribute ADHD's environmental variance mostly to factors specific to each child rather than family-wide ones such as SES [@faraone2024].",
+        "In the English and Romanian Adoptees study, inattention and overactivity after 6 months or more of institutional deprivation persisted from age 6 to 11 and resembled ADHD despite a different origin (abstract only) [@stevens2008]. A meta-analysis of 5 studies (3,023 people with mild traumatic brain injury, 9,716 controls) found an association that was significant for ADHD after injury but not for injury after ADHD [@adeyemo2014]. Most other prenatal and perinatal correlates carry low risk ratios and may be confounded [@faraone2024].",
+        "Iron: a Taiwanese insurance-database study compared 2,957 children and adolescents with iron-deficiency anemia with 11,828 age- and sex-matched controls; anemia was associated with an ADHD diagnosis (OR 1.67; 2.54 in adolescents), with no information on which came first [@chen2013]. Iron-deficient rodents show fewer D1 and D2 receptors, impaired dopamine transporter function and up to 20% less basal ganglia dopamine; Koirala and colleagues leave open whether iron deficiency is causal or an exacerbating factor [@koirala2024]."
+      ]
+    },
+    {
+      "h": "What this means for a family",
+      "parent": [
+        "Genes shift the odds; they do not write a script [@faraone2019]. ADHD behaves like the far end of a trait everyone has to some degree, shaped by thousands of small genetic nudges plus environment [@faraone2019] [@demontis2023]. No gene test or score can say whether a child has ADHD; diagnosis rests on careful clinical assessment [@faraone2024].",
+        "Heritable does not mean fixed [@faraone2019]. Heritability below 100% leaves room for the environment, and genes and surroundings may interact [@faraone2019]. Treatment still helps: medicines reduce core symptoms more than placebo (see Module 7) [@cortese2018]. And for parents who worry they caused it, the best designs suggest that smoking in pregnancy was not the cause, and that the link with family income is at least partly genetic and two-way [@skoglund2014] [@faraone2024]."
+      ],
+      "trainee": [
+        "Polygenic scores and candidate variants have no current diagnostic or treatment-selection role [@faraone2024]. Twin heritability changes with informant and measure (lower for self-report and different-rater designs), a reminder that it is a property of samples and methods, not of a person [@faraone2019].",
+        "Braithwaite and colleagues propose that because executive-function networks mature slowly, environments have a long window in which to leave cascading effects, presented as plausible reasoning rather than a tested result [@braithwaite2026]. Genetic nurture, in which parents' genes act through the environment they create, is only beginning to be studied [@koirala2024]."
+      ]
+    }
+  ],
+  "myths": [
+    {
+      "belief": "ADHD is caused by bad parenting or by too much sugar.",
+      "evidence": "Adoption studies find ADHD risk follows biological rather than adoptive relatives [@faraone2019], and twin studies attribute its environmental influences mostly to factors specific to each child rather than to the shared family [@faraone2024]. In blinded trials, sugar did not change children's behavior or thinking compared with a sweetener placebo, though a small effect in some children could not be ruled out [@wolraich1995]."
+    },
+    {
+      "belief": "If ADHD is genetic, nothing can be done.",
+      "evidence": "Heritability describes variation across a population, not one child's fate, and twin estimates below 100% mean environment matters too [@faraone2019]. Medicines reduce core symptoms more than placebo in children and adults [@cortese2018]."
+    },
+    {
+      "belief": "There is an ADHD gene.",
+      "evidence": "Family linkage scans found no gene of large effect [@koirala2024]. The largest study found 27 regions and estimated that about 7,300 common variants are involved [@demontis2023], and in 2019 each genome-wide significant variant raised the odds by only about 8 to 20% [@demontis2019]. Rare DNA changes with larger effects exist, and in a few cases one may be enough on its own, but they are rare [@faraone2019]."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A parent reads that ADHD is 74% heritable and asks whether a gene test could check their younger child. The best answer:",
+      "opts": [
+        "Yes, a polygenic score in the top tenth confirms ADHD",
+        "No: thousands of small-effect variants are involved, and polygenic scores are too imprecise to diagnose",
+        "Only a test of the DRD4 dopamine gene is reliable"
+      ],
+      "a": 1,
+      "why": "Risk is spread across thousands of common variants with tiny effects [@demontis2023], and polygenic scores are not precise enough for diagnosis or drug choice [@faraone2024]."
+    },
+    {
+      "q": "In Swedish registers, heavy smoking in pregnancy went with a hazard ratio of 2.5 for ADHD, but 0.84 when siblings were compared. The best reading:",
+      "opts": [
+        "Smoking in pregnancy protects against ADHD",
+        "Factors shared within families, including genes, explain most of the link",
+        "Sibling comparisons always erase real effects"
+      ],
+      "a": 1,
+      "why": "The estimate shrank stepwise as more family factors were held constant, the pattern of familial confounding [@skoglund2014]; an assisted-reproduction design pointed the same way, while smoking's effect on birth weight held up whether or not the mother was genetically related [@thapar2009]."
+    },
+    {
+      "q": "As a group, people with the highest polygenic scores have clearly higher odds of ADHD than those with the lowest. Why does the score still fail as a diagnostic test?",
+      "opts": [
+        "The score explains only a small share of the variation, so most people with and without ADHD have similar scores",
+        "The score is calculated at random",
+        "ADHD is not heritable"
+      ],
+      "a": 0,
+      "why": "In the 2019 study, odds rose across score deciles but the score explained only about 5.5% of the variance [@demontis2019]. A group contrast at the extremes says little about one person, and scores are not precise enough for diagnosis [@faraone2024]."
+    },
+    {
+      "q": "Which finding best shows that ADHD genetics is not mainly about the classic dopamine genes?",
+      "opts": [
+        "Stimulant medicines act on dopamine",
+        "Candidate dopamine-gene findings mostly failed to replicate, and genome-wide loci did not include them",
+        "Dopamine neurons sit in the midbrain"
+      ],
+      "a": 1,
+      "why": "Early candidate-gene associations rarely replicated and none of the 2019 loci contained them [@koirala2024]. Dopamine is still in the picture: in 2023, ADHD-associated genes were enriched among genes expressed in midbrain dopamine neurons [@demontis2023]."
+    }
+  ]
+}

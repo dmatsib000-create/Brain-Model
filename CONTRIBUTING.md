@@ -9,9 +9,10 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 | Module order, and which modules are built | `content/modules/index.json` |
 | A module's text, figures, myths and questions | `content/modules/NN-name.json` |
 | Brain networks used by several modules | `content/networks.json` |
+| Talk mode screens, topics and options | `content/talks/family.json` (drawn by `js/talk.js`) |
 | Every reference | `content/references.json` |
 | Which atlas part is which structure | `js/atlas-rules.js` |
-| 3D scene for each module (camera, colours, legend) | `applyScene` in `js/app.js` |
+| 3D scene for each module (camera, colours, legend) | `scene.view` in the module JSON (modules 5, 6 and 8); older presets in `applyScene` in `js/app.js` |
 | How each figure is drawn | `js/widgets.js` (drawing only; its words and numbers come from the module JSON) |
 
 ## A module file
@@ -20,7 +21,7 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 {
   "id": "structure",            // must match index.json
   "num": 4, "level": "Regions and structure", "title": "Is the ADHD brain smaller?", "minutes": 10,
-  "scene": {"preset": "structure"},
+  "scene": {"view": {"camera": "oblique", "colors": {"accumbens": "#e76624"}, "labels": ["accumbens"], "dimOthers": true, "legend": "Plain-language legend"}},
   "data": { ... figure data, with a "_source" note ... },
   "predict": {"q": "...", "opts": ["...", "..."], "a": 0, "fb": "..."},
   "sections": [
@@ -34,7 +35,20 @@ This app teaches clinicians-in-training and well-read parents. Every sentence a 
 
 - `a` is the index of the right option, counting from 0.
 - Every section has both a `parent` and a `trainee` version. Parent text explains; trainee text gives the numbers, design and caveats.
-- Figures (`widget` or `widgets`): `overlap`, `subcortical`, `maturation`, `networks`, `cortexmap`, `synapse`, `dotci`. Look at an existing module for each one's fields. All words, ages, effect sizes and axis settings belong in the JSON, not in `widgets.js`.
+- Figures (`widget` or `widgets`): `overlap`, `subcortical`, `maturation`, `networks`, `cortexmap`, `synapse`, `dotci`, `bars`, `invertedu` (schematic curve with a slider), `rttrace` (simulated reaction times). Look at an existing module for each one's fields. All words, ages, effect sizes and axis settings belong in the JSON, not in `widgets.js`.
+
+## A talk file
+
+A talk is a list of screens. Each screen has a heading `h`, text in three wordings (`short`, `parent`, `trainee`, each a list of paragraphs), a scene (`{"from": "<module id>"}` to borrow a module's 3D view, adding `"cx": "sa"` or `"th"` to open module 4 on its cortex finding, or `{"view": {...}}` as in modules), an optional figure, a suggested question `ask`, speaker `notes` and a one-line `takeaway` for the printed page. A figure is either borrowed from a module (`{"from": "genes", "type": "bars", "data": "herit"}`) or a talk figure: `icons` (two or more groups on the same 1,000-person grid, with a time window) or `options` (the comparison table in the file's `options`). Special screens: `beliefs` (the family taps topics), `topics` (where the chosen topic screens appear), `plan` and `teachback`. A topic that a main screen already answers takes `"answeredOn": "<screen id>"` and only a `label`: it gets no screen of its own, and the answering screen shows "Your question" when the family tapped it.
+
+Rules the checks enforce, because they are what make the talk fair and readable:
+
+- The short version keeps the same facts and cites the same sources as the details. Change the words, not the claims, and keep hedges such as "about", "linked to" and "in one study".
+- Each short paragraph reads at grade 8 or below, and each screen's short version at grade 6.5 or below (Flesch-Kincaid). Phrases that talk down ("simply put", "it's easy", "basically") are refused.
+- Benefits and harms use the same icon array: out of 1,000 people, with the time window shown, rounded from the paper's own figures. Lead with the absolute numbers; give a relative figure only beside them, and label any sum of our own.
+- Every claim cites a source; screens with no factual claims are marked `"noClaims": true`.
+
+Source checks for the family talk are in `docs/sources/talk-family.md`.
 
 ## Citations
 

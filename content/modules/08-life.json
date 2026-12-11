@@ -1,0 +1,249 @@
+{
+  "id": "cases",
+  "num": 8,
+  "level": "Putting it together",
+  "title": "ADHD across a life: four stories",
+  "minutes": 12,
+  "scene": {
+    "view": {
+      "camera": "oblique",
+      "colors": {},
+      "labels": [],
+      "legend": "These stories are about lives, not one brain region, so the model shows the whole brain."
+    }
+  },
+  "data": {
+    "_source": "adultComorbidity: Hartman et al. 2023, pooled odds ratios with 95% CIs as given in the abstract (full text not read). medsAbsolute: Zhang et al. 2025, weighted first-event rates per 1,000 person-years, Results and abstract (Figure 3), all five first-event outcomes.",
+    "adultComorbidity": {
+      "title": "Adults with ADHD: odds of another mental health condition, compared with adults without ADHD",
+      "axis": "or",
+      "rows": [
+        {
+          "label": "Bipolar disorder",
+          "est": 8.7,
+          "lo": 5.47,
+          "hi": 13.89
+        },
+        {
+          "label": "Anxiety disorders",
+          "est": 5.0,
+          "lo": 3.29,
+          "hi": 7.46
+        },
+        {
+          "label": "Substance use disorders",
+          "est": 4.6,
+          "lo": 2.72,
+          "hi": 7.8
+        },
+        {
+          "label": "Major depression",
+          "est": 4.5,
+          "lo": 2.44,
+          "hi": 8.34
+        }
+      ],
+      "note": "Pooled odds ratios from a meta-analysis of large surveys, insurance claims and national registers (550,748 adults with ADHD, 14,546,814 without) [@hartman2023]. Odds ratios, not risks: most adults with ADHD do not have bipolar disorder. Associations from observational data, not causes; sex did not moderate them."
+    },
+    "medsAbsolute": {
+      "title": "First events per 1,000 person-years in the two years after diagnosis: started medication vs did not start",
+      "unit": " per 1,000 person-years",
+      "decimals": 1,
+      "max": 100,
+      "rows": [
+        {
+          "label": "Substance misuse: started",
+          "value": 58.7
+        },
+        {
+          "label": "Substance misuse: did not start",
+          "value": 69.1,
+          "tone": "alt"
+        },
+        {
+          "label": "Criminal convictions: started",
+          "value": 65.1
+        },
+        {
+          "label": "Criminal convictions: did not start",
+          "value": 76.1,
+          "tone": "alt"
+        },
+        {
+          "label": "Transport accidents: started",
+          "value": 24.0
+        },
+        {
+          "label": "Transport accidents: did not start",
+          "value": 27.5,
+          "tone": "alt"
+        },
+        {
+          "label": "Suicidal behaviour: started",
+          "value": 14.5
+        },
+        {
+          "label": "Suicidal behaviour: did not start",
+          "value": 16.9,
+          "tone": "alt"
+        },
+        {
+          "label": "Accidental injuries: started",
+          "value": 88.5,
+          "text": "Not a significant difference"
+        },
+        {
+          "label": "Accidental injuries: did not start",
+          "value": 90.1,
+          "text": "Not a significant difference",
+          "tone": "alt"
+        }
+      ],
+      "note": "Weighted rates from Swedish national registers, target trial emulation, an observational design [@zhang2025]. Transport accidents and convictions: ages 15 to 64. Accidental injuries did not differ significantly. The other gaps (about 10, 11, 3.5 and 2.4 per 1,000 person-years) are our subtraction, not figures the authors report; their adjusted rate ratios are in Module 7."
+    },
+    "axes": {
+      "or": {
+        "min": 0.8,
+        "max": 16,
+        "log": true,
+        "ticks": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "ref": 1,
+        "refLabel": "no difference",
+        "label": "Odds ratio (adults with ADHD vs without)"
+      }
+    }
+  },
+  "predict": {
+    "q": "Children with ADHD are followed until about age 25. Roughly how many still have impairing symptoms, at full or partial level?",
+    "opts": [
+      "About 1 in 10",
+      "About 1 in 3",
+      "About 2 in 3",
+      "Nearly all"
+    ],
+    "a": 2,
+    "fb": "A meta-analysis of follow-up studies found about 15% still met full criteria at 25, but about 65% when people with impairing symptoms below the full threshold were counted [@faraone2006]. How you define \"still has ADHD\" changes the answer a lot."
+  },
+  "sections": [
+    {
+      "h": "Maya: missed until fifteen",
+      "parent": [
+        "<em>Maya is a made-up composite, not a real patient.</em> In primary school she was quiet, well liked and called a daydreamer. Her grades held up because she was bright and her parents checked every assignment. At fifteen, with more subjects, more deadlines and less help, she began to fail, and only then was ADHD, mostly the inattentive kind, diagnosed.",
+        "Her story is common. Among children in the community, boys with ADHD outnumber girls by about 2.4 to 1, but in clinics the ratio is about 4 to 1, which the Primer attributes to boys more often showing the disruptive behaviour that gets a child referred [@faraone2024]. In adult population surveys the numbers are almost even [@faraone2024]. Girls, children with mostly inattentive symptoms, and children whose ability or supportive families carry them through are often recognized later [@faraone2024].",
+        "Before settling on ADHD, it helps to ask what else is happening. Stress, sadness, loneliness, poor sleep and low fitness hit the brain's planning and self-control systems first, and can make someone look as if they have ADHD when they do not [@diamond2013]."
+      ],
+      "trainee": [
+        "Sex ratios as summarized in the Primer: about 2.4:1 (male to female) in population samples of youth, about 4:1 in clinical samples, about 2:1 in adolescents, 1.9:1 to 1.2:1 in adult registry and claims data, and 1.1:1 in adult population surveys [@faraone2024]. Recognition is often late: in a meta-analysis of general-population studies, the median age at ADHD onset was 12 and only 56.8% had onset before 14; in 9 of its 12 ADHD samples, onset meant first diagnosis [@solmi2022] [@faraone2024].",
+        "In a Swedish population twin cohort (19,804 children rated by parents at age 9 and linked to national patient registers), girls who met symptom criteria were more often of inattentive presentation, and hyperactivity-impulsivity and conduct problems predicted a clinical diagnosis more strongly in girls than in boys (sex-by-symptom interaction OR 1.08 and 1.43) [@mowlem2019]. Of children meeting symptom criteria, 18.5% of boys and 12.1% of girls had a registered diagnosis; the authors conclude that girls may be missed unless they have prominent externalizing problems [@mowlem2019].",
+        "Differential diagnosis: Diamond's narrative review argues that executive functions and prefrontal cortex suffer first and disproportionately under stress, sadness, loneliness, sleep loss and poor fitness, and that this can lead to a mistaken diagnosis of an executive function disorder such as ADHD [@diamond2013]."
+      ]
+    },
+    {
+      "h": "Sam: would a scan show it?",
+      "parent": [
+        "<em>Sam, 8, is a made-up composite.</em> His father, a physician, asks whether an MRI would settle whether Sam has ADHD. Sam also gets into fights at school and some weeks seems very low. No: as Modules 0 and 4 showed, brain differences in ADHD are small group averages that overlap heavily, and no scan or other biological test is accurate enough to diagnose one child [@cortese2023]. Diagnosis rests on a careful clinical assessment [@faraone2024].",
+        "The more useful question is what else is going on. Across a lifetime, about 70 to 80% of people with ADHD have at least one other mental health condition [@faraone2024]. In children, ADHD comes with much higher odds of conduct or oppositional disorder and raised odds of depression and anxiety [@faraone2024]. In adults it comes with raised odds of bipolar disorder, anxiety, depression and substance use problems [@hartman2023]. Each of these needs its own assessment and care."
+      ],
+      "trainee": [
+        "Biomarkers: a systematic review of 780 studies found no candidate biomarker for ADHD with sensitivity and specificity of at least 80% in two or more independent studies [@cortese2023]. Comorbidity: 70 to 80% lifetime [@faraone2024]. Children, from a meta-analysis of general population studies as cited in the Primer: conduct or oppositional disorder OR 10.7 (95% CI 7.7 to 14.8; the Primer labels this conduct disorder, but the 1999 source analysis appears to have grouped conduct and oppositional disorders), major depression 5.5 (3.5 to 8.4), anxiety 3.0 (2.1 to 4.3) [@faraone2024].",
+        "Adults, meta-analysis of studies with more than 10,000 people (surveys, claims, registries): bipolar disorder OR 8.7 (5.47 to 13.89), anxiety disorders 5.0 (3.29 to 7.46), substance use disorders 4.6 (2.72 to 7.80), major depression 4.5 (2.44 to 8.34); sex did not moderate these associations [@hartman2023]. These are odds ratios from cross-sectional data, not absolute risks. Comorbidity goes with more severe ADHD, poorer outcomes and premature death [@faraone2024]."
+      ],
+      "widget": {
+        "type": "dotci",
+        "data": "adultComorbidity"
+      }
+    },
+    {
+      "h": "Leo: is it real, and is medicine worth it?",
+      "parent": [
+        "<em>Leo, 16, is a made-up composite.</em> Leo has just started driving and asks: is ADHD even real, and is the medicine worth it? One answer to the first question is what happens over time. In Danish national registers, people with ADHD died at about twice the rate of others after adjusting for age, sex and family factors such as parents' education and psychiatric history, with accidents the most common cause, though deaths at these ages are rare: 5.85 versus 2.21 per 10,000 person-years [@dalsgaard2015].",
+        "On medicine: in Swedish registers, people who started and stayed on ADHD medication had fewer first episodes of substance misuse, criminal convictions, transport accidents and suicidal behaviour over two years [@zhang2025]. Subtracting the paper's rates (our arithmetic, not a figure the authors report), that is roughly 10 fewer first substance-misuse events and 11 fewer first convictions for every 1,000 people followed for a year (see the bars) [@zhang2025]. In a US study comparing the same people in months on and off medication, the odds of an emergency visit for a car crash were about 40% lower in medicated months [@chang2017].",
+        "Some popular treatments shrink when the people rating the child do not know who got what. EEG neurofeedback showed no clear effect on symptoms when raters were probably blinded [@cortese2016a]. Computer brain-training games improved the memory tasks they train, but under blinded ratings had no effect on overall symptoms and only a small, short-term effect on inattention [@westwood2023]. Of the diet approaches tested, only fatty acid supplements (a small effect) and removing artificial food colours (often in children chosen for food sensitivity) held up under blinded ratings [@sonugabarke2013]."
+      ],
+      "trainee": [
+        "Mortality: Danish national cohort of 1.92 million people (32,061 with ADHD; 24.9 million person-years); fully adjusted mortality rate ratio 2.07 (95% CI 1.70 to 2.50), driven mainly by unnatural causes, especially accidents, and higher for diagnosis at 18 or older (4.25) [@dalsgaard2015]. Absolute terms in the Swedish target trial emulation: weighted first-event rates per 1,000 person-years, initiators versus non-initiators, were 58.7 vs 69.1 (substance misuse), 65.1 vs 76.1 (criminality), 24.0 vs 27.5 (transport accidents) and 14.5 vs 16.9 (suicidal behaviour); accidental injuries, 88.5 vs 90.1, did not differ significantly [@zhang2025]. The differences are our arithmetic, not reported by the authors; the paper's adjusted IRRs are in Module 7 [@zhang2025].",
+        "Within-individual designs remove stable confounders: in 2.3 million US insured patients, crash-related emergency visits were lower in medicated months (OR 0.62 in men, 0.58 in women) [@chang2017]. A meta-analysis of database and registry studies found protective associations for accidents and injuries, mood disorders and academic outcomes [@boland2020]. All are observational associations [@boland2020] [@chang2017]; factors that change over time, such as a crisis that prompts both treatment and risk, are not removed by these designs.",
+        "Under blinding: neurofeedback, 13 RCTs (520 participants), SMD 0.35 on the least blinded ratings, not significant on probably blinded ratings or against sham or active controls [@cortese2016a]. Computerized cognitive training, 36 RCTs: probably blinded ADHD total SMD 0.12 (not significant), a small setting-specific inattention effect (0.17), and gains on working-memory tests [@westwood2023]. Diet: on probably blinded ratings, free fatty acid supplementation (SMD 0.16) and artificial food colour exclusion (0.42, often in children selected for food sensitivity) stayed significant; restricted elimination diets did not [@sonugabarke2013]."
+      ],
+      "widget": {
+        "type": "bars",
+        "data": "medsAbsolute"
+      }
+    },
+    {
+      "h": "Dana: still struggling at 34",
+      "parent": [
+        "<em>Dana, 34, is a made-up composite.</em> Diagnosed at 9, Dana did well through university, then struggled again after a demanding new job and a first baby. ADHD often does not simply fade. By 25, only about 15% still meet the full criteria, but about 65% still meet them or have impairing symptoms below the full threshold [@faraone2006]. In a large US study that followed children to an average age of 25, most moved in and out of remission, and only about 1 in 11 stayed in remission through to the end of the study [@sibley2022]. Symptoms often return when demands rise or support falls [@faraone2024].",
+        "ADHD also travels with physical health problems. Adults with ADHD are more likely to have obesity, type 2 diabetes and heart and blood vessel disease [@cortese2016b] [@garciaargibay2023] [@li2022]. Some of this link is accounted for by depression, anxiety and substance use problems, which often come with ADHD [@garciaargibay2023] [@li2022].",
+        "A New Zealand study of about 1,000 children, all children and not only those with ADHD, found that weaker self-control at ages 3 to 11 predicted poorer health, lower income and more convictions at 32, even after accounting for IQ and family background [@moffitt2011]. It was observational, but its authors argue that improving self-control could pay off widely [@moffitt2011]."
+      ],
+      "trainee": [
+        "Persistence: meta-regression of controlled follow-up studies, about 15% syndromatic persistence at 25 versus about 65% when DSM-IV partial remission is included [@faraone2006]. MTA (n = 558, eight assessments from about age 10 to a mean of 25.1): about 30% had full remission at some point but 60% of those recurred; 9.1% showed sustained recovery, 10.8% stable persistence and 63.8% fluctuating courses; 90% had residual symptoms into young adulthood [@sibley2022].",
+        "Physical health, all observational: obesity OR 1.20 in children and 1.55 in adults (42 studies) [@cortese2016b]; type 2 diabetes OR 2.29 (meta-analysis of 4 studies), with Swedish register analyses suggesting the link is largely explained by psychiatric comorbidity [@garciaargibay2023]; any cardiovascular disease HR 2.05 (1.98 to 2.13) adjusted for sex and birth year in 5.4 million Swedish adults, 1.84 after education, birth country, metabolic and lifestyle factors and 1.65 after psychiatric comorbidity [@li2022].",
+        "Dunedin cohort (n = 1,037; 96% retention to age 32): a childhood self-control composite (ages 3 to 11) predicted health, substance dependence, finances and convictions along a gradient after adjusting for IQ and family SES; convictions were 13% in the highest versus 43% in the lowest fifth [@moffitt2011]. The gradient held after removing the 61 members diagnosed with ADHD, so this is about a population-wide trait, not the diagnosis [@moffitt2011]."
+      ]
+    }
+  ],
+  "myths": [
+    {
+      "belief": "Most children grow out of ADHD.",
+      "evidence": "Only about 15% meet full criteria at 25, but about 65% still have impairing symptoms [@faraone2006]. In the MTA follow-up, most participants' symptoms came and went rather than ending, and 90% still had residual symptoms in young adulthood [@sibley2022]."
+    },
+    {
+      "belief": "ADHD is a boys' condition.",
+      "evidence": "Boys outnumber girls about 2.4 to 1 in community samples of children, more in clinics, and the numbers are almost even in adult population surveys [@faraone2024]. In a Swedish population twin study, hyperactive and conduct problems mattered more for whether girls were diagnosed, so girls without them may be missed [@mowlem2019]."
+    },
+    {
+      "belief": "Medication only changes rating scales.",
+      "evidence": "When the same people were compared in months on and off medication, crash-related emergency visits were about 40% lower in medicated months [@chang2017]. Registry data also link starting medication with fewer substance-misuse events and convictions [@zhang2025]. These are observational findings, not trials."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why is the boy-to-girl ratio about 4 to 1 in ADHD clinics but about 2.4 to 1 in community samples?",
+      "opts": [
+        "Clinics use different diagnostic criteria",
+        "Disruptive behaviour, more common in boys, drives referral to clinics",
+        "Girls grow out of ADHD before school age"
+      ],
+      "a": 1,
+      "why": "Referral favours children who disrupt others; girls with mostly inattentive symptoms are recognized later [@faraone2024], and in a population study disruptive symptoms mattered more for whether girls were diagnosed [@mowlem2019]."
+    },
+    {
+      "q": "A study compares the same people in months on and off medication. What does this design control for that a simple treated-versus-untreated comparison does not?",
+      "opts": [
+        "Everything; it is as good as a randomized trial",
+        "Events that change from month to month",
+        "Stable traits of each person, such as genes and upbringing"
+      ],
+      "a": 2,
+      "why": "Each person is their own comparison, so stable characteristics cancel out [@chang2017]. Things that change over time are not controlled, which is why it is still not a trial."
+    },
+    {
+      "q": "Neurofeedback improved symptoms when rated by people close to the treatment, but not on probably blinded ratings. The best reading is:",
+      "opts": [
+        "It works, but blinded raters miss it",
+        "The unblinded effect may reflect expectation or rater bias",
+        "Parents rate better than teachers"
+      ],
+      "a": 1,
+      "why": "Effects were significant only on the least blinded ratings and disappeared with probably blinded ratings or sham controls [@cortese2016a]."
+    },
+    {
+      "q": "The Dunedin study found that childhood self-control predicted adult health and wealth. What does it say about ADHD?",
+      "opts": [
+        "That self-control matters across the whole population, not only above a diagnostic cut-off",
+        "That ADHD medication raises adult income",
+        "That ADHD causes crime"
+      ],
+      "a": 0,
+      "why": "The effect followed a gradient across all children and held after removing those diagnosed with ADHD, in an observational general-population cohort [@moffitt2011]."
+    }
+  ]
+}
